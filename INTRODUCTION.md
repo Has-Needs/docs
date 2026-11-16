@@ -1,65 +1,81 @@
 # Has-Needs
 
-**What do you have? What do you need? What can we accomplish together?**
+**What do you have? What do you need? What can we do together?**
 
-## Sovereignty is the key
+Imagine you have survived an earthquake. The building has collapsed around you, but you are OK for now. You are trapped, unable to reach anyone outside.
 
-Imagine you are trapped beneath a collapsed building. You know whether you are injured, whether you can breathe, what you hear around you, and whether anyone may be nearby. You may also know something no one outside can see: there is a daycare center next door.
+Rescuers, aid organizations, and emergency managers are desperately trying to discover what has happened and where help is needed. Yet you know things about your situation that they cannot discover with any amount of money or resources. You are the expert on your situation, but you have no way to contribute what you know.
 
-If you can communicate, that knowledge can change what happens. With Has-Needs, Bluetooth discovery can bring two people into a secure, sovereignty-protecting connection. Someone walking nearby can connect with you, hear what you choose to share, and carry your message outward to a wider network. You might report that you are uninjured, point rescuers toward the daycare, or share information that changes the urgency and direction of the response. People who receive your message can add context or relay what they learn.
+Has-Needs was designed to change that. You can express your Need for rescue, share your firsthand knowledge, and receive updates as help is organized. Your voice becomes part of the effort, allowing you to participate in your own rescue and contribute information that may help others. You might know, for example, that there is a childcare center in the building next door.
 
-For a report to guide action, people need to distinguish one participant’s account from another’s. Has-Needs is designed to let people establish continuity across interactions while keeping their public identity private. They can share what a particular situation requires without exposing themselves to everyone.
+This immediate restoration of agency is central to Has-Needs. It is designed to help mitigate trauma by giving people meaningful ways to act, connect, and participate rather than simply wait for assistance.
 
-Your location could help direct rescue, but it is private by default. You choose whether to share it for that exchange. The survivor brings firsthand knowledge of their location and condition; the responder brings the ability to investigate and help. Each has something the other needs.
+And because nobody can predict who will survive a disaster, including the people responsible for coordinating the response, every participant must be capable of initiating cooperation. With Has-Needs, survivors can find one another, establish communities, and begin coordinating with the resources available to them, even before rescuers arrive.
 
-## From knowledge to agreement
+## How Has-Needs works
 
-Has-Needs gives people a simple way to describe what they can contribute and what they are trying to accomplish.
+Has-Needs emerged from direct experience in rescue, disaster response, crisis mapping, and community organizing, crystallizing during the 2010 Haiti earthquake response.
 
-A **Has** is a state representing something someone can contribute. A **Need** is a state representing an outcome someone seeks, expressed as a smart contract that can describe any kind of human endeavor. When a Has and a Need are matched and all parties consent, they enter the **WORKING** state while all terms of the Need/smart contract are being executed.
+It is a post-capitalist architecture for human cooperation, in which individuals and communities determine what has value, choose their exchanges, and retain evidence of what they accomplish. Currency is simply one possible form of value.
 
-In this rescue, the survivor’s Need may be for rescue, while a responder’s Has may include the ability to investigate and help. The same forms can describe a repair, a shared harvest, care, teaching, or delivery.
+Has-Needs is guided by foundational tenets including **individual sovereignty, consent, reciprocal value, fluid organization, and constant feedback**.
 
-When execution is complete, the exchange is written to the private chains of all participants. Linked records form **graph consensus**: continuity across what participants attest to throughout the network. That continuity helps protect the record and keep it connected to the people and agreements that produced it.
+These principles inform a prosocial architecture, including the decision to only record value exchanges and structurally prevent extractive behavior.
 
-## From one exchange to community coordination
+One person creates a **NEED**; another offers a **HAS**. These independently created, anonymous objects describe what one person seeks and what another can contribute. Using local knowledge of previously successful exchanges, the matching engine evaluates the variables of relevant candidates and presents possibilities to the Need owner, who chooses which to pursue. The Has owner is then asked for consent. **Humans decide whether the match is useful, what to disclose, and whether to accept an agreement.**
 
-The same pattern can help people coordinate beyond the first rescue. A responder could create an **Area Collapse Community**, with subcommunities focused on the person beneath the rubble and on investigating the daycare. People could express Needs such as **Heavy Rescue** and connect with others who offer the relevant capabilities. Independent reports can add to or correct the developing picture.
+With mutual agreement, the objects enter the **WORKING** state while the Need's smart contract executes. A completed value exchange produces identical receipts on both participants' personal receipt-chains. These chains interact within a *forest of chains*, reinforcing the validity of shared entries. Participants retain control over what information they disclose and for what purpose. The receipts remain effective even when their contents are encrypted.
 
-Arriving participants can scan a QR code to join the Community. Joining establishes participation; a separate, explicit delegation gives someone authority to manage a particular Has or event. Neighbors can begin coordinating before institutions arrive. Institutions can then join by accepting commitments and adding capacity. Personal Chains and authorized Community views preserve reports, agreements, handoffs, and outcomes as the response develops.
+Where participants make completed exchange information available in plaintext, **local ontologies** take shape on the fly. People who encounter an item may independently supply a label without seeing others' labels. Completed exchanges and these blind contributions help the ontology reflect local language, culture, and circumstances, including the fuzzy boundaries between communities. Individuals contribute context but cannot directly edit the resulting ontology. This evolving local understanding helps the matching engine find better possibilities, benefiting contributors through more relevant matches.
 
-This also changes what a map can show. County GIS can show hazards, affected places, and damaged assets. Has-Needs can connect those features with what people see, need, offer, and accomplish. In a fast-moving emergency, those connections matter because information can still affect what happens next.
+**Human intelligence fuels the system.** People supply meaning and make the decisions; the matching engine sorts through the associated variables. Communications are designed to work across available networks and degrade gracefully as connectivity changes.
 
-## Local choices, wider understanding
+People also group together for any purpose. They can pool Hases and Needs, organize around a task, or form lasting communities that cooperate with others. Their agreements and governance remain theirs to choose.
 
-Has-Needs is grounded in sovereignty and local-first operation. A person begins from their own device and decides what to offer, request, accept, and disclose. Cooperation can grow through nearby connections and extend outward as connections allow.
+## Trauma mitigation through agency
 
-A **Persona Manager** protects a person’s private self and keeps it under their control, presenting chosen Personas or facets for different relationships. Each facet shares only the information and authority the person permits in that context. AI can help interpret different words and surface possible matches; people decide what fits and whether to participate. Communities can compare and revise their understandings without adopting one central vocabulary.
+Has-Needs was designed to make agency available precisely when people are most vulnerable to losing it. Creating a Need, contributing a Has, receiving updates, and seeing the outcome of an effort give people meaningful ways to participate in what happens next.
 
-The **Globe UI** gives people a geographic view of relevant possibilities. Its RGB layers let people compare and combine information visually, including people without specialist GIS training. Text, speech, SMS, terminal, and assistive interfaces offer different ways to take part.
+Cooperation can begin with whoever is available. Survivors can reconnect, recognize shared capabilities, and become sources of assistance to one another. This combination of agency, social connection, and continuous feedback is intended to support trauma resilience and help mitigate trauma during response and recovery.
 
-Recognition, agency, and accountable cooperation can emerge through ordinary use. The same structure can support an individual exchange, a disrupted community, and that community’s relationship with institutions.
+## A shared sense of place
 
-## Why I designed it
+Has-Needs uses a GIS-based Globe UI to make relationships, resources, Needs, and opportunities understandable in a familiar geographic setting. Place provides a common point of reference across languages and cultures. Icons, visual layers, and direct manipulation make sophisticated relationships accessible, with text, speech, SMS, and assistive interfaces supporting other ways to participate.
 
-Has-Needs grew from a long effort to make globe-based mapping a way for people to see information in context and act on it. That effort developed through environmental education and play, georeferenced mapping, crisis response, and computer networks I designed for nonprofit organizations.
+A view of one's existing support network can also make long-standing relationships more apparent at moments when distress or isolation obscures them. Simply knowing those connections exist can be reassuring, even before asking anyone for help. Research on disaster recovery links sense of place and social ties with psychological wellbeing; research on social support also distinguishes the comfort of perceived availability from assistance actually received.[^place][^networks][^support]
 
-My choices also come from work where timing, trust, and accountability carry human consequences: military logistics and mobile operations; paramedicine, all-environment rescue, and mass-casualty response; social-justice organizing; and work with communities asserting sovereignty. Trauma recovery reinforced for me how closely agency is tied to a person’s ability to make choices and remain accountable on their own terms.
+Fine-grained information and individual ownership allow people to quantify their surroundings on their own terms. They can consume data streams, combine them into visual layers, and offer their own observations or derived streams to others. The person controls what is shared, at what resolution, for how long, and under which terms of reciprocal value. Their underlying private information need not accompany the stream.
 
-### 2010 Haiti Earthquake
+## Designed emergence
 
-At a Haiti hackathon, responders were searching for datasets that could reveal conditions on the ground. I suggested letting people call in their preferences and needs. The suggestion was laughed at. That moment helped bring Has-Needs into being: a way for people to contribute firsthand information others could trust, while remaining in authority over what they shared and what they agreed to do.
+Has-Needs was deliberately designed to produce a range of beneficial emergent behaviors. By reducing human interactions to a few common elements and making grouping nearly frictionless, the same architecture can support outcomes far beyond the immediate exchange.
 
-After a Haiti recovery conference, I went to UMass Boston specifically to establish an academic grounding for Has-Needs. I earned a dual Bachelor of Arts degree in Psychology and Sociology in 2013. By then, I had spent three years with SBTF, started a crisis-mapping group at UMass Boston, and been hired by IBM as a technical writer for DataPower. I also volunteered with Sahana and in photo mapping.
+**Pooling is one of the most important examples.** In a disaster, combining individual Needs and available resources is often the fastest and most practical way to obtain essential goods and services. Someone needing a bag of beans may find that joining neighbors to arrange a truckload is the most effective way to get it.
 
-Has-Needs is buildable now, with prototypes and reusable technical components informing its implementation. A Need uses the eUTXO blueprint for conditions and authorized transitions; a Has uses the NFT blueprint for individual identity and provenance. The system combines these properties in its reciprocal-receipt architecture. DXOS supports local-first collaboration, OCA provides layered data context, and Jitterbug is the adaptive peer-to-peer topology designed for discovery and routing.
+Pooling necessarily brings people into interaction. They recognize shared Needs, combine capabilities, and coordinate their efforts. These practical relationships make interdependence visible, including among people who might otherwise have little reason to engage with one another.
 
-The framework also addresses authority over a person’s identity and likeness, including representations generated or imitated by AI. In my review to date, I have found no comparable system that brings these elements together in this way.
+Because these interactions arise from shared objectives and tangible benefits, they can help overcome social prejudices and create opportunities for informal, non-confrontational intervention and mutual support.[^contact]
 
-The structure applies to ordinary life as readily as disaster: sharing a harvest, arranging a repair, teaching a skill, or coordinating a delivery. Everyday use builds relationships and a record of cooperation before a crisis.
+The same mechanisms continue into recovery and everyday life. Farmers can combine local observations into useful information streams; neighborhoods can coordinate repairs; researchers and civic organizations can request narrowly defined data under terms established by its owners. Completed value exchanges improve local matching, while unmet Needs remain visible to those authorized to see them.
 
-## Further reading
+## Sovereignty and ownership
 
-- [Has-Needs V1 specification](./Has-Needs-Spec-v1.md)
-- [Has-Needs white paper](./HAS_NEEDS_WHITE_PAPER.md)
-- [Persona files](./Persona%20Files/README.md)
+Individual sovereignty extends beyond control of participation. In Has-Needs, each person owns their identity, contributions, relationships, and the evidence of their completed value exchanges. Their core identity and actual location remain permanently secret, while the Persona Manager allows them to disclose precisely what they choose, for a specific purpose and under agreed terms.
+
+This inverts the conventional ownership relationship. The individual originates the authority to use their personal information, and others receive only the rights explicitly granted. A valid, active contract token provides positive evidence of authorized use under its enumerated terms. Without that authorization, the protocol recognizes no right to use the information.
+
+A person can offer knowledge, observations, data streams, creative work, or access to their digital likeness as a HAS. Others can express a NEED for that value. Any resulting agreement specifies the permitted use, purpose, duration, and reciprocal terms.
+
+A person's likeness, for example, can be licensed for generative AI under terms enumerated in a smart contract. The presence of the corresponding contract token establishes evidence of permission, while use outside those terms can be identified and challenged.
+
+Because evidence is independently verifiable through the forest of personal receipt-chains, its integrity and provenance do not depend on a particular institution or jurisdiction. This **jurisdiction-agnostic evidence** provides a portable foundation for establishing agreements, demonstrating authorized use, and pursuing remedies under applicable law.
+
+## Selected research references
+
+[^place]: *A psychological wellbeing perspective of long-term disaster recovery following the Canterbury earthquakes* (2021). *International Journal of Disaster Risk Reduction*. https://doi.org/10.1016/j.ijdrr.2021.102438
+
+[^networks]: Bryant, R. A., et al. (2017). *Mental Health and Social Networks After Disaster*. *American Journal of Psychiatry*, 174(3), 277–285. https://doi.org/10.1176/appi.ajp.2016.15111403
+
+[^support]: Cohen, S., & Wills, T. A. (1985). *Stress, social support, and the buffering hypothesis*. *Psychological Bulletin*, 98(2), 310–357. https://doi.org/10.1037/0033-2909.98.2.310
+
+[^contact]: Pettigrew, T. F., & Tropp, L. R. (2006). *A meta-analytic test of intergroup contact theory*. *Journal of Personality and Social Psychology*, 90(5), 751–783. https://doi.org/10.1037/0022-3514.90.5.751
