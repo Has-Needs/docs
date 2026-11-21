@@ -1,3 +1,5 @@
+> Illustrative scenario. Current protocol rules are defined in [V1](../Has-Needs-Spec-v1.md) and interpreted by the [definitive Delta](../PARADIGM_DELTA.md). This narrative is not evidence of a deployed outcome.
+
 I woke to a terrible crash. The ground trembled as the floodwaters surged through our village, leaving devastation in their wake. Our homes were destroyed, and our phones were useless. Amid the chaos, a box landed by parachute, carrying a glimmer of hope.
 
 ### Connecting with the World
@@ -36,4 +38,4 @@ When the truck driver accepted our supplies, the sender recorded the handoff too
 
 Our Community had a Need for a continuing space to coordinate under our chosen rules. When keeping the messages became too much for one person's device, we arranged a secure storage stream through the composable API. Our responsible parties and permissions stayed the same. At each agreed resolution, the exchange's communications and handoffs were bundled into identical receipts, written simultaneously to the required chains and mutually checked—even the encrypted portions. We chose which evidence to disclose through our facets.
 
-The same records could show who did what with public resources and where a request was delayed, while protecting sensitive details. The general civic disclosure policy remains an open design choice; our story does not make private chains public.
+The same records could show who did what with public resources and where a request was delayed, while protecting sensitive details. Existing transparency policies govern publicly funded exposure. Citizen exposure is always anonymous, and owners of pooled Needs may publish outstanding unmet Needs as a Community-displayable datastream; private chains are not public.

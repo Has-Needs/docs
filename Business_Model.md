@@ -20,9 +20,9 @@ For example, a participant can offer a chosen audience-reach attribute and negot
 
 ### The Revenue Model: 5% of Verified Cost Savings
 
-The protocol's revenue is derived from a single source: a **5% commission on the independently verified cost savings** generated for an institutional partner during a specific deployment.
+The commercial proposal is a **one-time fee equal to 5% of mutually assessed, realized efficiency savings** for an institutional partner during an agreed deployment, with independent verification of eligible savings. It is a proposed payment model, not a fee on total disaster losses or an established revenue result.
 
-**How it Works (The Disaster Relief Example):**
+**Illustrative calculation, not an observed deployment:**
 
 1.  **Establish a Baseline:** A county government has historical data showing that their average cost for delivering essential services (water, food, shelter) during a hurricane is **$100 million**.
 2.  **Deploy Has-Needs:** During the next hurricane, the county uses the Has-Needs protocol to coordinate aid. The protocol's ability to aggregate Needs, enable efficient peer-to-peer logistics, and provide real-time data dramatically reduces waste, fraud, and overhead.
@@ -41,4 +41,6 @@ This creates a virtuous cycle, making the Has-Needs protocol a scalable and ethi
 
 ## Execution and evidence
 
-A Need is a smart contract with standard templates and custom options. The WORKING state connects its involved Has and Needs during execution, including delegated responsibility and controlled API streams. Outcomes—including agreed no-deal or expiry—produce identical receipts written simultaneously and mutually verified, with encrypted contents still corroborable. Community storage preserves permissions; organizational fulfillment informs the self-pruning tree. [Detailed mechanics and examples](./WORKING_CONTRACTS_AND_DELEGATION.md) also distinguish civic accountability from the still-open public-funding disclosure policy.
+A Need is a smart contract with standard templates and custom options. The WORKING state connects its involved Has and Needs during execution while committed assets remain unavailable for ordinary matching. It has no effect on the personal receipt-chain. Only successful value exchanges produce identical receipts written simultaneously and mutually verified; cancellation, expiry, and ordinary non-completion create no failed exchange receipt or automatic penalty. An accepted smaller amount requires cancelling the original contract and creating a new correct-amount contract, with actual resource custody preserved.
+
+Community storage preserves permissions and organizational fulfillment informs the self-pruning tree. Existing transparency policies govern exposure of publicly funded operations, with citizen exposure always anonymous. Owners of pooled Needs may publish outstanding unmet Needs as a Community datastream when they choose. [Detailed mechanics and examples](./WORKING_CONTRACTS_AND_DELEGATION.md) explain these relationships without adding a separate civic disclosure regime.

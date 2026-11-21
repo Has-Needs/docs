@@ -44,6 +44,8 @@ A Data View is a projection over objects the participant owns or is authorized t
 
 Changing a Data View changes representation and attention, not ownership.
 
+The active Persona, permissions, semantic scope, and disclosure state determine what appears. A valid Has or Need does not require a map pin. Locally supplied words, images, and distinctions can remain different across communities; the interface may show a proposed mapping without treating it as universal equivalence. Keep declared meaning, evidence of successful resolution, and later safety/validation evidence distinguishable. Older evidence can become less relevant to the current view without being erased. V1 owns the underlying ontology and authorization rules.
+
 Examples:
 - My Needs
 - My Has
@@ -89,13 +91,27 @@ Participant-configured filters can bring relevant events forward beyond grey-lis
 
 ## 3.2 Refinement, waiting, and agency
 
-A participant can choose among current matches, say “These do not fit,” refine the Need, or keep it waiting. Adding context over time—such as an image of a desired chair—can refine matching; the participant can identify which properties of the reference matter. The personal relevance engine assists this dialogue; see [Core Features §8](./Core_Features.md#8-local-ontology-and-resolution-evidence).
+A participant can choose among current matches, say “These do not fit,” refine the Need, or keep it waiting. Adding context over time—such as an image of a desired chair—can refine matching; the participant can identify which properties of the reference matter. The personal relevance engine assists this dialogue through the inspectable preferences below.
 
 An unmatched Need remains a valid expression of intention. It may stay active, be refined, be saved for later outside active matching, or be removed through an explicit choice. Saved Needs can help the owner recognize recurring interests or dream topics without the system judging the aspiration unrealistic. Creation and last-refinement dates provide a quiet invitation to keep, revise, save, or let go, without escalating urgency or treating age as failure. These are presentation and discovery choices, not additional protocol relation states.
 
 Agency comes from understandable consequences: visible ordering, reversible filter changes, inspectable suggestions, and control over attention. Candidate selection has no chance-based award, shuffle-to-win, mystery reveal, suspense animation, artificial countdown, or winner/loser framing. After agreement, unsolicited comparisons with supposedly better alternatives should not provoke “what you could have won.” Background random verification remains an evidence-sampling process.
 
 Research on [counterfactual outcome processing](https://doi.org/10.1016/j.neuroimage.2026.122303) motivates examining how comparison changes emotional evaluation. These interface choices are design guidance to evaluate, not findings established by that gambling experiment. Greater neural activation alone does not establish satisfaction, fuller participation, or a gambling response.
+
+### Context-sensitive preference learning
+
+The relevance engine develops a personal relationship with the participant: relevant to this person, this Persona, this Need, and this moment. Matching criteria and context can enrich the owner's personal ontology as scoped relationships, conditions, and exceptions rather than a flat permanent preference list. “For motorcycle use, prefer leather; for travel, prioritize low weight” preserves context. This is the Baroque design direction: rich personal meaning underneath a stable interface, with detail brought forward by focus.
+
+Keep explicit preferences, Need- or Persona-specific preferences, and tentative inferences distinguishable. A viewed or rejected candidate does not itself establish a preference or become trust evidence. Proposed learning remains inspectable and correctable; the owner can mark a criterion essential, flexible, limited to this Need, remembered for a Persona, or forgotten. Preference learning does not turn a suggestion into authoritative ontology, a completed-resolution edge, permission to disclose, or an exchange commitment.
+
+The engine can talk back in terms of relevance: “No current matches meet these criteria,” “A wider distance includes six more candidates,” or “Should the curved wood in this reference image influence this Need?” The participant teaches it which distinctions matter. It explains available possibilities without prescribing what the participant ought to want. This personal dialogue and its learning remain within owner-controlled scope; sharing follows existing Persona and ontology permissions. 
+
+## 3.3 Standing Needs and professional facets
+
+A business can publish a standing Need while participants' Persona Managers privately evaluate relevance. The business receives only responses the participants authorize, not a list of everyone who qualified or declined. A professional facet can expose selected training or apprenticeship attestations, exchange receipts, project patterns, or cadence without exposing unrelated history. A return visit could mean maintenance, repeat business, or rework; evidence is presented for the viewer's judgment rather than converted into a universal reputation score.
+
+Keep the provenance and freshness of an external credential or audience metric visible. A university or payment provider may supply a narrow attestation through an authorized API, but the claim does not become true merely because someone recorded it. These views use the same permissions as other evidence; see the [implementation profile](./Tech_Stack.md) for provenance and access boundaries.
 
 ## 4. RGB as the visual lingua franca
 
@@ -105,7 +121,7 @@ It is **not** the canonical data encoding and does not pretend that arbitrary da
 
 Instead, each authorized source can be rendered as a color field, gradient, intensity, pattern, or RGB layer while retaining provenance to its underlying data.
 
-This gives heterogeneous sources a shared human-facing surface.
+This gives heterogeneous sources a shared human-facing surface. Georeferenced, tabular, sensor, and participant-supplied inputs need adapters that retain their units, meaning, permissions, and provenance; a shared rendering surface does not remove those requirements. Alpha/opacity controls can adjust layer prominence or compare historical views without changing the underlying source values.
 
 ## 5. Data Stories
 
@@ -121,13 +137,14 @@ Possible operators include:
 - addition;
 - subtraction / difference;
 - multiplication;
+- division / ratio;
 - intersection;
 - threshold;
 - mask;
 - normalization;
 - temporal comparison.
 
-The source data remains unchanged. The expression creates a derived semantic relationship.
+The source data remains unchanged. The expression creates a derived semantic relationship. Keep the formula, components, input scopes, and transformation legible and inspectable when a story is saved or shared. A useful visual relationship does not by itself establish a valid causal model.
 
 If useful, a story can be:
 - named;
@@ -174,21 +191,23 @@ Equivalent semantics must remain available through:
 
 The renderer must never redefine the protocol. **Core interface flow:** use the provided graphical actions to create a Has or Need, select an official basic contract type, work with relevant counterparties, and confirm completion. Participants provide the content and local meaning. There is no additional adaptation layer or separate test of whether the application conforms to a user-authored visual world.
 
+Invitations, including Community QR invitations, lead to the Has-Needs application. The app creates the account required for interaction. Accessible channels support participation through that account; they do not establish an off-app email-contract or standalone-wallet path.
+
+**Existing visual language awaiting asset recovery.** The original design, which the author is supplying, includes left-to-right transaction reading, an empty square linked to a filled square for ownership transfer, a diagonally half-filled square for temporary possession, a Community hexagon, and individual versus collective interaction arrangements. The original artwork and exact six-type inventory must be recovered before assigning final names or reconstructing icons. These descriptions preserve evidence of the existing language; they are not a newly invented list of six official primitives.
+
 ## 8. Working, independent disclosure, and relationship inspection
 
-**The Persona Manager is the concierge for all user-created personas; no interface exposes the underlying private chain to an outside party.** After a job is finished, the vendor and customer each independently mark it complete. Both can review the transaction and communications, optionally add their own free-form comments, and decide what to leave plaintext or encrypted. Each sees the other's contribution and exposure settings **before committing**, but cannot edit, delete, or suppress the other's statement. Show **Not ready / Ready to commit** for each participant. A change in the proposed record resets readiness for the changed version. Once all required parties are ready, Persona Managers coordinate simultaneous writing of identical canonical receipts. Valid on-chain receipts themselves establish completed exchange; do not show a redundant “verified completed exchange” label.
+**The Persona Manager is the concierge for all user-created personas; no interface exposes the underlying private chain to an outside party.** After a job is finished, the vendor and customer each independently mark it complete. Both can review the transaction and communications, optionally add their own free-form comments, and decide what to leave plaintext or encrypted. Each sees the other's contribution and exposure settings **before committing**, but cannot edit, delete, or suppress the other's statement. Show **Not ready / Ready to commit** for each participant. A change in the proposed record resets readiness for the changed version. Once all required parties are ready, Persona Managers coordinate simultaneous writing of identical canonical receipts. Show completion only when all required chains contain the same valid canonical receipt and mutual verification succeeds; a missing required write or interrupted finalization is not completion. Do not add a redundant “verified completed exchange” label.
 
-Show accepted obligations and progress from the pending journal separately from
-final personal-chain receipts. An agreed template expiry can also authorize release with an on-chain outcome. Otherwise, a cancellation request remains pending until the
-required agreement exists. Mutual cancellation records the actual resolution;
-the interface must not imply delivery or launch an automatic reverse exchange.
+Show accepted obligations and progress from the pending journal separately from final personal-chain receipts. WORKING has no effect on the personal receipt-chain. Show committed assets as unavailable for ordinary matching and explain which goals are blocked by their unresolved commitments. Cancellation, expiry, and ordinary non-completion produce no failed exchange receipt or automatic penalty. Release follows the contract and actual resource disposition; the interface must not imply delivery or launch an automatic reverse exchange.
+
+When the parties accept a smaller amount, the interface cancels the original contract and creates a new contract for the correct amount. Do not offer partial finalization of the original contract. Preserve the actual custody of resources during this transition. Recreating an already committed asset does not release its original binding and risks inconsistent records and grey-list anomalies.
 
 Render authorized receipt-derived event links without showing or traversing underlying private personal chains. A disputed event can be enlarged and brought forward for selection, then followed only into specifically permitted counterpart context. This can reveal a repeated pattern or restore
 confidence in someone affected by a problematic counterpart. Do not assign a
 virus icon or stored reputation number to the person.
 
-Distinguish mutual cancellation, unresolved Working, dispute, and verified
-canonical hash discrepancy. Short history indicates limited evidence. A declined
+Distinguish mutual cancellation, unresolved WORKING, disagreement, and a demonstrated canonical hash discrepancy. Ordinary non-completion alone does not establish a discrepancy or grey-list condition. Short history indicates limited evidence. A declined
 unaccepted invitation is not automatically a permanent interaction record; its
 possible display and disclosure rules remain open. Provide equivalent text and
 screen-reader access to every event and relationship.
@@ -208,8 +227,8 @@ to evaluate, not a guaranteed psychological outcome.
 
 ## Contract execution, delegation, and outcome views
 
-Present a Need as a smart contract with standard templates and custom options. Use **the WORKING state** for the connected Has and Needs while it executes. Show the authorized responsible party, delegate, handoff evidence, outcome conditions, and any agreed expiry. A no-deal outcome uses the same record flow; a proposed candidate that was never accepted does not acquire one.
+Present a Need as a smart contract with standard templates and custom options. Use **the WORKING state** for the connected Has and Needs while it executes. Show the authorized responsible party, delegate, handoff evidence, outcome conditions, and any agreed expiry. Only successful value exchange produces an on-chain exchange receipt. Cancellation and contract-authorized release remain distinct from that receipt flow.
 
 For shipping, let the sender and driver record their handoff and the agreed departure cutoff. Receiving controls distinguish a delegated pooled-resource representative from an individual recipient or their delegate. For an organizational request, show the actual fulfilling worker and authorized fallback path from the self-pruning tree.
 
-Stream controls use the composable API's existing permissions: who provides which data, to whom, for what purpose, and for how long. A Community can route its communications to secure storage without giving the provider new reading rights. Facet previews distinguish public/plaintext evidence from encrypted details; encrypted equality remains corroborable. Civic views should show accountable contribution and expenditure within the selected policy, with safety-sensitive detail protected. See [the WORKING state, delegation, and streams](./WORKING_CONTRACTS_AND_DELEGATION.md).
+Stream controls use the composable API's existing permissions: who provides which data, to whom, for what purpose, and for how long. A Community can route its communications to secure storage without giving the provider new reading rights. Facet previews distinguish public/plaintext evidence from encrypted details; encrypted equality remains corroborable. Civic views follow existing transparency policies for exposure of publicly funded contribution and expenditure. Citizen exposure is always anonymous. Owners of pooled Needs may choose to publish outstanding unmet Needs as a Community datastream; show that publication choice explicitly, without treating pooling as permission to expose the Needs. See [the WORKING state, delegation, and streams](./WORKING_CONTRACTS_AND_DELEGATION.md).

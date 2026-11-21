@@ -2,46 +2,31 @@
 
 **What do you have? What do you need? What can we do together?**
 
-**[Start with the introduction](./INTRODUCTION.md)** · [V1 specification](./Has-Needs-Spec-v1.md) · [Core features](./Core_Features.md) · [UI vision](./UI_Vision.md)
+Has-Needs is a post-capitalist architecture for sovereign human cooperation, grounded in rescue, disaster response, mapping, and community organizing. People and communities decide what has value, choose their exchanges, and retain evidence of successful cooperation. Currency is one possible form of value.
 
-Has-Needs is a **post-capitalist architecture for sovereign human cooperation**, developed from direct experience in rescue, disaster response, crisis mapping, and community organizing. Individuals and communities determine what has value, choose their exchanges, and retain evidence of what they accomplish. Currency is one possible form of value.
+**[Read the introduction](./INTRODUCTION.md).** Agents and technical readers begin with the [Paradigm Delta](./PARADIGM_DELTA.md), then the relevant [V1 specification](./Has-Needs-Spec-v1.md) sections.
 
-Its guiding tenets include **individual sovereignty, consent, reciprocal value, fluid organization, and constant feedback**. Together they inform a prosocial architecture built around recording value exchanges and structurally preventing extractive behavior.
+## The document set
 
-## From Needs to completed value exchanges
+| Document | Purpose |
+|---|---|
+| [Introduction](./INTRODUCTION.md) | The human purpose and whole-system explanation |
+| [Paradigm Delta](./PARADIGM_DELTA.md) | How to reason from the architecture, with agent comprehension checks |
+| [V1 specification](./Has-Needs-Spec-v1.md) | Normative protocol rules and conformance cases |
+| [WORKING guide](./WORKING_CONTRACTS_AND_DELEGATION.md) | Execution, delegation, streams, and three worked examples |
+| [Contract library](./CONTRACT_PRIMITIVES.md) | Arrangements using the common interaction grammar |
+| [UI Vision](./UI_Vision.md) | Candidate exploration, participant control, existing visual language, and accessibility |
+| [Implementation profile](./Tech_Stack.md) | Replaceable technologies, data boundaries, and engineering priorities |
+| [White paper](./HAS_NEEDS_WHITE_PAPER.md) | Argument, research foundations, hypotheses, and evaluation |
+| [Business model](./Business_Model.md) | The savings-based funding proposal and its assumptions |
+| [History](./HISTORY.md) | The personal account and dedication |
+| [Advisors](./Advisors.md) | Distinguished intellectual and professional counsel: Dr. William B. Miller, Jr. and Dr. Dan Diamond |
+| [Personas and reader perspectives](./Persona%20Files/README.md) | Relatable stories for different readers, plus supporting research |
 
-One person expresses a **NEED**; another offers a **HAS**. These independently created, anonymous objects can be compared with local knowledge of previously completed exchanges. The matching engine presents possibilities to the Need owner, who chooses which to pursue; the Has owner then decides whether to consent. **Humans decide whether a match is useful, what to disclose, and whether to accept an agreement.**
+## Authority and status
 
-With mutual agreement, the objects enter **WORKING** while the Need's smart contract executes. A completed value exchange produces identical receipts on the participants' personal receipt-chains. The chains reinforce one another in a *forest of chains*, whether receipt contents remain encrypted or are selectively disclosed.
+V1 defines protocol behavior. The Delta teaches its premises and distinctions; supporting documents explain the same architecture without redefining it. [AGENTS.md](./AGENTS.md) provides the short reading and change instructions. The project lead adopts material design changes; an AI proposal, implementation shortcut, or older document does not establish a new rule.
 
-Plaintext information that participants choose to make available from completed value exchanges contributes to **local ontologies**. Independent labels and the outcomes of actual exchanges help these ontologies reflect overlapping languages, cultures, and circumstances, improving subsequent matching. People contribute context without editing the resulting ontology directly.
+This is the current standardized document set, adopted on 20 November 2026. The original visual contract artwork is being recovered with the author. Identified engineering profiles and evaluation remain separate from the established architectural decisions.
 
-## What the architecture makes possible
-
-In a disaster, people possess firsthand knowledge that rescue and aid organizations urgently need. Has-Needs is designed to give survivors a voice, continuous feedback, and the ability to coordinate with one another before outside help arrives. Communications are designed to use available networks and degrade gracefully when connectivity changes.
-
-The GIS-based **Globe UI** provides a familiar sense of place, makes existing support relationships more visible, and supports accessible participation through geographic views, icons, text, speech, SMS, and assistive interfaces. Fine-grained, participant-owned information can be consumed, combined into visual layers, or offered as streams under individually chosen terms.
-
-**Designed emergence** extends these interactions into recovery and ordinary life. Pooling Hases and Needs can speed access to essentials while drawing people into practical cooperation. Communities form and govern themselves; completed exchanges improve local matching, and unmet Needs remain visible to authorized participants. Commerce, public services, and participatory science grow from the same primitives.
-
-Individual control continues through disclosure and use: the Persona Manager keeps core identity and actual location permanently secret, while scoped agreements define what others may access and for what purpose. A valid, active contract token provides positive evidence of authorized use; independent receipt evidence can be carried across institutions and jurisdictions.
-
-## Explore Has-Needs
-
-- [Introduction](./INTRODUCTION.md): the intended experience, mechanism, and social implications
-- [V1 specification](./Has-Needs-Spec-v1.md): architecture, invariants, and implementation requirements
-- [Core features](./Core_Features.md): matching, receipts, consent, and persona management
-- [UI vision](./UI_Vision.md): globe, visual layers, accessibility, and data streams
-- [WORKING contracts and delegation](./WORKING_CONTRACTS_AND_DELEGATION.md): terms, progress, and outcomes
-- [Development roadmap](./ROADMAP.md) and [experiments](https://github.com/Has-Needs/code): implementation progress
-- [Origins](./HAS_NEEDS_ORIGINS_AND_INTELLECTUAL_HISTORY.md) and [development history](./HISTORY.md): the longer design history
-- [AI interaction and learning](./AI_INTERACTION.md): interpretation and the paradigm delta
-- [White paper](./HAS_NEEDS_WHITE_PAPER.md): broader context
-
-### *Dedication*
-
-> This work is dedicated to the memory and legacy of Ishi, whose story as the last known member of his people echoed through my own foster-childhood—teaching me resilience, and perspective. In Ishi’s quiet courage and unbroken dignity, I learned the value of personal sovereignty and how mutual respect knits impossible divides.
-
-## Historical exports
-
-The [PDF white paper](./WhitePaper.pdf) is a retained historical export, not the current contract description. For current mechanics, use the V1 specification and [WORKING contracts guide](./WORKING_CONTRACTS_AND_DELEGATION.md).
+There is one active version of each core document. The personas remain as a collection of useful reader perspectives; they are not treated as redundant technical versions. Previous drafts, duplicated summaries, historical audits, and old PDF exports are excluded from the working repository. Useful unique material is integrated into the documents above; original sources remain recoverable outside the active files and through Git history.

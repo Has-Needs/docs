@@ -1,3 +1,5 @@
+> Illustrative scenario. Current protocol rules are defined in [V1](../Has-Needs-Spec-v1.md) and interpreted by the [definitive Delta](../PARADIGM_DELTA.md). This narrative is not evidence of a deployed outcome.
+
 # A pooled delivery and a request that finds its worker
 
 A Community forms around a Need for a collective space to coordinate repairs under its chosen DAO policies. Purpose, governance, responsible parties, and permissions are terms of a standard smart-contract template with custom options. Its one-to-many match can remain open-ended in the WORKING state.
@@ -10,8 +12,8 @@ A municipal repair request follows authorized delegation through the org chart u
 
 When the Community's originator cannot comfortably store the growing communications, its Need authorizes responsible parties to stream them to a secure storage channel through the composable API. The same API mechanism supplies personal data streams. Storage preserves the permission structure and does not entitle the provider to read or act beyond the contract.
 
-At each authorized resolution, the complete exchange—including delegation, delivery handoffs, and communications—is encapsulated in identical receipts written simultaneously to required participants' chains and mutually verified. Encrypted entries remain corroborable. An agreed expiry or no-deal resolution is recorded through that same mechanism.
+At each successful value exchange, the complete exchange—including delegation, delivery handoffs, and communications—is encapsulated in identical receipts written simultaneously to required participants' chains and mutually verified. Encrypted entries remain corroborable. Waiting, cancellation, and expiry do not produce exchange receipts or automatic grey-list penalties.
 
-The contribution and expenditure record helps reconcile the budget and identify administrative bottlenecks. Who did what can be accountable while sensitive whereabouts and operational details are obscured. Whether publicly funded work requires a particular transparency policy or a standard civic encryption/access profile remains to be decided.
+The contribution and expenditure record helps reconcile the budget and identify administrative bottlenecks. Who did what can be accountable while sensitive whereabouts and operational details are obscured. Existing transparency policies govern publicly funded exposure. Citizen exposure is always anonymous, and owners may publish outstanding pooled Needs as a Community-displayable datastream.
 
 See [the shared contract mechanics](../WORKING_CONTRACTS_AND_DELEGATION.md).

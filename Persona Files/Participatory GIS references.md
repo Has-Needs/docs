@@ -1,3 +1,5 @@
+> Illustrative scenario. Current protocol rules are defined in [V1](../Has-Needs-Spec-v1.md) and interpreted by the [definitive Delta](../PARADIGM_DELTA.md). This narrative is not evidence of a deployed outcome.
+
 # GIS References
 
 ### Participatory GIS aims to help communities realize their valuable knowledge resources

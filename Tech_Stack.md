@@ -1,8 +1,8 @@
-# Has-Needs Reference Implementation Candidates
+# Has-Needs implementation profile and engineering roadmap
 
-**Status:** Non-normative implementation guidance aligned to [Specification V1](./Has-Needs-Spec-v1.md).
+**Status:** Implementation guidance aligned to [V1](./Has-Needs-Spec-v1.md), not a claim of implementation conformance. Read the [Paradigm Delta](./PARADIGM_DELTA.md) for architectural interpretation. The protocol owns its identity, authorization, and receipt model; libraries and transports serve that model.
 
-Has-Needs defines its architecture independently of any vendor stack or external blockchain. The **eUTXO contract model** informs Needs; the **NFT identity and provenance model** informs Has objects. The reference technologies below are replaceable implementation candidates. Personal receipt histories belong to Has-Needs itself.
+The tables distinguish adopted architectural boundaries from replaceable implementation candidates. An experimental library is not selected merely because it appears here. Current engineering work must demonstrate the behavior defined by V1 rather than redefine it through a chosen stack.
 
 ## Core implementation profile
 
@@ -44,30 +44,66 @@ The same semantic objects should be able to cross multiple transports, including
 
 No transport becomes the authority for object meaning.
 
-## Persona, disclosure, and identity
+Invitations lead to the Has-Needs application, which creates the account required for interaction. Accessible channels operate through that participation model; an email agreement or standalone external wallet is not a substitute. The [UI Vision](./UI_Vision.md) defines the candidate views, refinement controls, and recovered visual-language boundary.
 
-The Persona Manager and OCA interfaces are architectural requirements; their specific libraries are not yet fixed.
+## Data and replication
 
-**Identity and contract-access profile:** one owner-held receipt history supports privately separated personas. A standing signed declaration may withhold default permission for identity use. Every protected-field access is checked against a scope-limited, revocable grant; a short-lived per-contract API or equivalent capability returns only the authorized output and terminates future access following effective revocation. Storage or hosting is not identity custody, and no shared third-party account or DID directory is required to discover or validate the participant. Privacy tests must attempt cross-persona correlation, unauthorized lateral-field access, adaptive probing, and replay after revocation.
+### Description, identity, and authorization
 
-A conforming implementation must support:
-- contextual personas;
-- progressive disclosure;
-- revocable/limited capabilities where feasible;
-- *unretrievable actual participant location* from protocol-visible APIs, persisted artifacts, shared objects, relays, journals, receipts, and routing rinds;
-- geographic applicability for objects independent of the issuer's position;
-- bounded local or cryptographically protected proximity checks without publishing coordinates;
-- owner-scoped Data Views;
-- authenticated object lineage;
-- provable continuity/uniqueness appropriate to interaction risk.
+Description, storage, permission, and proof have separate responsibilities:
 
-### DXOS, OCA, and Has-Needs layering
+| Component | Responsibility |
+|---|---|
+| OCA Capture Base and linked overlays | Describe fields, meanings, languages, formats, transformations, and sensitivity |
+| Persona Manager | Maintain the private personal chain and separated personas; coordinate authorized projections and protocol actions |
+| Need contract and authorization mechanism | Check recipient, purpose, permitted fields or predicates, duration, current grant, and authorized transitions |
+| Contract-specific capability API | Return only the authorized field, predicate, proof, derivative, or live stream |
+| DXOS/ECHO or another replica substrate | Persist and synchronize selected data within chosen storage-sharing boundaries |
+| Pending journal and canonical receipts | Preserve authorized progress separately from successful-exchange evidence |
 
-The [DXOS/OCA architectural guide](./DXOS_OCA_ARCHITECTURE.md) explains the division of responsibility. OCA's Capture Base and linked overlays describe fields, context, labels, formats and sensitivity; OCA alone is not an access, consent or encryption rules engine. The Persona Manager and a separate capability gate enforce exactly which field, predicate or live data stream can be projected per authorization.
+An OCA **Capture Base** describes structural attributes, such as shirt size or a voice sample; linked overlays add labels, units, mappings, transformation instructions, and sensitivity. These descriptions are distinct from a person's protected values and from permission to use them. The person begins with their own expression, dialect, or accessible modality. OCA descriptions can support interpretation without imposing compulsory starter categories or requiring standardized labels before exchange.
 
-DXOS ECHO is an optional local-first store and replica mechanism. Its Spaces are sharing boundaries, not purpose-specific access contracts. A recipient-readable plaintext replica is already disclosed and may not be retractable. Live personal data SHOULD flow through a narrow owner-controlled API with grant checks rather than copying raw records into other Spaces. DXOS HALO/MESH can support keys and networking without serving as Has-Needs' authoritative personal identity or ledger.
+A sensitive overlay flags an attribute; the Persona Manager and authorization mechanism enforce the grant. Structural description, semantic context, persona sensitivity, contract-specific projection, and provenance are conceptual Has-Needs layers—not a claim that each is a standardized OCA overlay type. Disclosure is not a compulsory sequence: a recipient can receive a shirt-size predicate without first seeing the person's name, picture, or address.
 
-Keep independent provenance references for OCA bundle/schema, signed source, derivation, grant and revocation, Pending events, and final canonical receipt. Their attestations prove distinct things: schema hashes alone do not prove authorship, consent, or physical truth.
+### A narrowly authorized data exchange
+
+A clothing vendor can express a Need to learn whether an offering fits size M. The owner can authorize `shirt_size_is_M = true` for that vendor, purpose, and duration without releasing raw measurements, hair color, other personas, or the source file. The Need-owned journal preserves the accepted scope and progress; only successful value exchange yields reciprocal receipts. A stronger attestation or a numerical measurement requires a further or amended authorization, not inference from the earlier permission.
+
+The converse also works: a participant offers an audience-reach predicate as a Has under a professional Persona. A platform-issued attestation can support the claim without exposing followers or civil identity. Permission to promote a product is a separately scoped use, not blanket account access. OCA describes the request; it does not grant permission or prove that the claimed audience exists.
+
+### Provenance and derivatives
+
+Keep independent, linked references for:
+
+- the origin claim and protected source artifact;
+- the source's version-specific integrity commitment;
+- any issuer, witness, measurement, or qualification attestation;
+- transformation lineage from source to derivative;
+- the recipient-specific scope, output, purpose, and duration grant;
+- authenticated revocation or supersession affecting future controlled use;
+- authorized pending events and the final successful-exchange receipt.
+
+A schema hash, source signature, transformation record, and consent grant establish different propositions. A view can show permitted provenance for a derived voice or likeness without exposing the source recording. Cryptographic integrity does not automatically establish authorship, physical truth, lawful ownership, or a legal remedy.
+
+## Replication is not consent
+
+DXOS/ECHO is an optional CRDT-backed store for offline work and selected collaboration. Its Spaces are storage-sharing boundaries, not field-level Has-Needs contracts. Do not replicate an entire unencrypted personal capture record merely to disclose one permitted field. Owner-private sources, encrypted payload partitions, and per-recipient projections must preserve the narrower grant. DXOS HALO/MESH can support devices and transport without becoming Has-Needs' personal identity authority or ledger.
+
+A recipient-readable plaintext replica is already disclosed and may not be retractable. A common public key, replication handle, stable owner identifier, or global chain pointer must not silently correlate separate personas. Recipients receive specific authorized projections and receipt-linked evidence rather than direct access to the private chain.
+
+Storage can use a local filesystem or embedded database, CRDT replication, appropriately scoped content-addressed objects, participant-chosen backups, or semantic Friend-node caches. A hash cannot reconstruct lost payload bytes: retention, redundancy, retrieval, and capacity need explicit profiles. An isolated VM per Need remains an unselected candidate.
+
+### Live access and revocation
+
+A bounded API checks the recipient and effective grant on each controlled request and returns only the authorized projection. A signed standing declaration can withhold default permission for protected identity use; a discoverable Has or matching Need is not an access grant. Revocation ends future controlled access under the effective policy, not copies already exported. Offline implementation must define leases, caching, revocation propagation, replay prevention, and reconnection so stale replicas cannot indefinitely supply new values under an obsolete grant.
+
+A Community can obtain a communications-storage stream through the same permission mechanism. The Community selects responsible parties and grants; storage custody does not expand reading or execution authority. Owners of pooled Needs may explicitly publish outstanding unmet Needs as a Community datastream. Existing transparency policies govern publicly funded exposure; citizen exposure remains anonymous. Pooling and public funding do not create automatic publication permission.
+
+## Journals and receipt finalization
+
+The Need-owned pending journal preserves accepted commitments and authorized progress. WORKING has no receipt-chain effect; its assets remain committed and unavailable for ordinary matching. Waiting, cancellation, and contract-authorized expiry produce no failed receipt or automatic penalty. A smaller accepted amount requires cancelling the original contract and creating a new correct-amount contract, preserving actual custody. Recreating a committed asset to evade its binding risks inconsistent records and grey-list anomalies; ordinary non-completion does not itself establish such a discrepancy.
+
+Only successful value exchange produces canonical reciprocal receipts. Implementation must coordinate identical receipt content, per-contributor disclosure choices, readiness for the same version, simultaneous finalization, mutual verification, and recovery from interruption. Participant-local chain pointers may differ. Background storage replication alone is not receipt finalization. See the [WORKING guide](./WORKING_CONTRACTS_AND_DELEGATION.md) for the operational sequence and [V1](./Has-Needs-Spec-v1.md) for the normative requirements.
 
 ## Trust Kernel
 
@@ -92,7 +128,7 @@ The reference implementation should support:
 - bilateral canonical receipts;
 - chain consistency checks;
 - live presentation of chain-hop relationship evidence without storing a trust score;
-- the V1 canonical eight-hop chain verification depth;
+- the V1 chosen eight-hop reference depth;
 - lower policy-selected hop thresholds when explicitly accepted;
 - optional class-specific attestations for high-risk exchanges.
 
@@ -111,36 +147,47 @@ No proprietary or unpublished cryptographic construction is part of the V1 requi
 
 The cryptographic implementation remains modular. Candidate constructions are evaluated against their defined security properties, performance, independent review, and compatibility with sovereign disclosure.
 
-## Storage and replication
+## Jitterbug topology research profile
 
-Personal chains are Has-Needs-native append-only histories pointing to canonical final-resolution receipts. Together they form the independent *forest of chains* that preserves reciprocal interaction evidence.
+The topology research direction uses each node's own state and immediate-neighbor information to adapt connectivity without a global network map. Earlier exploration proposed a bounded set of bridging links, temporary connections to dormant or more distant peers under load or blockage, neighbor-cluster overlap, and retraction of unnecessary links when activity subsides. Neighbor-liveness checks and local rerouting are candidates to test against churn, constrained energy, and link-capacity budgets. Cuboctahedral and icosahedral geometry are design inspirations, not an adopted universal deployment geometry.
 
-Optional storage/replication technologies may include:
-- local filesystem or embedded database;
-- CRDT replication;
-- content-addressed storage such as IPFS for appropriate larger objects;
-- participant-chosen backups;
-- semantic Friend-node caches.
+The older proposed expansion ratio and minimum node-degree threshold are unadopted parameters. Degree bounds alone do not establish connectivity or fault tolerance; simulations must examine cuts, partitions, correlated failures, recovery, overhead, and leakage. No uninterrupted-service, infinite-scalability, patentability, or mathematically proven resilience claim follows from the geometric sketch. This work concerns transport connectivity, distinct from receipt-chain corroboration.
 
-Need-owned append-only pending journals separately preserve accepted Working
-commitments and progress. Compact evidence and references can be retained apart
-from large payloads. A hash cannot reconstruct content whose copies are lost;
-retention, redundancy, retrieval, expiry, and capacity obligations need explicit
-policies. A VM per Need is an unselected isolation candidate, not a requirement.
+## Engineering milestones and exit checks
 
-Storage location does not create authority. Delegated execution requires explicit
-scope and owner/delegate handoff rules; ordinary replicas do not gain permission
-to advance agreements.
+The architecture is a stable reference; encoding, concurrency, recovery, cryptographic profiles, and empirical outcomes still require engineering evidence. Work is milestone-based rather than a dated feature promise.
 
-## Versioning
+| Milestone | Work and exit evidence |
+|---|---|
+| Freeze an implementation profile | Specify object identifiers, canonical serialization/signing, journal ordering and replication, retention, and Trust Kernel fingerprint format. Independent implementers can follow the profile without guessing from legacy code. |
+| Demonstrate the minimal exchange | Exercise a Need creator, Has provider, and optional semantic Friend relay through discovery, mutual acceptance, progress, independent readiness, and identical successful-exchange receipts. Show owner-local Has/Need/WORKING views and traces under intermittent connectivity without a central inventory. |
+| Implement accessible interaction | Demonstrate the supplied visual controls, full/medium/small candidate shelves, inspectable evidence, and equivalent nonvisual/low-bandwidth participation. Recover the original contract artwork and inventory before reconstructing its official vocabulary. Data Stories and advanced custom contracts remain optional. |
+| Exercise commitment and custody failures | Test receipt-free waiting/cancellation; cancellation plus a new contract for reduced amounts; overlapping bindings completing out of acceptance order; missing goods at shipping cutoff; pooled delegates versus individual recipients; and actual custody through release. Try duplicate assets and false Hases without equating ordinary failure with tampering. |
+| Exercise authority and continuity failures | Test owner/delegate overlap, revocation and expiry under partition, creator absence, member departure, storage limits, subgroup-to-parent disclosure, key/device loss, journal convergence, and missing copies versus real canonical hash discrepancies. Changes to a proposed receipt must invalidate stale readiness. |
+| Evaluate Jitterbug and adapters | Test minimal network/semantic rinds, duplicate suppression, TTL, store/carry/forward, fast/slow planes, semantic Friend caches, constrained BLE, and at least two adapters. An opaque Need must reach a plausible Has through an intermediary unable to read its protected payload. The exact expansion/contraction algorithm remains a research profile until adopted. |
+| Validate field usefulness | Compare at least one emergency and one ordinary-use workflow: useful resolution time, completion, data disclosed, direct versus institution-mediated coordination, partition recovery, consented aggregate quality, accessibility, and perceived agency. Publish favorable, null, and adverse results. |
+| Harden and assess conformance | Select independently reviewed cryptography; test key rotation/recovery, downgrade protection, reproducible Kernel validation, repeated-query and traffic leakage, collusion, network suppression, ontology poisoning, and risk-specific abuse/Sybil resistance. Profile constrained devices and optional quantity-aware contracts. Claim conformance only against a versioned profile with reproducible results. |
 
-- Specification: **V1 working draft**
-- Implementation: **0.x experimental**
-- Candidate libraries: replaceable
-- Production/security claims: deferred until validation and independent review
+### Deployment progression
 
-## Contract-execution integration requirements
+Begin with controlled simulations of edge cases and failure recovery, then supervised exercises with emergency-management practitioners under realistic stress and resource limits. Use bounded ordinary-use and preparedness pilots to establish operational evidence before emergency deployment. Exercise success is evidence for the next evaluation stage, not proof of disaster effectiveness. An exercise venue or earlier proposed collaboration is not a confirmed partner, committed schedule, or completed deployment.
 
-Implement standard Need smart-contract templates and custom options over the existing HAS, NEED, and WORKING states. Delegation, delivery handoffs, agreed expiry, and open-ended Community participation are contract execution. The composable API must serve personal data streams and permission-preserving Community storage streams without conflating storage membership with authorization.
+### Projection and permission checks
 
-Receipt preparation includes the journal's communications, delegation, and handoffs. Finalization writes identical canonical bytes simultaneously through participating Persona Managers, with mutual verification even when contents are fully encrypted. Storage replication alone is not finalization. Each participant independently starts outward verification hops afterward. Resolution-derived routing retains authorized hierarchy fallback (the self-pruning tree). The civic encryption/disclosure profile remains an open choice; no cipher is selected by these clarifications. See [the WORKING state, delegation, and streams](./WORKING_CONTRACTS_AND_DELEGATION.md).
+A candidate implementation should demonstrate these specific negative cases:
+
+- Requesting shirt size does not release adjacent fields or a whole capture record; asking for more detail requires new scope.
+- Two personas cannot be silently linked through proof identifiers, schema handles, replication metadata, or receipt references.
+- OCA sensitivity labels and membership in a shared DXOS Space do not authorize otherwise protected values.
+- An audience-threshold or derived-voice proof reveals the approved fact and provenance, not followers or undisclosed source recordings.
+- Revoked live streams reject further controlled requests under the effective policy; reconnection does not revive a stale grant, and the UI does not promise erasure of exported snapshots.
+
+Normative conformance cases are in [V1](./Has-Needs-Spec-v1.md). Hypotheses, comparative studies, and economic evaluation belong in the [white paper](./HAS_NEEDS_WHITE_PAPER.md), not in claims that a library selection has already validated the system.
+
+## Versioning and dependencies
+
+V1 defines the architecture; an implementation remains experimental until relevant conformance evidence exists. Candidate tools such as DXOS, libp2p, IPFS, SmallWeb, OCA implementations, or cryptographic libraries remain replaceable unless explicitly adopted in a versioned profile. An adapter, storage copy, or hosted process does not acquire participant authority.
+
+- [OCA Technical Specification](https://oca.colossi.network/specification/): Capture Base, linked overlays, sensitive metadata, SAIDs, and format/label semantics.
+- [OCA Introduction](https://oca.colossi.network/guide/introduction.html): content-centric, cryptographically linked schema and semantic layers.
+- [DXOS/ECHO introduction](https://dxos.org/docs/echo/introduction/): local-first replication, offline writes, and storage-sharing boundaries.

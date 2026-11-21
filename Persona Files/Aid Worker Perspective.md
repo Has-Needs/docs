@@ -1,3 +1,5 @@
+> Illustrative scenario. Current protocol rules are defined in [V1](../Has-Needs-Spec-v1.md) and interpreted by the [definitive Delta](../PARADIGM_DELTA.md). This narrative is not evidence of a deployed outcome.
+
 This write-up aims to capture the transformation experienced by an aid worker through the adoption of Has-Needs, emphasizing the practical benefits and the shift in perspective towards a more collaborative and efficient approach to humanitarian aid.
 
 ---
@@ -30,7 +32,7 @@ Every participant's Persona Manager acts as their concierge, keeping their perso
 
 **Community Engagement:**
 - **Citizen Empowerment:** It became clear that allowing citizens to post their needs and receive what they ask for directly empowers them and builds a sense of ownership and trust.
-- **Identifying Leaders:** The system naturally highlights community organizers and those who are most helpful, eliminating the need for us to canvas the entire region.
+- **Finding Effective Contacts:** Authorized records show who contributed to completed work. We can contact relevant organizers and contributors without assigning a universal helpfulness rank or assuming unrepresented Needs do not exist.
 
 **Shift in Perspective:**
 - **Direct Impact:** Seeing the direct impact of our work through the system is incredibly satisfying. As someone trained to distrust civilian inputs, it's a relief to know that we are doing exactly what the community wants and needs.
@@ -39,7 +41,7 @@ Every participant's Persona Manager acts as their concierge, keeping their perso
 #### Operational Efficiency
 
 **Metrics and Accountability:**
-- **Live Metrics:** The platform provides us with real-time metrics, making it easier to report to donors and prove the efficacy of our efforts.
+- **Live Metrics:** Authorized records of accepted commitments, progress, and successful exchanges help us report what was done. Establishing wider efficacy requires evaluation beyond those records.
 - **Reduced Stress:** This reduces the stress on our organization to manually gather data and produce reports, allowing us to focus more on delivering aid.
 
 **Community-Centric Approach:**
@@ -58,4 +60,4 @@ The Need smart contract connects the involved Has and Needs in the WORKING state
 
 We can delegate an organizational request through the org chart to the worker who fulfills it. That worker's contribution informs the local ontology's self-pruning tree: later requests can take the recent effective route, with the hierarchy retained for fallback. The complete exchange record includes these handoffs and communications in identical receipts written simultaneously and mutually verified.
 
-The Community can stream communications to secure storage through the composable API without changing contributor permissions. Authorized responsibility and expenditure evidence supports budget reconciliation and bottleneck analysis; the public-funding disclosure policy remains an explicit choice.
+The Community can stream communications to secure storage through the composable API without changing contributor permissions. Authorized responsibility and expenditure evidence supports budget reconciliation and bottleneck analysis; existing transparency policies govern publicly funded exposure and citizen exposure is always anonymous. Owners may publish pooled unmet Needs as a Community datastream.

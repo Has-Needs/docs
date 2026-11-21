@@ -1,3 +1,5 @@
+> Illustrative scenario. Current protocol rules are defined in [V1](../Has-Needs-Spec-v1.md) and interpreted by the [definitive Delta](../PARADIGM_DELTA.md). This narrative is not evidence of a deployed outcome.
+
 This section is designed to inform government agencies about the benefits of participating in the Has-Needs platform, addressing common concerns and highlighting the practical advantages for both the agencies and the communities they serve.
 
 ---
@@ -6,7 +8,7 @@ This section is designed to inform government agencies about the benefits of par
 
 #### Introduction
 
-The Has-Needs platform is a transformative tool that citizens are already using to efficiently manage resources and respond to crises. This system offers substantial benefits to governmental agencies, making their operations more effective and transparent. Here’s why governmental bodies should be excited to participate and how they can benefit from the Has-Needs platform.
+This scenario explores how Has-Needs is designed to help citizens coordinate resources and respond to crises. This system offers substantial benefits to governmental agencies, making their operations more effective and transparent. Here’s why governmental bodies should be excited to participate and how they can benefit from the Has-Needs platform.
 
 #### Overcoming Data Ownership and Control Concerns
 
@@ -78,6 +80,6 @@ Governmental agencies have much to gain from embracing the Has-Needs platform. B
 
 A service Need is a smart contract with standard templates and custom options. Its involved Has and Needs remain connected in the WORKING state while the request is delegated through the organization to the worker who fulfills it. That worker becomes preeminent in the recorded outcome, informing the local ontology's self-pruning tree. Future requests can use the recent effective route while retaining the org chart for authorized fallback.
 
-The journal retains accepted responsibility, progress, handoffs, and communications. Resolution encapsulates these in identical receipts written simultaneously to the required participants' chains and mutually verified, including encrypted portions. Agreed no-deal or expiry outcomes are also recorded and can inform personal filters; they are not silently erased or confused with declined candidates.
+The journal retains accepted responsibility, progress, handoffs, and communications. Successful completion encapsulates these in identical receipts written simultaneously to the required participants' chains and mutually verified, including encrypted portions. Only successful value exchanges produce exchange receipts. Objects in the WORKING state affect no participant receipt chain; their committed assets are unavailable for other goals. Cancellation itself produces no receipt. An accepted reduced amount uses cancellation and a new contract.
 
-A Community's composable API can stream communications to secure storage under its chosen responsible parties and existing permissions. Civic views connect who did what with expenditure and outcomes, supporting budget reconciliation and exposing bottlenecks. The choice of standard civic encryption/access rules versus required transparency for publicly funded work remains open, with sensitive location and operational detail protected for safety. See [contract mechanics](../WORKING_CONTRACTS_AND_DELEGATION.md).
+A Community's composable API can stream communications to secure storage under its chosen responsible parties and existing permissions. Civic views connect who did what with expenditure and outcomes, supporting budget reconciliation and exposing bottlenecks. Existing transparency policies govern publicly funded exposure. Citizen exposure is always anonymous. Owners of pooled Needs may publish outstanding unmet Needs as a datastream for display within their Community. See [contract mechanics](../WORKING_CONTRACTS_AND_DELEGATION.md).

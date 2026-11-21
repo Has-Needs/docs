@@ -5,9 +5,9 @@
 *A sovereign protocol with network-level non-enumerability for discovering and preserving
 successful state transitions*
 
-**VERSION 1 RELEASE CANDIDATE — EXPERT REVIEW AND CONFORMANCE VALIDATION PENDING**
+**VERSION 1 STANDARDIZATION REVIEW DRAFT — NOT PUBLISHED; IMPLEMENTATION CONFORMANCE VALIDATION PENDING**
 
-October 2026
+November 2026
 
 **Core proposition**
 
@@ -15,13 +15,13 @@ October 2026
 It is a system for discovering and preserving successful state
 transitions.**
 
-**Architectural reduction.** After more than fifteen years of examining humanitarian, civic, social, and commercial interactions, the semantic data triplet—`[entity, relation, context]`—coalesced these scenarios into one small grammar. Only `HAS`, `NEED`, and `WORKING` are protocol relation states. The reduction removes the need to pre-build distinct interaction categories and makes new uses composable rather than exceptional.
+**Architectural reduction.** After more than fifteen years of examining humanitarian, civic, social, and commercial interactions, the semantic data triplet—`[entity, relation, context]`—coalesced these scenarios into one small grammar. Only `HAS`, `NEED`, and `WORKING` are protocol relation states. The four explanatory elements—sovereign individual, Has, Need, and Community—describe participants and propositions, not four relation states. The reduction removes the need to pre-build distinct interaction categories and makes new uses composable rather than exceptional.
 
 # Document status
 
-**Document authority.** This is the canonical Has-Needs V1 architectural specification. It defines an independent, sovereignty-first protocol for human exchange, including its architectural invariants, implementation expectations, and areas requiring validation. Its transport, storage, cryptography, and application framework choices remain replaceable; proposed human outcomes remain subjects for participatory evaluation.
+**Document authority.** V1 is the normative Has-Needs architectural specification. This standardized edition incorporates the author's decisions adopted on 20 November 2026; it does not assert implementation conformance. It defines an independent, sovereignty-first protocol for human exchange, including its architectural invariants, implementation expectations, and areas requiring validation. Its transport, storage, cryptography, and application framework choices remain replaceable; proposed human outcomes remain subjects for participatory evaluation.
 
-The [Paradigm Delta](./Has-Needs_Paradigm_Delta_Review_2026-10-14.md) is a primer for interpreting this architecture without importing conventional software assumptions. The [AI interaction companion](./AI_INTERACTION.md) separately preserves additional historical context. Neither document changes the normative requirements stated here.
+The [Paradigm Delta](./PARADIGM_DELTA.md) explains this architecture without importing conventional software assumptions. It interprets the normative requirements stated here rather than establishing another architecture. [Agent instructions](./AGENTS.md) define the reading order and update discipline.
 
 **Design discipline.** The specification distinguishes enduring architectural properties, requirements for conforming implementations, and open or replaceable engineering decisions. Validation of an implementation and evaluation of human outcomes are separate tasks.
 
@@ -46,7 +46,7 @@ The capitalized terms MUST, MUST NOT, SHOULD, SHOULD NOT, and MAY follow BCP 14 
 
 ## Has-Needs conceptual glossary
 
-These definitions describe Has-Needs behavior, not merely analogies to existing platforms. A familiar term does not import an external system's authority, business model, or assumptions. See [the Paradigm Delta](./Has-Needs_Paradigm_Delta_Review_2026-10-14.md) for common misreadings and their corrections. Normative rules and detailed schemas in the numbered sections govern over these short explanations.
+These definitions describe Has-Needs behavior, not merely analogies to existing platforms. A familiar term does not import an external system's authority, business model, or assumptions. See [the Paradigm Delta](./PARADIGM_DELTA.md) for common misreadings and their corrections. Normative rules and detailed schemas in the numbered sections govern over these short explanations.
 
 | Term | Meaning in Has-Needs | Do not confuse with |
 |---|---|---|
@@ -57,7 +57,7 @@ These definitions describe Has-Needs behavior, not merely analogies to existing 
 | **Match candidate** | A possible fit found or suggested by discovery tools, including AI. | A decision, reservation, or binding assignment. People choose whether to accept. |
 | **Need authority** | The authorization path through which a Need accepts commitments and permitted state changes. Its owner is the primary recipient of updates, subject to accepted collective-pool terms. | A global scheduler, an institution's presumed power, or an offline provider's unilateral assignment. |
 | **Pending journal** | Need-owned evidence of accepted commitments, contract-relevant events, and associated communications during WORKING. | A separate mediator, universal transaction log, or automatic completion merely because progress was reported. |
-| **Completion / canonical receipt** | Satisfaction or another agreed resolution under the Need's terms, verified by identical canonical receipts recorded on all required personal chains. | A proposed match, mutual Ready alone, payment settlement, or a unilateral declaration. |
+| **Completion / canonical receipt** | Successful value exchange under the accepted Need's terms, recorded in identical canonical receipts on all required personal chains. | A proposed match, mutual Ready alone, payment settlement, or a unilateral declaration. |
 | **Personal chain / forest of chains** | Each participant's independently held continuity of completed receipt evidence; collectively, many such chains form a forest. | A public blockchain, one global ledger, or unrestricted browsing of other people's histories. |
 | **Persona Manager** | The participant-side authority for identity facets, scoped disclosure, permissions, and authorized presentation of evidence. | A platform account manager or identity broker. |
 | **Permission token / contract** | Verifiable, bounded authorization for a particular information use or exchange, under the relevant recipient, purpose, scope, and duration. | A blanket privacy-policy checkbox or automatic legal determination. |
@@ -142,7 +142,7 @@ objects are mutually accepted into an exchange, their relation becomes
 propose candidate matches; the human participants choose whether to proceed.
 A separate, authorization-checking protocol mechanism—not the AI—performs
 state changes, preserves accepted commitments in the pending journal, and records
-final resolutions in identical personal-chain receipts.
+successful value exchanges in identical personal-chain receipts.
 
 **The interface is provided; meanings originate with the participants.** Accessible graphical controls and a defined set of basic contract actions support giving, receiving, and exchange without requiring written language or preset institutional categories. Each participant supplies the meaning of their Has or Need; locally relevant ontology grows through authorized relationships and evidence of completed exchanges (§14). Custom contracts can extend the basic actions; adoption as an official primitive requires an explicit protocol decision (§13).
 
@@ -154,7 +154,7 @@ WE REMEMBER WHAT WORKED.
 
 ## 3. Plain-language trust model
 
-Has-Needs distinguishes context-appropriate uniqueness and continuity from disclosure of civil identity. Participants present only the attestations and personal context authorized for a particular interaction. Scoped semantic routing helps requests encounter compatible capabilities without a centralized inventory. Accepted commitments retain a pending history; mutually resolved exchanges yield identical participant-held receipts. A secure wrapper and explicit authorization govern disclosure of protected content. Cryptographic construction, operational assurance, routing performance, and adversarial behavior require validation at the relevant risk level.
+Has-Needs distinguishes context-appropriate uniqueness and continuity from disclosure of civil identity. Participants present only the attestations and personal context authorized for a particular interaction. Scoped semantic routing helps requests encounter compatible capabilities without a centralized inventory. Accepted commitments retain a pending history; successfully completed value exchanges yield identical participant-held receipts. A secure wrapper and explicit authorization govern disclosure of protected content. Cryptographic construction, operational assurance, routing performance, and adversarial behavior require validation at the relevant risk level.
 
 ## 4. From recovery to sustainability
 
@@ -243,21 +243,9 @@ active agreement. Their relation changes to `WORKING`, removing the bound object
 from ordinary matching for the duration of the agreement. Optional Need contract
 subtypes can define distribution behavior without changing this basic lifecycle.
 
-**7. Resolution appends final provenance.** There is no required “Spent”
-state. Each resolved Working binding produces a canonical final receipt.
-Post-resolution availability follows the applicable agreement. The core does not
-require quantity balances, portion allocation, or automatic remainder creation.
-A specialized Need smart-contract subtype may define those behaviors.
+**7. Successful value exchange appends final provenance.** Only successful value exchanges produce canonical receipts on participants' personal chains. Cancellation, expiry, non-completion, and release alone produce no exchange receipt. There is no required “Spent” state. Availability follows the applicable agreement and actual resource disposition: release MUST NOT make delivered or consumed assets available again. Quantity balances, portion allocation, and remainder creation belong to specialized Need contract subtypes, not required core behavior.
 
-**8. Accepted obligations retain evidence; final resolutions earn receipts.**
-Acceptance into Working is preserved in the Need-owned append-only pending
-journal. The journal retains commitments and authorized progress, including
-unresolved or abandoned obligations. Final resolutions append identical receipts
-to participants' personal chains in resolution order; they are not inserted
-retroactively at the time of acceptance. Fulfillment, mutual cancellation, and
-agreed partial fulfillment use one receipt mechanism recording what actually
-occurred. Exploration, unaccepted matches, browsing, and behavioral exhaust do
-not automatically become permanent shared records.
+**8. WORKING is separate from the receipt chain.** Mutual acceptance is preserved in the Need-owned append-only pending journal; authorized progress and unresolved commitments remain there. Entering, remaining in, cancelling, or leaving the WORKING state has no receipt-chain effect by itself. Keeping assets bound makes them unavailable to the owner's other goals; non-completion does not automatically penalize either participant, create a failure receipt, or populate a negative ledger. If the parties accept a smaller delivered amount instead of the original agreement, they cancel the original contract and create a new contract for the correct amount. Only successful completion of that new contract yields its reciprocal receipt. Receipts append in completion order, never retroactively at acceptance. Exploration, unaccepted matches, browsing, and behavioral exhaust do not become permanent shared records.
 
 **9. Trust is inspected, not stored as a score.** The system does not
 produce a persistent trust score, kudos, stars, or universal social rank. Instead,
@@ -364,11 +352,11 @@ Has-Needs combines two complementary ideas into a small, expressive interaction 
 | **Has — NFT model** | Identifies the offered capability or resource and preserves its provenance |
 | **Working** | Binds the accepted Has/Need relationship under the agreed terms |
 | **Pending journal** | Records the agreement and authorized events as it unfolds |
-| **Canonical receipt** | Records the agreed resolution in the participants' independent personal histories |
+| **Canonical receipt** | Records a successful value exchange in the participants' independent personal histories |
 
 These are conceptual blueprints within Has-Needs' independent protocol. The personal *forest of chains* consists of participant-held receipt histories connected by reciprocal evidence. V1 does not specify interoperability with external blockchains.
 
-The pairing is useful precisely because it is simple: **a uniquely identifiable Has encounters a condition-governed Need; mutual acceptance starts Working; Pending keeps the recorded events; resolution yields a reciprocal receipt.** A Need can continue across many independently accepted bindings. A specialized distribution Need contract can add quantity allocation where useful without making it part of every interaction.
+The pairing is useful precisely because it is simple: **a uniquely identifiable Has encounters a condition-governed Need; mutual acceptance starts Working; Pending keeps the authorized execution events; successful value exchange yields a reciprocal receipt.** A Need can continue across many independently accepted bindings. A specialized distribution Need contract can add quantity allocation where useful without making it part of every interaction.
 
 ## 6. Identifier families
 
@@ -380,7 +368,7 @@ Has-Needs distinguishes identifier families by purpose. Implementations can enco
 | Has ID                         | Durably identifies one Has lineage object.                                                                                                   |
 | Need ID                        | Durably identifies one Need lineage object / smart-contract-like request.                                                                    |
 | Working ID                     | Identifies one accepted binding among one or more Has and Need objects.                                                                      |
-| Receipt ID                     | Identifies the canonical immutable final resolution record.                                                                                        |
+| Receipt ID                     | Identifies the canonical immutable successful-exchange record.                                                                                        |
 | Ontology namespace             | Names the semantic vocabulary in which a token is meaningful.                                                                                |
 | Ontology token                 | Compact local or shared semantic reference, potentially opaque outside its namespace.                                                        |
 | Community / sub-community ID   | Names an optional purpose-scoped coordination space.                                                                                         |
@@ -455,7 +443,7 @@ Pooling logistics does not itself delegate authority: a participant's item MAY t
 
 ## 10. Completion, independent disclosure, and the canonical receipt
 
-An accepted match places its Has and Need together in `WORKING`, while the Need's pending journal preserves commitments and authorized progress. **When the parties resolve the Need, each required participant confirms the outcome under its terms.** The vendor marks the job complete; the customer separately marks it complete.
+An accepted match places its Has and Need together in `WORKING`, while the Need's pending journal preserves commitments and authorized progress. **When the parties successfully fulfill the accepted Need, each required participant confirms that value exchange under its terms.** The vendor marks the job complete; the customer separately marks it complete.
 
 Before any permanent chain write, each participant can inspect the complete proposed transaction, **including its communications**, and contribute optional free-form outcome metadata. Each contributor alone chooses which parts of **their own** contribution remain encrypted and which are left as plaintext in the permitted context. A customer might describe dissatisfaction with a deck; Bob the Builder might describe the site conditions. **Neither participant can edit, delete, suppress, or dictate the other party's comments or encryption choices.**
 
@@ -490,32 +478,23 @@ A private chain entry: { prev: A_prev, receipt_hash: HASH(R92) }
 B private chain entry: { prev: B_prev, receipt_hash: HASH(R92) }
 ```
 
-### 10.1 Cancellation and unresolved commitments
+### 10.1 Cancellation, replacement contracts, and unresolved commitments
 
-Mutual cancellation resolves the accepted Working binding and records the agreed release through the same canonical receipt mechanism. The receipt describes the exchange, if any, and the disposition of remaining obligations. Partial fulfillment uses that same receipt structure. Any new exchange is a separately authorized agreement.
+Cancellation ends the original agreement under its authorized terms without appending a receipt to any personal chain. A cancellation request, silence, a missed deadline, or an expired communication timer MUST NOT be represented as a completed exchange, automatic failure penalty, or negative ledger entry. The pending journal retains authorized execution history within its existing permissions; it does not become a public chain or a source of automatic non-completion penalties.
 
-A cancellation request is not itself mutual agreement. If a participant does
-not respond or agreement is disputed, the pending journal retains the commitment
-and subsequent evidence. A standard template MAY contain an expiry agreed in advance that releases associated WORKING objects and records the expiry as an on-chain outcome. The terms MUST specify authorized resolution, evidence, participant roles, and resource disposition. A delivered item MUST NOT be reoffered merely because a timer expired. The simultaneous reciprocal-write rule still applies: an interrupted or unavailable peer write is not a completed receipt. Without an applicable agreed outcome rule, closure remains unresolved; silence alone does not establish consent, release, or blame.
+If the parties mutually accept delivery of a smaller amount than originally agreed, they MUST cancel the original contract and create a new contract specifying the correct amount. For example, an original Need for ten items is cancelled and a new Need for the six accepted items is agreed. Successful completion of that new contract produces its identical reciprocal receipt; the cancelled original produces none. This is not a partial-success receipt appended to the original contract. Any continuing request for the other four items requires its own authorized agreement.
 
-
+An agreed expiry MAY release applicable commitments according to the contract. Release and reoffering MUST respect actual resource disposition: delivered, consumed, or unavailable goods MUST NOT become available merely because a timer expired or the original contract was cancelled. Without applicable release terms or required agreement, a commitment remains unresolved in the pending journal. Neither cancellation nor expiry writes an exchange receipt.
 
 ## 11. Accepted evidence and default durability
 
-**Accepted commitments and final resolutions have distinct evidentiary roles.** The Need-owned Pending journal begins at mutual acceptance into `WORKING` and retains authorized progress, amendments, cancellation requests, and unresolved obligations. Mutually agreed resolution appends a canonical receipt to each participant's personal chain (§10); an agreed cancellation records release and any actual exchange. The Pending journal retains the history of the commitment even when completion is delayed.
+**Accepted obligations and completed exchanges have distinct evidentiary roles.** The Need-owned append-only pending journal begins at mutual acceptance into the WORKING state and retains authorized commitments, communications, progress, cancellation, and unresolved obligations. It has no receipt-chain effect. Only successful value exchanges append identical canonical receipts to the participants' personal chains (§10).
 
-This separation also constrains vetting to *recorded interactions*. Receipts support chain-hop verification of completed or otherwise mutually resolved events; authorized pending-journal entries establish only accepted obligations and recorded progress, including whether resolution is still outstanding. Unaccepted candidate matches, browsing, ignored messages, proximity observations, inferred intentions, and everyday behavior are not vetting evidence. Pending entries do not automatically become public or become chain-hop edges. Access remains scoped, and neither a pending entry nor an unresolved obligation alone establishes dishonesty.
+Receipts provide the successful-exchange links used for chain-hop corroboration and locally useful ontology couples. Authorized pending information may support execution, updates, and owner-controlled views, but MUST NOT be promoted into a completed receipt link, a public negative record, or an automatic penalty for non-completion. Unaccepted candidates, browsing, ignored messages, proximity observations, inferred intentions, and everyday behavior are not vetting evidence.
 
-This does not require durable shared storage of every observation, failed match,
-search, proximity event, or inferred behavior. Disclosure remains scoped by
-participant authorization. The permanent record describes accepted commitments
-and their resolutions rather than everything observable about a person.
+Keeping an asset in WORKING makes it unavailable to the owner's other purposes. This practical constraint supplies an incentive to resolve commitments without a protocol penalty. Creating duplicate asset representations to evade that constraint risks inconsistent provenance and integrity anomalies; any demonstrated reciprocal-receipt discrepancy invokes §23.1. Non-completion alone is not such a discrepancy, and a suspected duplicate is not permission to fabricate a failure receipt or assign a reputation score.
 
-Successful fulfillment can inform what has worked in the ontology. A cancellation
-or unresolved obligation is contextual interaction evidence, not proof that a
-proposed fulfillment path succeeded.
-
-Recorded no-deal resolutions, including agreed expiry, MAY inform personal filters seeking relevant participants for clean, easy exchanges and can reduce exposure to candidate matches. Such filters use authorized recorded outcomes; they MUST NOT turn rejected, unaccepted candidates into no-deal receipts or create a universal reputation score.
+Access to pending evidence remains scoped. A Community owner may choose to publish a datastream of outstanding unmet pooled Needs to its Community, under contributor permissions and the anonymous citizen-exposure rule in §38.2. This choice does not automatically publish individual Needs, private journals, or personal chains. Successful exchanges inform positive matching; the protocol does not maintain a no-deal ledger.
 
 ## 12. Object lineage and optional distribution contracts
 
@@ -590,7 +569,7 @@ DECLARED EXPECTATION
 5. **Execute and record.** A separate mechanistic protocol layer
    validates required authorization, connects the involved Has and Needs in the WORKING state when mutually
    accepted, processes permitted contract operations, and later records
-   a final canonical receipt only when the resolution has the required attestations.
+   a final canonical receipt only when successful value exchange under the accepted contract has the required attestations.
    Acceptance and authorized progress are retained in the pending journal.
 
 In a conforming implementation, a candidate generator MUST lack keys,
@@ -827,7 +806,7 @@ Has-Needs distinguishes **trust** from **reputation**. The protocol does not
 store or publish a numerical trust score. Trust is a human interpretation of
 live vetting evidence presented at the moment it is needed.
 
-**Vetting is event-based, not behavior-based.** It inspects only verifiable interaction events legitimately available to the requester. Canonical receipts supply the reciprocal, resolved-event links used for chain-hop topology and hash consistency checks. Where policy permits, accepted `WORKING` events and subsequent authorized progress in Need-owned Pending journals can be displayed as *unresolved event context*, never silently promoted into completed receipt links or allegations of misconduct. No accepted interaction means no shared transaction event to vet. Searching, browsing, ignoring a proposal, being nearby, or declining a match does not create behavioral evidence for a profile. Every exposed event remains subject to its own disclosure boundary.
+**Vetting is event-based, not behavior-based.** It inspects only verifiable interaction events legitimately available to the requester. Canonical receipts supply the reciprocal, successful-exchange links used for chain-hop topology and hash consistency checks. Where authorized, pending-journal information can be displayed as execution context; WORKING has no receipt-chain effect and non-completion supplies no automatic penalty or negative ledger entry. No accepted interaction means no shared transaction event to vet. Searching, browsing, ignoring a proposal, being nearby, or declining a match does not create behavioral evidence for a profile. Every exposed event remains subject to its own disclosure boundary.
 
 A **first-order connection** exists when the current participant already has an
 in-chain interaction with the candidate. That prior mutually held interaction is
@@ -853,16 +832,16 @@ connection ("someone I have exchanged with has exchanged with this participant")
 and a third-order connection carry different intuitive meaning from an unknown
 eighth-order path. The interface preserves that topology rather than replacing it with a synthetic number.
 
-For chain-hop vetting, **eight hops is the canonical full verification depth in
+For chain-hop vetting, **eight hops is the chosen full reference depth in
 V1**. Implementations SHOULD be able to check through eight hops. A participant
 or contract MAY knowingly accept a smaller depth—for example three hops—when that
 is sufficient for the risk, urgency, or context. This changes the amount of
-evidence requested; it does not create or modify a stored trust score.
+evidence requested; it does not create or modify a stored trust score. Reaching eight hops is not a proof of authenticity or a universal security threshold; assurance depends on the threat model and the evidence encountered.
 
 The result of vetting is therefore evidence presented to a sovereign decision
 maker, not a durable reputation artifact. Human judgment remains final.
 
-**Grey-list mechanism.** Once all participants are Ready to commit, their Persona Managers coordinate writing identical canonical receipts to their private chains. Corresponding hashes must match. A demonstrated discrepancy MUST be treated as tampering and immediately grey-list both participants until resolved. A delayed or absent copy is distinct from a pair of mismatched receipts.
+**Grey-list mechanism.** Once all participants are Ready to commit, their Persona Managers coordinate writing identical canonical receipts to their private chains. Corresponding hashes must match. A demonstrated discrepancy between corresponding canonical receipt hashes MUST be treated as tampering and immediately grey-list the involved chains until resolved. A delayed or absent copy is distinct from a pair of mismatched receipts.
 
 Grey-list status is a chain-level flag in the shared ontology, propagated
 peer-to-peer. Verification checks whether the corresponding receipt hashes
@@ -875,9 +854,9 @@ distinction does not weaken the rule: any actual discrepancy between correspondi
 canonical receipt hashes is treated as tampering. Journal comparison and
 reconciliation procedures remain to be specified.
 
-The relationship view may show authorized receipt-derived event links without displaying or traversing underlying private chains. Selecting a disputed event reveals only authorized context and counterpart connections. Repeated problems may become visible through those relationships;
-short history alone means limited evidence. Cancellation, dispute, unresolved
-Working, and verified hash discrepancy remain distinguishable.
+The relationship view may show authorized receipt-derived event links without displaying or traversing underlying private chains. Selecting a disputed event reveals only authorized context and counterpart connections. Integrity anomalies may become visible through those relationships; short history alone means limited evidence. Cancellation, dispute, unresolved WORKING, and verified hash discrepancy remain distinguishable. No automatic non-completion penalty or negative history is created. Duplicate asset representations can expose inconsistencies, but an unresolved commitment alone is not tampering.
+
+An unresolved integrity anomaly cuts verifiable continuity at that point. Later successful exchanges may still be valid and form a short verifiable chain after the anomaly; they do not erase the earlier discrepancy. A newcomer can likewise have a short history. Integrity evidence and available continuity inform human judgment rather than automatic judgments of character.
 
 ### 23.2 Transparent Trust Kernel and randomized peer refresh
 
@@ -923,7 +902,7 @@ OCA expresses the familiar human practice of revealing different facets of onese
 
 **OCA's structural and semantic layers are not themselves access permissions.** In the published OCA model, a *Capture Base* identifies attribute names and types. Cryptographically linked *Overlays* specify task-oriented metadata: human-readable labels, formats, units, mappings, and sensitive-attribute indicators. The OCA Bundle binds this descriptive context without requiring the underlying personal values to be disclosed. For example, an OCA Sensitive Overlay can flag `shoe_size` as sensitive; that flag informs a policy engine, but does not itself encrypt the value, issue consent, or authorize a requester.
 
-**Has-Needs provides the sovereign enforcement boundary.** The Persona Manager selects the active persona and permitted disclosure. A separate capability/contract gate validates an explicit grant and composes only an authorized projection: one field, an attested predicate, a derived Data Story, or a bounded live stream. An OCA *metadata overlay* and a Has-Needs *disclosure layer* differ: the former defines the meaning of attributes, while the latter exposes selected data or proof under permission. Knowing a schema or detecting a match never confers access to protected values. See the [DXOS/OCA architecture guide](./DXOS_OCA_ARCHITECTURE.md).
+**Has-Needs provides the sovereign enforcement boundary.** The Persona Manager selects the active persona and permitted disclosure. A separate capability/contract gate validates an explicit grant and composes only an authorized projection: one field, an attested predicate, a derived Data Story, or a bounded live stream. An OCA *metadata overlay* and a Has-Needs *disclosure layer* differ: the former defines the meaning of attributes, while the latter exposes selected data or proof under permission. Knowing a schema or detecting a match never confers access to protected values. See the [DXOS/OCA architecture guide](./Tech_Stack.md#data-and-replication).
 
 | Authorized projection | Recipient sees | Owner keeps private |
 |---|---|---|
@@ -942,7 +921,7 @@ OCA expresses the familiar human practice of revealing different facets of onese
 | Plausible match        | Additional quantity/constraints or compatibility detail                    |
 | Accepted match         | Rendezvous/contact/contract detail as explicitly permitted                 |
 | Working                | Operational details necessary to perform the exchange                      |
-| Final resolution       | Receipt evidence and only the durable fields authorized by contract/policy |
+| Successful completion | Receipt evidence and only the durable fields authorized by contract/policy |
 
 <table>
 <colgroup>
@@ -1126,8 +1105,7 @@ opaque unless explicit capability permits disclosure
 
 ## 31. Routing toward resolution
 
-Traditional routing asks where a destination address is. Has-Needs instead begins with locally relevant semantic intent and asks where a compatible Has or Need is likely to be resolved. The owner's proximity communities and permitted geographic scope are strongly weighted initial contexts. Has-Needs can additionally ask where a semantic class has recently found successful resolution. A local node might learn that token A4:17 frequently
-completes through neighbor B and frequently expires through neighbor C.
+Traditional routing asks where a destination address is. Has-Needs instead begins with locally relevant semantic intent and asks where a compatible Has or Need is likely to be resolved. The owner's proximity communities and permitted geographic scope are strongly weighted initial contexts. Has-Needs can additionally ask where a semantic class has recently found successful resolution. A local node might learn that token A4:17 has recently completed successful exchanges through neighbor B.
 It need not know that A4:17 means potable water in order to prefer the
 successful path.
 
@@ -1253,7 +1231,7 @@ lightweight way to instantiate community-facing services by mapping
 directories to subdomains. Neither should define the wire primitive. A
 Has or Need must remain meaningful if both are replaced.
 
-**A DXOS Space is a replica-sharing boundary, not a field-level Has-Needs consent contract.** An owner-only local Space may retain private source objects; narrowly shared Spaces can hold expressly approved collaborative projections. Copying plaintext into a member-readable Space constitutes disclosure that may not be retractable later. Controlled live data SHOULD instead be served by an owner-authorized contract API that does not replicate the entire source. ECHO/HALO/MESH are candidate storage/identity/transport tools, not the sovereign identity authority or final receipt system. See [DXOS/OCA Architectural Choices](./DXOS_OCA_ARCHITECTURE.md).
+**A DXOS Space is a replica-sharing boundary, not a field-level Has-Needs consent contract.** An owner-only local Space may retain private source objects; narrowly shared Spaces can hold expressly approved collaborative projections. Copying plaintext into a member-readable Space constitutes disclosure that may not be retractable later. Controlled live data SHOULD instead be served by an owner-authorized contract API that does not replicate the entire source. ECHO/HALO/MESH are candidate storage/identity/transport tools, not the sovereign identity authority or final receipt system. See [DXOS/OCA Architectural Choices](./Tech_Stack.md#data-and-replication).
 
 # Part VII - Communities, communication and projects
 
@@ -1322,13 +1300,13 @@ feel safer; this is a design hypothesis to evaluate, not a measured guarantee.
 
 ### 35.5 Cooperation and connection emerge from exchange
 
-A Need can produce a useful match; mutual agreement establishes a shared obligation; resolution leaves reciprocal evidence; that evidence can support future cooperation. Participants may then choose to form a community or sub-community. These are available social transitions, not compulsory stages or a platform-owned relationship graph.
+A Need can produce a useful match; mutual agreement establishes a shared obligation; successful value exchange leaves reciprocal evidence; that evidence can support future cooperation. Participants may then choose to form a community or sub-community. These are available social transitions, not compulsory stages or a platform-owned relationship graph.
 
 A disaster survivor, farmer, professional, volunteer, or public servant may be both a provider and recipient. Symmetrical Has/Need interactions avoid assigning permanent benefactor/beneficiary roles. Declining, negotiating, mutually cancelling, or withdrawing from a community under agreed terms preserve self-determination rather than marking social failure.
 
 ## 36. Communication follows semantic context
 
-Communication follows the Need/smart contract throughout the WORKING state. Negotiation, decisions, delegation, handoffs, and contract-relevant communications accrue in the append-only journal and are encapsulated in the canonical receipt at resolution, with the chosen encryption and disclosure. An open-ended Community Need can continue accumulating communications under its terms and stream them to secure storage through the same composable API mechanism. A person leaving may take their own content
+Communication follows the Need/smart contract throughout the WORKING state. Negotiation, decisions, delegation, handoffs, and contract-relevant communications accrue in the append-only journal and are encapsulated in the canonical receipt at successful completion, with the chosen encryption and disclosure. An open-ended Community Need can continue accumulating communications under its terms and stream them to secure storage through the same composable API mechanism. A person leaving may take their own content
 and authorized history; other participants may retain legitimate copies
 of material that was already shared with them.
 
@@ -1339,7 +1317,7 @@ of material that was already shared with them.
 <thead>
 <tr class="header">
 <th><strong>Record distinction<br />
-</strong>Receipts preserve resolved outcomes. Journals remain appendable while their Need contracts execute in the WORKING state.</th>
+</strong>Receipts preserve successful value exchanges. Journals remain appendable while their Need contracts execute in the WORKING state.</th>
 </tr>
 </thead>
 <tbody>
@@ -1387,8 +1365,8 @@ inspection
 Has: architect \| excavator \| carpenter \| truck \| donated lumber \|
 budget  
   
-Each accepted match -\> Working / pending journal -\> resolution -\> receipt -\> new
-state/Needs
+Each accepted match -\> WORKING / pending journal -\> successful exchange -\> receipt -\> new
+Has/Needs; cancellation or non-completion adds no receipt
 
 ### 38.1 Commercial-style accountability in governance and aid
 
@@ -1409,18 +1387,17 @@ The mechanism provides visibility into accepted obligations. Legal
 enforcement, due process, public policy, and veracity of physical
 outcomes remain separate concerns.
 
-### 38.2 Civic accountability and disclosure policy
+### 38.2 Civic accountability and anonymous citizen exposure
 
-The record of who did what with public resources links authorized responsibility, delegation, fulfillment, and expenditure. Permissioned views can support budget reconciliation and identify administrative or organizational bottlenecks. Sensitive location and operational details may be obscured for citizen safety while the relevant role and contribution remain accountable.
+Existing transparency and disclosure policies govern exposure of publicly funded operations; Has-Needs does not establish an additional civic transparency regime. Authorized responsibility, delegation, fulfillment, and expenditure records can support budget reconciliation and identify bottlenecks under those policies. **Citizen exposure MUST always remain anonymous.** Public accountability MUST NOT expose a citizen's identity, private chain, or unrelated Persona facets. Anonymous citizen exposure remains mandatory when an existing public-funding policy requires institutional accountability.
 
-The choice of a standard lightweight encryption profile for civic interactions versus required transparency for publicly funded operations is an open policy/profile decision. This specification does not select a cipher or impose a universal public-disclosure rule. A deployment MUST specify its audiences, access rules, and safety protections rather than infer them from public funding or publish citizen core chains.
+Owners of collective pooled Needs MAY choose to publish outstanding unmet Needs as a Community-visible datastream, within the authority and permissions of the pool. This is owner-controlled disclosure, not automatic publication of each member's Needs or journal. The stream MUST preserve anonymous citizen exposure. The protocol MUST NOT automatically assign citizen reputation or performance scores, or create a globally enumerable inventory. Existing-policy accountability views concerning public officials, agencies, expenditure, and service delivery remain available within their authorized scope. The protocol does not infer a public-disclosure entitlement merely from funding.
 
-## 39. Rapid onboarding through portable context
+## 39. App entry and portable context
 
-Workers can enter a new project with selected capabilities, provenance,
-and trusted ontology already available to their Persona Manager. They do
-not need to be recreated inside the project’s database. The community
-receives only the projection explicitly relevant to the task.
+An outside participant MUST enter through the Has-Needs app. The app creates the participant's account and performs the onboarding needed to establish their Persona and owner-controlled participation. An invitation or link directs a person to app entry; it is not a standalone off-app signing, receipt-wallet, or email-based substitute for participation. The account supports the participant's sovereign context rather than transferring ownership of identity, contributions, or receipt history to a service.
+
+Workers who already participate can enter a new project with selected capabilities, provenance, and locally useful ontology available to their Persona Manager. They do not need to be recreated inside the project's database. The Community receives only the authorized projection relevant to the task. A new project or Community membership does not expose the person's core chain or create a new identity authority.
 
 ## 39.1 Data Views are sovereign projections
 
@@ -1561,9 +1538,7 @@ outcomes.
 ## 42. False Has and physical truth
 
 If a participant claims to have 5,000 liters of water and a collector
-arrives to find none, the attempted exchange fails. That failure need
-not become a public reputation event. Locally, the path may be
-deprioritized. For safety-critical semantic classes the Need may require
+arrives to find none, the attempted exchange fails. That non-completion creates no exchange receipt, automatic penalty, or public negative ledger event. The owner remains free to choose future counterparties; the protocol does not automatically deprioritize a participant for this non-completion. For safety-critical semantic classes the Need may require
 additional attestations or measurements before Working or completion.
 
 ## 43. Long-latency harms and exposure tracing
@@ -1682,7 +1657,7 @@ CANONICAL RECEIPT R44 CREATED
 R44 copied to both participants  
 local chain entries point to HASH(R44)  
   
-Core loop records the agreed resolution and referenced objects.  
+Core loop records the successful value exchange and referenced objects; cancellation, expiry, and non-completion append no receipt.  
 Optional distribution-subtype experiments separately define quantity and remainder behavior.  
   
 Local ontology / semantic routing evidence updates
@@ -1706,7 +1681,7 @@ Local ontology / semantic routing evidence updates
 | T4 Offline Friend         | Recipient unavailable             | Friend stores/carries/forwards without payload disclosure                        |
 | T5 Fire-status query      | Agency wants local intelligence   | Agency expresses Need; citizens voluntarily answer with Has; no Need enumeration |
 | T6 Aggregated food Needs  | Aid provider wants demand picture | Derived count/area appears without transferring ownership of individual Needs    |
-| T7 False Has              | Claim fails at pickup             | No global reputation required; local path deprioritizes                          |
+| T7 Unfulfilled Has | Claim is not fulfilled at pickup | No exchange receipt, automatic non-completion penalty, or negative ledger entry; any demonstrated integrity discrepancy is handled separately |
 | T8 Device/key loss        | Participant loses primary device  | Sufficient continuity rebuilt from backup + counterpart receipts/attestations    |
 | T9 Delayed contamination  | Water source later unsafe         | Users can determine exposure lineage; historical receipt remains immutable       |
 | T10 Sub-community         | Project becomes noisy             | Participants bud a scoped group; Has/Need grammar unchanged                      |
@@ -1724,7 +1699,7 @@ Local ontology / semantic routing evidence updates
 | T16f Community-weighted discovery | Local community has repeated relevant successful exchanges, remote candidate also exists | Local resolution paths receive strong default weight, remote options remain accessible, and no trust score is created |
 | T16g eUTXO/NFT design correspondence | Need has conditional transitions; Has has unique identity and provenance | Authorize, bind, and resolve through native Has-Needs objects, Pending events, and reciprocal receipts |
 | T17 Receipt discrepancy   | Corresponding receipt hashes differ | Treat any difference as tampering; immediately grey-list both participants and propagate the flag peer-to-peer until resolved |
-| T18 Mutual cancellation | Participants agree to end a Working binding | Preserve Pending history and append identical receipts recording the outcome and agreed release |
+| T18 Mutual cancellation | Participants agree to end a WORKING binding | Preserve authorized Pending history and apply valid release terms; append no receipt and impose no automatic non-completion penalty |
 | T19 Local chain distinction | Matching receipts have different previous-chain pointers | Compare canonical receipt hashes; local chain differences alone do not trigger grey-listing |
 
 Additional contract-composition cases (21 October 2026):
@@ -1732,19 +1707,22 @@ Additional contract-composition cases (21 October 2026):
 | Test | Pass condition |
 |---|---|
 | C1 Simultaneous encrypted receipts | Required peers write identical canonical receipts simultaneously and mutually verify without requiring plaintext or core-chain disclosure. |
-| C2 Contractual expiry | An agreed expiry releases applicable WORKING objects and records its outcome; unavailable reciprocal writing is not represented as complete. |
-| C3 No-deal filters | Authorized no-deal evidence may reduce match exposure; unaccepted candidates produce no outcome record or universal score. |
+| C2 Contractual expiry | Apply only authorized release terms; append no receipt for expiry, impose no automatic penalty, and do not reoffer delivered or consumed assets. |
+| C3 Non-completion | WORKING and non-completion have no receipt-chain effect; create no failure receipt, automatic penalty, or negative ledger. Bound assets remain unavailable to other goals. |
 | C4 Community storage stream | The composable API preserves contributor and subgroup permissions when communications move to secure storage. |
 | C5 Delegated delivery | Sender and driver record custody; departure follows terms; pooled representatives and individual delegates act only within receiving authority. |
 | C6 Self-pruning tree | Actual fulfilling worker informs recent effective routing; hierarchy and authorization remain available for fallback. |
 | C7 Outward hops | Each participant independently initiates outward random verification after completion, distinct from Jitterbug transport. |
-| C8 Civic evidence | Chosen disclosure policy supports contribution/expenditure review with safety protections; no universal policy is silently assumed. |
+| C8 Civic evidence | Existing public-funding disclosure policies govern institutional accountability; citizen exposure always remains anonymous. Optional Community-visible unmet pooled-Need streams expose no private chain and assign no automatic citizen performance score. |
+| C9 Corrected amount | Cancel an original ten-item contract and mutually accept a new six-item contract; only successful completion of the new contract yields a receipt. The original gains no partial-success or cancellation receipt. |
+| C10 App entry | An invitation directs an outside participant to app onboarding and account creation; no standalone off-app receipt wallet or email-only exchange is substituted. |
+| C11 Duplicate assets | Bound assets cannot be silently reoffered; duplicate representations can expose integrity anomalies. Only demonstrated applicable integrity discrepancy triggers grey-listing, never mere non-completion. |
 
 Additional journal and community cases:
 
 | Test | Pass condition |
 |---|---|
-| T20 Out-of-order resolution | A is connected in the WORKING state before B; B resolves first and its final receipt appends first, without rewriting history. |
+| T20 Out-of-order completion | A is connected in the WORKING state before B; B completes successfully first and its receipt appends first, without rewriting history. A cancellation alone appends no receipt. |
 | T21 Abandonment | Preserve the accepted obligation and progress; do not fabricate mutual closure from silence. |
 | T22 Pool versus cluster | An offline pool contributor's prior delegation is honored; a cluster obtains required individual authorizations. |
 | T23 Owner/delegate overlap | Hosting alone supplies no authority; reconnection cannot authorize conflicting commitments. |
@@ -1918,7 +1896,7 @@ local_timestamp_or_sequence?
 local_attestation  
 }
 
-The receipt fields above are illustrative. `resolution_claim` and completion attestations cover fulfillment, agreed cancellation, or partial fulfillment without a separate outcome bit. Each party controls its own optional metadata and exposure. Exact encoding, encrypted-attachment access, obligation disposition, and pending-journal references remain open schema work.
+The receipt fields above are illustrative. `resolution_claim` and completion attestations describe the successful value exchange under the completed contract. They MUST NOT encode cancellation, expiry, or non-completion as an exchange receipt. An accepted smaller amount is recorded only through the new contract described in §10.1, never as partial success of the cancelled original. Each party controls its own optional metadata and exposure. Exact encoding, encrypted-attachment access, obligation disposition, and pending-journal references remain open schema work.
 
 # Appendix B - Illustrative message flow
 
@@ -1949,9 +1927,9 @@ append HASH(R92) append HASH(R92)
 | Has                  | An independently addressable sovereign claim of available capability/resource.                                                                     |
 | Need                 | Self-contained executable smart-contract object holding its conditions, permissions, and optional logic.                          |
 | Working              | `WORKING` relation state entered together by accepted Has and Need objects while the Need executes.                                                                                     |
-| Receipt              | Identical immutable transaction record containing communications, participant-specific optional metadata and disclosure, and completion/readiness attestations.                                                    |
+| Receipt              | Identical immutable successful-exchange record containing communications, participant-specific optional metadata and disclosure, and completion/readiness attestations.                                                    |
 | Grey-list            | Shared ontology chain-level flag applied to both participants when corresponding receipt hashes differ; treated as tampering until resolved. |
-| Mutual cancellation | Agreed resolution of a Working binding, with a receipt recording the release and any exchange that occurred. |
+| Mutual cancellation | Authorized ending of the original WORKING binding without an exchange receipt or automatic penalty; accepting a different amount requires a new contract. |
 | Pending journal | Need-owned append-only evidence of accepted commitments and authorized progress, including unresolved obligations. |
 | Forest of chains     | Independent private receipt histories maintained by Persona Managers; not a public ledger or global identity directory. | 
 | eUTXO blueprint | The Need's model of explicit contract conditions, authorization, and state transitions. |

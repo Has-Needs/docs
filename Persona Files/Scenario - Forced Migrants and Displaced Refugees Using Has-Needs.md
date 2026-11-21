@@ -1,3 +1,5 @@
+> Illustrative scenario. Current protocol rules are defined in [V1](../Has-Needs-Spec-v1.md) and interpreted by the [definitive Delta](../PARADIGM_DELTA.md). This narrative is not evidence of a deployed outcome.
+
 # Scenario
 
 ### Introduction
@@ -116,4 +118,6 @@ Amina chooses a candidate water-management exchange and the Community accepts. T
 
 If she cannot collect individually negotiated equipment, she authorizes someone to receive it. A Community representative can instead receive pooled equipment under the pool's terms. The recorded handoffs and communications become part of the agreed outcome, written simultaneously as identical receipts and mutually verified. The worker who resolves the water issue informs the local ontology's next useful route.
 
-The Community's continuing coordination Need may stream communications to secure storage while retaining contributor permissions. Agreed no-deal or expiry outcomes are recorded under their terms; declining an initial candidate is not such an outcome. These are uses of the existing WORKING state, not a separate migrant workflow. See [contract mechanics](../WORKING_CONTRACTS_AND_DELEGATION.md).
+The Community's continuing coordination Need may stream communications to secure storage while retaining contributor permissions. Only successful value exchanges produce receipts. Pending work and contract-authorized release remain separate; waiting or cancellation does not affect receipt chains or automatically grey-list participants. These are uses of the existing WORKING state, not a separate migrant workflow. See [contract mechanics](../WORKING_CONTRACTS_AND_DELEGATION.md).
+
+An invitation directs the newcomer to the Has-Needs app, which creates their account and participation setup. Interaction requires the app; an invitation is not an external wallet or off-app signing flow.

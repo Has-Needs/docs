@@ -1,14 +1,14 @@
-# Contract primitives — working list
+# Contract arrangements and candidate operations
 
-Status: design draft, v0.5  
-Design sessions: October 8–13, 2026  
+Status: standardization review draft  
+Updated: 20 November 2026  
 Author: Om Goeckermann / Has-Needs, with drafting assistance from ChatGPT.
 
 ## Purpose and authority
 
 Has-Needs expresses ordinary agreements through a minimal, composable set of contract behaviors. Money is optional. A **Need uses the eUTXO blueprint** for its conditions and transitions; a **Has uses the NFT blueprint** for object identity and provenance. Working, Pending, and receipts record the agreement lifecycle within Has-Needs' independent protocol.
 
-This document develops contract operations for the [Has-Needs V1 architecture](./Has-Needs-Spec-v1.md). Accepted agreements connect the involved Has and Needs in the WORKING state; the Need's pending journal preserves authorized progress. Each required participant independently confirms the agreed outcome and chooses what personal metadata to add as plaintext or encrypted. Both preview all contributions and exposure choices before independently marking Ready to commit; the Persona Managers then coordinate simultaneous writing of identical reciprocal receipts and mutually verify them. The primitive decomposition is a working design for expert evaluation, with open implementation details noted where relevant.
+This document develops contract arrangements and candidate operations for the [Has-Needs V1 architecture](./Has-Needs-Spec-v1.md), incorporating the author's decisions of 20 November 2026. The original visual contract artwork and exact six-type inventory await the author's originals before final icon names or mappings are assigned; the analytical lists below do not replace them. Accepted agreements connect the involved Has and Needs in the WORKING state; the Need's pending journal preserves authorized progress. For a successful value exchange, each required participant independently confirms completion and chooses what personal metadata to add as plaintext or encrypted. Both preview all contributions and exposure choices before independently marking Ready to commit; the Persona Managers then coordinate simultaneous writing of identical reciprocal receipts and mutually verify them. The primitive decomposition is a working design for expert evaluation, with open implementation details noted where relevant.
 
 ## Design decisions captured
 
@@ -17,7 +17,7 @@ This document develops contract operations for the [Has-Needs V1 architecture](.
 - Remaining amounts, balance tracking, and portion allocation belong to an optional distribution Need smart-contract subtype, not the basic protocol.
 - The core binds authorized Has/Need relationships into WORKING and records their resolution. Distribution subtypes define any quantity-specific execution and lineage rules.
 - Adding a Need to a pool can constitute explicit conditional commitment when the participant accepts the displayed terms. Joining a community alone is not commitment.
-- Accepted Working commitments and authorized progress persist in the Need-owned pending journal. Mutual cancellation resolves the binding with a final receipt describing the exchange and agreed release.
+- Accepted WORKING commitments and authorized progress persist in the Need-owned pending journal. WORKING has no receipt-chain effect. Only successful value exchanges produce receipts; cancellation, expiry, release, and non-completion produce none and impose no automatic penalty.
 - Receipt writes are automatic and simultaneous. Any discrepancy between corresponding receipt hashes is treated as tampering and immediately grey-lists both participants until resolved; the chain-level flag propagates peer-to-peer through the shared ontology.
 - Composable group receiving includes purchase, barter, reciprocal service, gifting and aid. Community purpose and chosen governance policies are terms of its Need, including an open-ended one-to-many match.
 
@@ -34,7 +34,7 @@ The user-facing system supplies a **bounded, officially defined vocabulary of ba
 | P5 | Trigger authorized action | Act when specified conditions are met and all required authorizations are present. | At 100 L committed, activate allocation and notify participants. |
 | P6 | Bind | Activate an authorized Has/Need agreement in WORKING. | Accept a delivery agreement; an optional distribution subtype separately handles quantities. |
 | P7 | Amend / release | Amend with required consent or agree to end a Working binding; preserve its journal history. | Mutually release an unfulfilled collection reservation. |
-| P8 | Resolve / receipt | Record the agreed final resolution, actual exchange, and obligation disposition in a canonical receipt shared identically by the parties. | Record 60 L delivered, an agreed partial fulfillment, or mutual cancellation. |
+| P8 | Complete / receipt | Record a successful value exchange in the canonical receipt shared identically by required participants. | Record successful delivery of the contracted 60 L; cancellation produces no receipt. |
 
 Terms such as deadlines, quantity thresholds, incentives, collection points and release conditions are parameters composed with these behaviors. They are not separate object types. The exact minimal decomposition remains open to simplification.
 
@@ -42,7 +42,7 @@ Terms such as deadlines, quantity thresholds, incentives, collection points and 
 
 ### Direct receiving
 
-Match → authorized agreement → bind into WORKING → resolve with an outcome receipt.
+Match → human selection and mutual consent → the WORKING state → successful exchange → identical reciprocal receipts. Cancellation or non-completion appends no receipt.
 
 The exchange may be paid, gifted or reciprocal. A buyer-facing interface can create the corresponding Need when the person specifies and accepts a quantity; a separate manual Need-writing step is unnecessary.
 
@@ -53,11 +53,11 @@ The exchange may be paid, gifted or reciprocal. A buyer-facing interface can cre
 3. Participants voluntarily add Needs under the displayed pool terms.
 4. Need contract behavior discovers compatible peers and combines conditional commitments.
 5. The threshold and supplier authorization trigger the agreed allocation into WORKING.
-6. Participating exchanges resolve through the existing receipt mechanism.
+6. Successful participating exchanges complete through the existing reciprocal-receipt mechanism; an unfulfilled or cancelled binding produces no receipt.
 
 Example authorization: “Commit me to 60 L on these terms if the pool reaches 100 L before the deadline.”
 
-Receipt boundaries across several recipients remain to be specified. Preserve each participant's authorization and the actual exchange and agreed resolution.
+Receipt boundaries for successful exchanges across several recipients remain to be specified. Preserve each participant's authorization and the actual exchange and agreed resolution.
 
 ### Scheduled distribution
 
@@ -102,7 +102,7 @@ The first eight-item list mixes discovery, conditions, composition and state-cha
 |---|---|---|
 | Authorize | A participant signs exact terms or bounded permission to act when specified conditions hold. | Establish consent and its limits. |
 | Bind | Activate compatible authorized Has/Need commitments into WORKING. | Establish an active obligation within the accepted authority. |
-| Resolve | Resolve the binding with the required consent and preserve its canonical final receipt; retain pending journal evidence. | Record the actual exchange and apply authorized resource consequences exactly once. |
+| Resolve | Apply the authorized disposition and retain pending evidence; write a canonical receipt only for successful value exchange. | Complete the accepted exchange or end the binding without fabricating a cancellation or failure receipt. |
 
 An authorization can permit immediate binding or conditional binding. It does not require another UI approval when the previously accepted conditions are met. These operation names are an analytical decomposition, not additional protocol relation states.
 
@@ -117,9 +117,9 @@ An authorization can permit immediate binding or conditional binding. It does no
 | P5 Trigger authorized action | Evaluate a condition and invoke a permitted operation; not unrestricted execution. |
 | P6 Bind | Bind; any quantity allocation is subtype-specific execution. |
 | P7 Amend / release | Reauthorize affected terms and safely update the binding, or mutually resolve it and record the agreed release. Mid-binding amendment remains a mechanism to specify. |
-| P8 Resolve / receipt | Resolve. |
+| P8 Complete / receipt | Resolve by successful value exchange and write its receipt; release alone writes none. |
 
-Mutual cancellation records what occurred and the agreed release. Pending history remains intact.
+Mutual cancellation ends the original agreement without an exchange receipt or automatic penalty; authorized Pending history remains intact. A smaller mutually accepted amount requires cancellation of the original and a new contract for the correct amount, not a partial-success receipt under the original.
 
 ### Minimum terms to carry through the reduction
 
@@ -137,14 +137,14 @@ These are dimensions of existing contract/context fields, not a proposed set of 
 
 | Pattern | Authorize | Bind | Resolve |
 |---|---|---|---|
-| Gift | Agree to give/receive a quantity. | Reserve it for the recipient. | Record handover or the agreed cancellation and release. |
+| Gift | Agree to give/receive a quantity. | Reserve it for the recipient. | Receipt successful handover; cancellation and release alone produce no receipt. |
 | Reciprocal exchange | Agree to all contributions and dependencies. | Commit the relevant resources/capacities. | Record actual exchange; do not assume physical simultaneity. |
 | Temporary use | Agree to use and return conditions. | Reserve the capability for the agreed interval. | Close after the agreed lifecycle; record use and return evidence separately in the terms/details. |
-| Service | Agree to the result and any contribution. | Commit the service capacity. | Record accepted work and the agreed disposition of remaining obligations. |
+| Service | Agree to the result and any contribution. | Commit the service capacity. | Receipt successful work under the contract. A reduced accepted scope requires cancellation and a new contract. |
 | Transport | Agree to pickup and handover obligations. | Commit carrying capacity and the relevant arrangement. | Record the actual custody/handover outcome. |
 | Bounded access | Agree to permitted access and stop conditions. | Activate the authorized access. | Record what was provided and end the grant under its terms. |
-| Repeated exchange | Authorize bounded recurrence. | Bind each occurrence when its conditions hold. | Receipt each occurrence without rewriting prior outcomes. |
-| Staged fulfillment | Authorize obligations and dependencies. | Bind eligible stages. | Resolve each agreed stage/binding; preserve mixed results. |
+| Repeated exchange | Authorize bounded recurrence. | Bind each occurrence when its conditions hold. | Receipt each successfully completed occurrence without rewriting prior outcomes. |
+| Staged fulfillment | Authorize separately defined bindings and dependencies. | Bind eligible stages. | Receipt successful constituent bindings under their own terms; failed or cancelled bindings produce no receipt. |
 | Group receiving | Authorize each person's conditional quantity. | Bind compatible allocations when the threshold and supplier authorization hold. | Resolve the agreed exchange boundaries without treating everyone as one decision maker. |
 
 ### Counterexamples to test before reducing further
@@ -176,30 +176,21 @@ behavior to evaluate, not a mandatory stable-Has-identity policy:
 
 Under this candidate, the Has retains its identity. A different subtype may
 define explicit child-object lineage. Neither behavior belongs in the core
-invariants. Final receipts still record actual exchange and agreed resolution.
+invariants. Final receipts record only successful value exchange under the completed contract.
 The subtype must specify concurrent allocation and recovery before it can claim
 to prevent conflicting quantities; cached availability is not fresh authority.
 
-## Pending journals, resolution, and ambient evidence
+## Pending journals, completion, and integrity
 
-Acceptance into Working creates evidence in the Need-owned append-only pending
-journal. Authorized progress and unresolved commitments remain there. The final
-receipt records the agreed resolution and actual exchange: fulfillment, mutual
-cancellation, or agreed partial fulfillment. Receipts append in resolution order,
-not acceptance order. Resolution records the agreed outcome through the same canonical receipt structure.
+Acceptance into the WORKING state creates authorized execution evidence in the Need-owned append-only journal, not an entry in a personal receipt chain. Progress, cancellation, expiry, and unresolved commitments remain distinguishable from successful exchange. Only successful value exchanges append identical reciprocal receipts, in completion order rather than acceptance order.
 
-A unilateral cancellation request or silence is not mutual resolution. An agreed template expiry can release associated WORKING objects with an on-chain outcome; its authorization, resource consequences, and reciprocal-write requirements remain explicit. Without such terms, disappearance alone does not resolve the binding. Pending evidence must survive.
-Unresolved commitments and disclosed resolution history can inform personal filters
-without automatically assigning blame or creating a stored universal trust score.
+If parties accept six items instead of the original ten, they cancel the original contract and create a new contract for six. Only successful completion of the new contract yields its receipt. This does not create a partial-success receipt for the original, silently erase a remaining obligation, or make delivered items available again.
 
-Once all required participants are Ready to commit on the same transaction version, their Persona Managers coordinate receipt writes. Corresponding canonical receipt hashes should never differ. Any discrepancy is treated as tampering;
-both participants are immediately grey-listed until resolved, and the chain-level
-flag propagates peer-to-peer through the shared ontology. Local chain pointers,
-missing copies, and incomplete journal synchronization are not a demonstrated
-discrepancy between corresponding canonical receipt hashes.
+An agreed expiry may release commitments according to authorized terms and actual resource disposition. Silence, disappearance, and communication failure do not create mutual closure, a failure receipt, automatic penalties, or a negative ledger. Assets remain unavailable to other goals while bound. Duplicate asset representations risk provenance inconsistencies and integrity anomalies, distinct from mere non-completion.
 
-Loss of connectivity alone does not cancel a commitment. Physical handover and
-later synchronization must not cause delivered goods to be reoffered automatically.
+Once all required participants are Ready to commit on the same successful-exchange version, Persona Managers coordinate simultaneous writes of identical canonical receipts and mutually verify them. The entries must match whether plaintext, encrypted, or mixed. A demonstrated hash discrepancy is treated as tampering and grey-lists the involved chains until resolved. Participant-local chain pointers, missing copies, and incomplete synchronization are not themselves a discrepancy between corresponding canonical hashes.
+
+Loss of connectivity does not itself cancel a commitment. Neither a timer nor later synchronization may automatically reoffer delivered or consumed assets.
 
 ## Communities, delegation, and shipper terms
 
@@ -233,16 +224,16 @@ The driver scans and accepts a package; the handing-over entity records the same
 
 An entity's composable API can provide controlled data as a personal stream or carry Community communications to secure storage. Community-selected responsible parties operate within existing permissions; storage custody does not enlarge them. Organizational delegation can reveal the worker who fulfills the Need, informing the local ontology's self-pruning tree while retaining hierarchy for authorized fallback.
 
-A standard template may define an agreed expiry that releases the associated WORKING objects and records the outcome on-chain. Personal filters may use disclosed no-deal outcomes to reduce match exposure. A declined candidate is not a recorded WORKING outcome, and expiry is not permission to fabricate missing reciprocal receipts.
+A standard template may define an agreed expiry that releases applicable WORKING objects under its terms and actual resource disposition. Expiry creates no exchange receipt or automatic penalty. Declined candidates and non-completion do not populate a negative ledger. Only successful value exchanges produce on-chain receipts and ontology couples.
 
-See [contract execution and examples](./WORKING_CONTRACTS_AND_DELEGATION.md) for encrypted corroboration, facet disclosure, and the open civic disclosure policy.
+Existing transparency policies govern exposure of publicly funded operations; citizen exposure always remains anonymous. Owners of pooled Needs may choose a Community-visible stream of outstanding unmet Needs under contributor permissions. This is neither automatic disclosure of private Needs nor an automatically assigned citizen performance rank. See [contract execution and examples](./WORKING_CONTRACTS_AND_DELEGATION.md).
 
 ## Smallest checks
 
 - For the optional distribution subtype, concurrent requests cannot allocate the same quantity twice.
 - For the candidate stable-identity distribution subtype, a 60 L allocation can resolve while the original Has offers 40 L; the basic protocol does not require this accounting.
-- Mutual cancellation preserves Pending history and records the agreed resolution and release exactly once.
-- B may resolve before earlier-accepted A; final receipts append in resolution order.
+- Mutual cancellation preserves authorized Pending history, applies valid release terms once, and appends no receipt or automatic penalty. A smaller accepted amount uses a new contract for that amount.
+- B may complete successfully before earlier-accepted A; receipts append in successful-completion order. Cancellation alone appends none.
 - A silent participant leaves an unresolved, evidenced obligation, not fabricated mutual closure.
 - Replayed acceptance, release or receipt messages do not repeat their effects.
 - A pool acts only within every affected participant's authorization.
@@ -253,7 +244,7 @@ See [contract execution and examples](./WORKING_CONTRACTS_AND_DELEGATION.md) for
 ## Open specification work
 
 1. Optional distribution-subtype allocation authority, revision ordering, and recovery under partition.
-2. Implement agreed template-expiry resolution and receipt finalization; specify unresolved-binding handling when no applicable prior terms authorize release.
+2. Implement contract-authorized release separately from successful-exchange receipt finalization. Verify cancelled original → new correct-amount contract, and preserve unresolved bindings when no applicable terms authorize release.
 3. How an accepted WORKING binding remains verifiable before resolution, so abandonment cannot erase it.
 4. Disclosure and participant continuity needed to inspect ambient evidence across objects without creating a globally enumerable history.
 5. Pool membership changes, excess demand and receipt boundaries for multiple recipients.
@@ -261,11 +252,11 @@ See [contract execution and examples](./WORKING_CONTRACTS_AND_DELEGATION.md) for
 
 ## V1 alignment and remaining work
 
-- §§7–12 and invariant 8 describe pending evidence and final resolution. §12 places quantity and remainder handling in optional distribution Need contract subtypes. Journal ordering, subtype allocation, and abandoned-binding closure remain open.
+- §§7–12 and invariant 8 describe pending evidence and successful-exchange completion. §12 places quantity and remainder handling in optional distribution Need contract subtypes. Journal ordering, subtype allocation, and abandoned-binding closure remain open.
 - §23.1 preserves canonical hash-discrepancy grey-listing and separates it from incomplete journal synchronization and contextual interaction evidence.
 - §§35–37 distinguish ongoing communities, sharing, pooling, clustering, delegation, and isolated subgroup conversations.
-- Appendix A is illustrative, not a frozen wire schema. Final resolution fields and journal references require implementation review.
+- Appendix A is illustrative, not a frozen wire schema. Successful-exchange receipt fields and journal references require implementation review.
 
-Related expert review: [distributed systems #3](https://github.com/Has-Needs/docs/issues/3), [routing #6](https://github.com/Has-Needs/docs/issues/6), [accessible renderers #7](https://github.com/Has-Needs/docs/issues/7).
+See [worked exchange sequences](./WORKING_CONTRACTS_AND_DELEGATION.md) for selective disclosure, farmer pooling and delivery, and anonymous civic participation. [V1](./Has-Needs-Spec-v1.md) remains normative; [agent instructions](./AGENTS.md) govern source and update discipline.
 
 

@@ -1,6 +1,8 @@
+> Illustrative scenario. Current protocol rules are defined in [V1](../Has-Needs-Spec-v1.md) and interpreted by the [definitive Delta](../PARADIGM_DELTA.md). This narrative is not evidence of a deployed outcome.
+
 ## Has-Needs and the un-vote
 
-In the Has-Needs system, the steady stream of citizen Needs can serve as a continuous, real-time form of voting on community priorities and initiatives. This approach leverages transparency and active participation to shape governance and resource allocation, making traditional voting less necessary. Here’s how this can be structured:
+Owners of pooled citizen Needs can publish outstanding unmet Needs as an anonymous datastream displayed within their Community. This continuous expression of priorities makes public work visible between elections, through the same grammar used for ordinary cooperation. The Community and responsible institutions retain their chosen decision processes.
 
 #### Key Components and Interactions
 **Continuous Citizen Input**
@@ -14,12 +16,12 @@ Governance Metrics: Track and display responsiveness and effectiveness of govern
 Real-Time Decision-Making:
 
 **Data Visualization:** Use visual tools to display ongoing Needs and their statuses.
-Dynamic Prioritization: Automatically prioritize resources and actions based on the frequency and urgency of Needs.
+Dynamic Prioritization: Display the frequency, context, and urgency of authorized anonymous Needs as decision support. Responsible people choose priorities and authorize commitments; the display does not automatically allocate resources.
 
 #### Delegation, fulfillment, and civic evidence
 
 A service Need is a smart contract with standard templates and custom options. Its involved Has and Needs remain connected in the WORKING state while the request is delegated through the organization to the worker who fulfills it. That worker becomes preeminent in the recorded outcome, informing the local ontology's self-pruning tree. Future requests can use the recent effective route while retaining the org chart for authorized fallback.
 
-The journal retains accepted responsibility, progress, handoffs, and communications. Resolution encapsulates these in identical receipts written simultaneously to the required participants' chains and mutually verified, including encrypted portions. Agreed no-deal or expiry outcomes are also recorded and can inform personal filters; they are not silently erased or confused with declined candidates.
+The journal retains accepted responsibility, progress, handoffs, and communications. Successful completion encapsulates these in identical receipts written simultaneously to the required participants' chains and mutually verified, including encrypted portions. Only successful value exchanges produce exchange receipts. Objects in the WORKING state affect no participant receipt chain; their committed assets are unavailable for other goals. Cancellation itself produces no receipt. An accepted reduced amount uses cancellation and a new contract.
 
-A Community's composable API can stream communications to secure storage under its chosen responsible parties and existing permissions. Civic views connect who did what with expenditure and outcomes, supporting budget reconciliation and exposing bottlenecks. The choice of standard civic encryption/access rules versus required transparency for publicly funded work remains open, with sensitive location and operational detail protected for safety. See [contract mechanics](../WORKING_CONTRACTS_AND_DELEGATION.md).
+A Community's composable API can stream communications to secure storage under its chosen responsible parties and existing permissions. Civic views connect who did what with expenditure and outcomes, supporting budget reconciliation and exposing bottlenecks. Existing transparency policies govern publicly funded exposure. Citizen exposure is always anonymous. Owners of pooled Needs may publish outstanding unmet Needs as a datastream for display within their Community. See [contract mechanics](../WORKING_CONTRACTS_AND_DELEGATION.md).
