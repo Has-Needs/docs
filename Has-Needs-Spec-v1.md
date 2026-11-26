@@ -19,7 +19,7 @@ transitions.**
 
 # Document status
 
-**Document authority.** V1 is the normative Has-Needs architectural specification. This standardized edition incorporates the author's decisions adopted on 20 November 2026; it does not assert implementation conformance. It defines an independent, sovereignty-first protocol for human exchange, including its architectural invariants, implementation expectations, and areas requiring validation. Its transport, storage, cryptography, and application framework choices remain replaceable; proposed human outcomes remain subjects for participatory evaluation.
+**Document authority.** V1 is the normative Has-Needs architectural specification. This standardized edition incorporates the author's decisions adopted on 20 November 2026, with the Jitterbug topology alignment adopted on 26 November 2026; it does not assert implementation conformance. It defines an independent, sovereignty-first protocol for human exchange, including its architectural invariants, implementation expectations, and areas requiring validation. Its transport, storage, cryptography, and application framework choices remain replaceable; proposed human outcomes remain subjects for participatory evaluation.
 
 The [Paradigm Delta](./PARADIGM_DELTA.md) explains this architecture without importing conventional software assumptions. It interprets the normative requirements stated here rather than establishing another architecture. [Agent instructions](./AGENTS.md) define the reading order and update discipline.
 
@@ -1082,20 +1082,24 @@ implicit.
 | disclosure state        | Current OCA surface/capability hint                      |
 | auth/integrity          | Proof or reference sufficient to reject tampering/replay |
 | optional opaque payload | Encrypted or detached richer content                     |
+| open_flag (Jitterbug, where applicable) | Message-carried local-topology expansion instruction; distinct from TTL, semantic scope and receipt-chain hop depth. |
 
 ## 30. Jitterbug: routing from the rind
 
-Jitterbug asks how much useful forwarding can be decided from a message
-header alone. The Has-Needs answer is to expose a small routing rind
-containing only what a node is permitted to know. A relay may decide
-that a message is new, alive, locally relevant, and historically likely
-to resolve through a particular neighbor without opening the protected
-payload.
+Jitterbug is an autonomous, adaptive network topology designed for sparse and intermittent connectivity. Each participant maintains an economical set of local communication relationships. When an attempted communication encounters an obstruction, the participant opens additional local connection possibilities. The topology changes without a supervising node or a global network map. Communication remains constrained by actual contact availability.
+
+There are two reference connectivity states: resting and expanded. The expansion instruction accompanies ordinary communication as `open_flag`. The initiating node sends a value of 3; a receiving node expands on a positive value and decrements the instruction for onward transmission, producing the reference sequence 3 → 2 → 1 → 0. Zero requests no additional expansion from that instruction and does not end ordinary message forwarding.
+
+Each expanded node has an independent return timer. A new obstruction or receipt of a positive expansion instruction can renew expanded operation. Contraction restores economical connectivity while retaining useful connection experience. The propagation countdown does not govern the duration or degree of local expansion. A retained object that has already been forwarded is not, by itself, evidence of a new obstruction.
+
+Jitterbug is independently specified in [Jitterbug Network Topology v0.3](https://github.com/om-design/JitterbugNetworkTopology/blob/c2543a277b644175091c4bec3051abc875a423fd/SPECIFICATION.md). That specification defines topology behavior and identifies open engineering choices. Has-Needs uses this topology to carry its own coordination and background communications; alternative transport implementations remain possible under §27. Connection counts, return intervals, precise trigger and renewal logic, duplicate handling and wire encoding are not fixed here. A three-tier expansion is an untested alternative, not the reference design.
+
+Has-Needs adds a semantic forwarding mechanism to this adaptive topology. A small routing rind exposes only information a node is permitted to know. A relay can decide that a message is new, alive, locally relevant and historically likely to resolve through a particular neighbor without opening the protected payload. Connection experience and successful semantic resolution experience are distinct; neither grants additional disclosure or execution authority.
 
 \[ NETWORK RIND \]\[ SEMANTIC RIND \]\[ ENCRYPTED OCA LAYERS \]  
   
 Network rind:  
-version \| fingerprint \| TTL \| hop/age \| novelty \| priority  
+version \| fingerprint \| TTL \| hop/age \| novelty \| priority \| open_flag (where applicable)  
   
 Semantic rind:  
 H/N \| ontology namespace \| token \| scope \| disclosure class  
@@ -1103,9 +1107,11 @@ H/N \| ontology namespace \| token \| scope \| disclosure class
 Payload:  
 opaque unless explicit capability permits disclosure
 
+The network-rind expansion instruction, where Jitterbug is used, is mutable transport metadata and is distinct from the semantic object's lifetime, scope and canonical identity. Its representation and integrity handling remain engineering decisions; forwarding MUST NOT alter protected canonical application meaning or expand the permissions under which a message may be relayed. This diagram identifies logical fields, not a mandatory wire format.
+
 ## 31. Routing toward resolution
 
-Traditional routing asks where a destination address is. Has-Needs instead begins with locally relevant semantic intent and asks where a compatible Has or Need is likely to be resolved. The owner's proximity communities and permitted geographic scope are strongly weighted initial contexts. Has-Needs can additionally ask where a semantic class has recently found successful resolution. A local node might learn that token A4:17 has recently completed successful exchanges through neighbor B.
+Address-directed transport seeks a route to a known destination. Has-Needs discovery also has to find where a compatible Has or Need may be resolved, even when the resolving participant is not known in advance. The owner's proximity communities and permitted geographic scope are strongly weighted initial contexts. Has-Needs can additionally ask where a semantic class has recently found successful resolution. A local node might learn that token A4:17 has recently completed successful exchanges through neighbor B.
 It need not know that A4:17 means potable water in order to prefer the
 successful path.
 
@@ -1116,9 +1122,7 @@ successful path.
 <thead>
 <tr class="header">
 <th><strong>Routing principle<br />
-</strong>Jitterbug does not have to route packets toward addresses
-alone. It can route exposed semantic intent toward historically
-successful resolution paths using only the message rind.</th>
+</strong>Jitterbug changes locally enabled communication relationships; Has-Needs can use those relationships to route exposed semantic intent toward historically successful resolution paths using only the message rind. Addressed delivery remains a valid transport operation.</th>
 </tr>
 </thead>
 <tbody>
@@ -1133,7 +1137,7 @@ Jitterbug can route relevant intent without opening the protected location input
 
 ### 31.2 Local relevance precedes wider propagation
 
-Jitterbug treats proximity communities as favored initial semantic-routing environments, not merely as one source of map coordinates. Local Friend nodes and owner-authorized community peers can reuse compact ontology references and locally observed resolution paths, preferring likely helpful nearby or community-linked routes before expanding search across progressively broader authorized regions and networks.
+Has-Needs favors proximity communities as initial semantic-routing environments, not merely as one source of map coordinates. This relevance policy is distinct from Jitterbug's local connectivity expansion. A larger set of available connections does not itself enlarge the authorized geographic or semantic scope of an object. Local Friend nodes and owner-authorized community peers can reuse compact ontology references and locally observed resolution paths, preferring likely helpful nearby or community-linked routes before expanding search across progressively broader authorized regions and networks.
 
 **Heavily weighted locality is not mandatory local confinement.** The routing policy can consider urgency, scarcity, accessibility, transport, service coverage, successful resolution evidence, and declared user preferences. A regional supplier may outrank the nearest available peer when local fulfillment is unsuitable. Exact weights and optimization rules are implementation hypotheses for field testing, not fixed universal scores of participants.
 
@@ -1718,6 +1722,21 @@ Additional contract-composition cases (21 October 2026):
 | C10 App entry | An invitation directs an outside participant to app onboarding and account creation; no standalone off-app receipt wallet or email-only exchange is substituted. |
 | C11 Duplicate assets | Bound assets cannot be silently reoffered; duplicate representations can expose integrity anomalies. Only demonstrated applicable integrity discrepancy triggers grey-listing, never mere non-completion. |
 
+Additional Jitterbug topology conformance cases (26 November 2026):
+
+The following cases apply when an implementation uses the Jitterbug reference architecture. They supplement, rather than replace, Has-Needs transport degradation and semantic-resolution cases. They are proposed checks, not passing test results.
+
+| Test | Pass condition |
+|---|---|
+| J1 Local obstruction | When an attempted transfer is obstructed, the node opens additional locally enabled relationships without supervisory coordination. A physical contact that does not exist is not reported as a successful connection. |
+| J2 Countdown and contraction | A positive count requests local expansion and decrements on onward transmission. Zero requests no additional expansion; the independent local return condition determines contraction. Only two reference connectivity states are used. |
+| J3 Retained object | A successfully forwarded object remains locally stored without another attempted communication. Retention or inactivity alone is not treated as evidence of new obstruction. |
+| J4 Structural observation | The implementation distinguishes potential contacts, locally enabled relationships and actual usable links. Increasing scan rate or copying alone does not demonstrate topology expansion. |
+| J5 Experience | A node contracts and later encounters a similar obstruction. Useful connection experience can survive contraction; record how the declared selection policy uses it. |
+| J6 Message coupling | Trace the expansion instruction accompanying ordinary communication. Separate control-wave implementations are identified as alternative profiles. |
+| J7 Has-Needs separation | An expanded connection can carry an opaque authorized Need and facilitate discovery, without disclosing protected payload or extending scope. Transport arrival alone creates no match, WORKING state, successful receipt or grey-list finding. |
+| J8 Partition | No delivery is claimed across a permanent separation without a feasible path. Measure the duration and aggregate resource cost of repeated expansions; do not infer a global bound from the countdown. |
+
 Additional journal and community cases:
 
 | Test | Pass condition |
@@ -1803,8 +1822,7 @@ Negative findings also matter: pressure to disclose, coercive pooling, exclusion
 4.  Can OCA capability transitions be made compact enough for
     constrained links without creating dangerous metadata side channels?
 
-5.  What semantic information must be exposed in the routing rind to
-    make Jitterbug effective, and what should remain opaque?
+5.  What network-rind metadata is required to implement Jitterbug's local connectivity adaptation, and what semantic-rind information is required for Has-Needs resolution? Which representations and integrity mechanisms preserve scope and privacy? Evaluate topology behavior independently of semantic discovery before assessing the integrated system.
 
 6.  How should canonical receipts commit to match conversation without
     making private communication unnecessarily durable?
@@ -1949,7 +1967,7 @@ append HASH(R92) append HASH(R92)
 | Geographic applicability | Contextual region, route, coverage, destination, remote or unknown spatial relevance; not the participant's actual location. |
 | Unretrievable actual location | No protocol operation or durable shared artifact returns a person's precise position; side-channel and query inference risk require threat-model analysis. |
 | Protected proximity | Consent-bounded comparison of geographic compatibility; HE, MPC, and owner-local computation remain candidate approaches. |
-| Jitterbug            | Proposed routing approach in which useful forwarding decisions can be made from a minimal exposed header/rind without opening protected payload.   |
+| Jitterbug | Autonomous adaptive topology for sparse network resiliency: two local connectivity states, obstruction-responsive expansion, a message-carried propagation instruction, independent contraction and retained connection experience. Has-Needs uses it with permission-scoped semantic forwarding. Detailed topology behavior is defined in the independent Jitterbug specification. |
 | Fast plane           | Low-bandwidth live coordination messages.                                                                                                          |
 | Slow plane           | Background synchronization, validation, receipt and ontology convergence.                                                                          |
 

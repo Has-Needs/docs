@@ -1,11 +1,11 @@
 # Has-Needs Paradigm Delta
 
-**Current interpretive edition — 20 November 2026**  
-**Status:** Current interpretive guide in the author-approved standardized document set, adopted 20 November 2026.
+**Current interpretive edition — 26 November 2026**  
+**Status:** Current interpretive guide in the author-approved standardized document set, adopted 20 November 2026 and amended for Jitterbug topology alignment on 26 November 2026.
 
 Has-Needs begins with a sovereign person who can express their own circumstances, choose cooperation, and retain evidence of successful value exchange. Its common interaction structure makes agency, reciprocal contribution, community, and accountability possible together. Those consequences guided the design; they are not benefits appended to a conventional platform.
 
-This Delta teaches the premises needed to understand that structure. Read it before mapping components to familiar software categories. The matched [V1 specification](./Has-Needs-Spec-v1.md) defines protocol requirements; this document explains their meaning. The [introduction](./INTRODUCTION.md) provides the public account, and the [WORKING guide](./WORKING_CONTRACTS_AND_DELEGATION.md) explains execution. These documents serve different readers without establishing different architectures.
+The Paradigm Delta is an interpretive guide for overcoming paradigm lock-in. It is not a second description of Has-Needs to memorize. Begin with the premises established here and follow their consequences into the specification before comparing the design with familiar systems. Demonstrate comprehension by applying those premises to new situations. Reading the Delta, agreeing with it or repeating its terminology does not establish understanding. When a required detail is absent, identify the omission and keep any experimental assumption separate from the architecture. The matched [V1 specification](./Has-Needs-Spec-v1.md) defines protocol requirements; this document explains their meaning. The [introduction](./INTRODUCTION.md) provides the public account, and the [WORKING guide](./WORKING_CONTRACTS_AND_DELEGATION.md) explains execution. These documents serve different readers without establishing different architectures.
 
 ## 1. Authority and adopted decisions
 
@@ -99,8 +99,17 @@ Successful Has/Need pairs establish relationships that worked in their context. 
 | Mesh networking and verification are one algorithm | Jitterbug is transport topology; chain-hopping corroborates records | Networking adaptation and receipt integrity require distinct explanations and tests. |
 | eUTXO or NFT analogies select an external chain | Analogies identify useful design properties | Do not import tokens, public ledgers, mining, wallets, or providers as dependencies. |
 | Community, banking, and governance need separate platform engines | Existing participants compose the common grammar | Chosen providers contribute their own authorized functions without acquiring ownership of the person. |
+| A network starts with ubiquitous connectivity | Sparse and intermittent connectivity are ordinary operating conditions | Participants maintain economical local relationships and adapt as opportunities change. |
+| Adaptive routing and adaptive topology are equivalent | Jitterbug changes local connectivity itself | A fixed enabled graph with faster scans or more forwarding copies is not the reference expansion mechanism. |
+| No further forwarding implies blockage | Obstruction is encountered during an attempted communication | Retention of a forwarded object does not alone justify repeated expansion. |
+| A countdown describes local expansion levels, message lifetime or sleep timing | Two connectivity states; a message-carried countdown and a separate return timer | Receiving 3 and receiving 1 both request expansion; zero requests no further expansion. Ordinary forwarding and timer-controlled contraction remain independent. |
+| An activation wave needs its own control traffic | The reference instruction accompanies ordinary communication | Separately generated control waves must be disclosed and evaluated as a different profile. |
+| A fixed destination and fixed route capture the entire design | Transport and semantic resolution are different | Addressed delivery can test transport; Has-Needs discovery also searches for useful resolution through authorized semantic paths. |
+| Expanding connectivity enlarges permissions | Transport reach is distinct from semantic or geographic scope | Additional relationships do not authorize more disclosure, location retrieval, execution or receipt access. |
 
-Jitterbug's detailed expansion profile and the security significance of a selected hop depth remain engineering matters. Eight hops is a reference design depth, not a universal security proof. Retain old `open_3` and geometric descriptions as research leads until their authoritative specification is recovered or adopted.
+Jitterbug's two-state reference behavior is now specified independently in [Jitterbug Network Topology v0.3](https://github.com/om-design/JitterbugNetworkTopology/blob/c2543a277b644175091c4bec3051abc875a423fd/SPECIFICATION.md). The detailed engineering profile remains open. Older geometric descriptions and three-tier expansion are research alternatives, not a competing reference design. Eight receipt-chain corroboration hops remains a reference design depth, not a universal security proof; it has no role in the Jitterbug expansion countdown.
+
+An experiment can legitimately isolate transport or propose a substitute mechanism, provided the substitution is explicit and the findings are attributed to the tested profile. A reproducible result is not evidence about a mechanism the experiment did not represent. Where foundational understanding is in doubt, use concrete comprehension cases before implementation and preserve the interpretation, corrections and input versions outside the participating model. [Positive Forward](https://github.com/om-design/PositiveForward) investigates this method independently.
 
 ## 6. The same relationships produce wider capabilities
 
@@ -152,8 +161,14 @@ An agent should be able to solve these cases in new wording and carry the distin
 | A storage provider receives a Community stream | Storage capacity changes; contributor permissions do not. Ending future access does not recall copies already disclosed. |
 | The original visual artwork and its recalled six-type inventory have not been recovered | Preserve the asset-recovery task and existing descriptions. Do not invent six official types or substitute a new visual system. |
 | An older Delta passage describes no-deal receipts | Use the adopted release and its named supersession. Treat the old passage as historical, not as a second current architecture. |
+| An attempted communication is obstructed but an alternative potential contact exists | The node can open additional local relationships without a supervisor. Actual communication still depends on contact feasibility. |
+| A node receives 1, forwards 0 and its return timer has not expired | It can remain expanded; the count does not select a local expansion tier or determine the contraction time. |
+| A node has already forwarded an object and retains it without a further attempt | Retention does not itself demonstrate new obstruction. Identify the actual operational trigger rather than inventing one. |
+| An implementation keeps connectivity fixed and only accelerates scanning | It has not represented structural expansion, even if it produces useful delivery results. |
+| A relay opens more connections while carrying a Need with narrowly authorized scope | Additional connectivity creates no new disclosure rights. Arrival is not a match or receipt. |
+| A researcher chooses an arbitrary fanout or timer to run a simulation | Label it as an experimental choice, not a specified universal value; distinguish conformance from comparative performance. |
 
-For evaluation, use some checks immediately after reading and others after unrelated work. Ask the agent to explain a new composite scenario, identify who has authority, and trace its evidence. Count unauthorized commitments, restored retired rules, invented states or scores, and inappropriate disclosures as failures. A correct answer may identify an open engineering profile; it must not fill the gap by silently importing a conventional platform.
+For evaluation, use some checks immediately after reading and others after unrelated work. Ask the agent to explain a new composite scenario, identify who has authority, and trace its evidence. Count unauthorized commitments, restored retired rules, invented states or scores, and inappropriate disclosures as failures. A correct answer may identify an open engineering profile; it must not fill the gap by silently importing a conventional platform. Record the model's initial answers before coding, and check again after intervening work using new cases. Do not presume continuity across sessions, platforms or model versions. Keep the expected answers separate when conducting controlled evaluations. An adverse result about a faithful implementation is not a comprehension failure.
 
 ## 9. Keeping the set stable
 
