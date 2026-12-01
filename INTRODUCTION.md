@@ -58,17 +58,21 @@ Because these interactions arise from shared objectives and tangible benefits, t
 
 The same mechanisms continue into recovery and everyday life. Farmers can combine local observations into useful information streams; neighborhoods can coordinate repairs; researchers and civic organizations can request narrowly defined data under terms established by its owners. Completed value exchanges improve local matching, while unmet Needs remain visible to those authorized to see them.
 
-## Sovereignty and ownership
+### Designed Emergence: Legal Ownership of Self
 
-Individual sovereignty extends beyond control of participation. In Has-Needs, each person owns their identity, contributions, relationships, and the evidence of their completed value exchanges. The Persona Manager protects their core identity and private personal chain, while allowing them to disclose precisely what they choose, for a specific purpose and under agreed terms. Geographic applicability describes where fulfillment is possible; any disclosure of actual whereabouts is separately authorized for the interaction.
+Has-Needs establishes the sovereign being as the origin of authority over their personal information, likeness, creative outputs and the terms under which others may use them.
 
-This inverts the conventional ownership relationship. The individual originates the authority to use their personal information, and others receive only the rights explicitly granted. A valid, active contract token provides positive evidence of authorized use under its enumerated terms. Without that authorization, the protocol recognizes no right to use the information.
+Authorized use is established through a value exchange whose terms are determined and accepted by the individual. The resolved eUTXO–NFT pair provides cryptographically verifiable evidence of that authorization, while the Persona Manager preserves anonymity and protects the underlying personal chain.
 
-A person can offer knowledge, observations, data streams, creative work, or access to their digital likeness as a HAS. Others can express a NEED for that value. Any resulting agreement specifies the permitted use, purpose, duration, and reciprocal terms.
+**This architecture inverts the legal ownership paradigm.** The individual need not establish that they prohibited a particular use of their personal information. The party using it must demonstrate that they possess valid authorization.
 
-A person's likeness, for example, can be licensed for generative AI under terms enumerated in a smart contract. The presence of the corresponding contract token establishes evidence of permission, while use outside those terms can be identified and challenged.
+Personal information found in circulation without an accompanying valid, active contract becomes evidence upon which the individual can assert a claim to unauthorized use.
+
+A person can offer knowledge, observations, data streams, creative work, or access to their digital likeness as a HAS. Others can express a NEED for that value. Any resulting agreement specifies the permitted use, purpose, duration, and reciprocal terms. A person's likeness, for example, can be licensed for generative AI under terms enumerated in a smart contract. A valid, active contract token provides positive evidence of authorized use under those terms.
 
 Because evidence is independently verifiable through the forest of personal receipt-chains, its integrity and provenance do not depend on a particular institution or jurisdiction. This **jurisdiction-agnostic evidence** provides a portable foundation for establishing agreements, demonstrating authorized use, and pursuing remedies under applicable law.
+
+This inversion is a designed emergent extension of the first tenet: absolute personal sovereignty. Has-Needs establishes the technical and evidentiary foundations through which ownership of self can become legally enforceable.
 
 ## Selected research references
 
