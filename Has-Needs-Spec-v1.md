@@ -19,11 +19,13 @@ transitions.**
 
 # Document status
 
-**Document authority.** V1 is the normative Has-Needs architectural specification. This standardized edition incorporates the author's decisions adopted on 20 November 2026, with the Jitterbug topology alignment adopted on 26 November 2026; it does not assert implementation conformance. It defines an independent, sovereignty-first protocol for human exchange, including its architectural invariants, implementation expectations, and areas requiring validation. Its transport, storage, cryptography, and application framework choices remain replaceable; proposed human outcomes remain subjects for participatory evaluation.
+**Document authority.** V1 is the normative Has-Needs architectural specification. This standardized edition incorporates the author's decisions adopted on 20 November 2026, with the Jitterbug topology alignment adopted on 26 November 2026 and the foundational tenets and architectural assurance clarification adopted on 2 December 2026; it does not assert implementation conformance. It defines an independent, sovereignty-first protocol for human exchange, including its architectural invariants, implementation expectations, and areas requiring validation. Its transport, storage, cryptography, and application framework choices remain replaceable; proposed human outcomes remain subjects for participatory evaluation.
 
 The [Paradigm Delta](./PARADIGM_DELTA.md) explains this architecture without importing conventional software assumptions. It interprets the normative requirements stated here rather than establishing another architecture. [Agent instructions](./AGENTS.md) define the reading order and update discipline.
 
 **Design discipline.** The specification distinguishes enduring architectural properties, requirements for conforming implementations, and open or replaceable engineering decisions. Validation of an implementation and evaluation of human outcomes are separate tasks.
+
+**Foundational tenets.** Absolute personal sovereignty; personal location is permanently secret; no personal information is ever exposed without specific authorization, regardless of complexity; each individual independently determines what constitutes value; trust derives from correspondence with reality, not agreement alone, and contradictions must remain detectable. Specific owner-authorized disclosure remains bounded to its purpose; no general location retrieval is authorized. The [Paradigm Delta](./PARADIGM_DELTA.md#2-four-continuous-design-lenses) establishes four continuous design-review lenses: architectural integrity, biomimetic principles, designed emergence, and prosocial and sociological implications. Apply each to material design proposals, distinguishing intended outcomes from observed results.
 
 ## Reader map
 
@@ -219,6 +221,8 @@ Sovereign participation can create or join collective spaces by mutual
 consent and explicit, bounded delegation. Such cooperation does not erase
 individual authority, and collective or Indigenous governance is respected
 on its own terms rather than replaced by platform control.
+
+**Architectural assurance.** Conforming implementations MUST enforce existing authorization boundaries across software updates, contracts, community agreements, AI, analytical modules and delegation. A proposed expansion of authorization MUST be presented to the affected individual before it takes effect and MUST NOT proceed without specific authorization. The affected individual MUST be the primary recipient of notification of detected unauthorized changes or exposure at the earliest feasible opportunity. Implementations MUST assess direct disclosure, metadata and reasonably foreseeable inference, including cumulative and adaptive queries, and MUST preserve the existing boundary when new authorization is absent. Detection limits, offline notification delivery and compromise assumptions MUST be made explicit and independently testable; this requirement does not assert perfect detection or implementation conformance.
 
 **2. Canonical triplet, three relation states.** Every protocol object has a
 human- and machine-readable semantic form `[entity, relation, context]`,
