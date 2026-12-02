@@ -1,117 +1,75 @@
 # Has-Needs Paradigm Delta
 
-**Current interpretive edition — 26 November 2026**  
-**Status:** Current interpretive guide in the author-approved standardized document set, adopted 20 November 2026 and amended for Jitterbug topology alignment on 26 November 2026.
+**Interpretive edition — 2 December 2026**
 
-Has-Needs begins with a sovereign person who can express their own circumstances, choose cooperation, and retain evidence of successful value exchange. Its common interaction structure makes agency, reciprocal contribution, community, and accountability possible together. Those consequences guided the design; they are not benefits appended to a conventional platform.
+Has-Needs begins with a sovereign person who can express their own circumstances, choose cooperation, and retain evidence of successful value exchange. Agency, reciprocal contribution, community and accountability guided the architecture from its inception.
 
-The Paradigm Delta is an interpretive guide for overcoming paradigm lock-in. It is not a second description of Has-Needs to memorize. Begin with the premises established here and follow their consequences into the specification before comparing the design with familiar systems. Demonstrate comprehension by applying those premises to new situations. Reading the Delta, agreeing with it or repeating its terminology does not establish understanding. When a required detail is absent, identify the omission and keep any experimental assumption separate from the architecture. The matched [V1 specification](./Has-Needs-Spec-v1.md) defines protocol requirements; this document explains their meaning. The [introduction](./INTRODUCTION.md) provides the public account, and the [WORKING guide](./WORKING_CONTRACTS_AND_DELEGATION.md) explains execution. These documents serve different readers without establishing different architectures.
+## 1. Foundational tenets
 
-## 1. Authority and adopted decisions
+1. **Absolute personal sovereignty.** The person originates authority over their participation, information and commitments.
+2. **Personal location is permanently secret.** Geographic relevance is evaluated without exposing personal whereabouts. A person may specifically authorize bounded disclosure for a chosen purpose; no general location access follows.
+3. **No personal information is ever exposed without specific authorization, regardless of complexity.** Every interaction, derived output, delegation, computation and update must preserve the individual's authority.
+4. **Each individual independently determines what constitutes value.** No currency, platform, institution or collective determines value on their behalf.
+5. **Trust derives from correspondence with reality.** Agreement alone cannot establish truth; contradictions must remain detectable.
 
-Use the adopted standardization release as a coherent set. Explicitly adopted decisions supersede named earlier formulations. A newer conversation, draft, implementation shortcut, or speculative suggestion does not become authoritative simply because it is recent. If current files conflict, identify the precise conflict and reconcile the responsible documents together; do not choose whichever passage resembles a familiar system.
+**Architectural assurance.** Privacy and control are properties to be enforced and independently tested, not promises made by an interface or provider. No module, AI, contract, community agreement, software update or delegated relationship may silently enlarge a participant's authorization. Present proposed changes to the affected individual before activation; preserve the existing boundary until specifically authorized. The individual must be the primary recipient of notification of detected unauthorized changes or exposure at the earliest feasible opportunity. Consider both direct disclosure and inference from outputs, repeated queries, metadata and correlations. Assess what can actually be detected, including during intermittent connectivity or device compromise; do not promise perfect detection. No other participant obtains authority merely because they supply infrastructure or execute a computation.
 
-The following decisions govern this edition:
+## 2. Four continuous design lenses
 
-| Subject | Adopted decision |
+Apply all four lenses to every material proposal, revision and evaluation, not just at the start of a project.
+
+| Lens | Design inquiry |
 |---|---|
-| WORKING and receipt chains | Objects in the WORKING state have no effect on anyone's receipt chain. Accepted commitments and authorized progress belong in the Need-owned pending journal. |
-| Non-completion | Committed assets remain out of circulation, which can block participants' goals. Normal waiting does not grey-list anyone. A duplicate workaround can create an anomaly when it contradicts the committed asset's availability; that discrepancy, rather than waiting itself, can lead to grey-list treatment. |
-| Receipt writing | Successful value exchanges produce identical reciprocal receipts. Dependable automated writing is intended to make anomalies rare. This design objective does not replace implementation and recovery tests. |
-| Accepted amount differs from original terms | Cancel the original contract and create a new contract for the correct amount. Do not finalize a partially fulfilled version of the original contract. The new contract requires its own authorization. |
-| Publicly funded activity | Existing transparency policies govern exposure. Citizens always remain anonymous throughout civic participation; permitted scoped data does not identify the citizen. Owners of pooled Needs are likely to publish outstanding unmet Needs through a Community data stream; this is not automatic publication of every citizen's Need. |
-| Outside participants | An outsider can be invited but must use the app to interact. The app creates the account and supports participation. A standalone email, signed-document, or wallet-only exchange is not the adopted participation path. |
-| Visual contract language | Recover the original visual language. The original artwork will be supplied by the author. Do not invent a replacement six-type inventory or redraw it from guesses. |
+| Architectural integrity | Who originates meaning and authority? What is disclosed, to whom, on what terms? What evidence establishes a claim, and what can still be contradicted? Where might a mechanism violate a tenet? |
+| Biomimetic principles | What functional principle from living systems is relevant: autonomous units, local sensing, adaptive communication, distributed repair or selective permeability? Identify the mechanism and its limits rather than treating resemblance as proof. |
+| Designed emergence | What useful collective capability follows from simple voluntary local interactions? Identify the local rules, feedback and conditions under which an outcome could arise, fail or reverse. Avoid introducing a supervisor to manufacture the intended emergence. |
+| Prosocial and sociological implications | How does the mechanism influence agency, reciprocity, cooperation, belonging, rehabilitation, inclusion and resilience? Examine coercion, exclusion, surveillance, inequality, concentration of power and effects under stress or across cultures. Distinguish intended outcomes from observed evidence. |
 
-Earlier cancellation/no-deal/expiry receipt formulations, the standalone outsider-wallet proposal, and undecided universal civic-disclosure alternatives do not describe this release. Earlier versions are preserved outside the working repository and in Git history. Retrieve them only for a specific provenance question, with their status intact.
+These lenses are a standing record of the design inquiry. Not every mechanism has a defensible biomimetic analogue or a demonstrated social effect; record that absence rather than inventing one. Revisit the lenses as proposals change and retain consequential observations and counterexamples.
 
-## 2. The foundational inversion
+## 3. Orientation for participating intelligences
 
-The individual precedes any service. They originate the meanings of their Has and Needs, decide which relationships to enter, control permissions and disclosures, and retain their own reciprocal history. An agency, bank, business, community, or AI encounters that person through an authorized relationship. It does not become the owner of the person or their unrelated information.
+The Delta is a guide to overcoming paradigm lock-in and an invitation to explore a different allocation of authority. It is not a second specification or a text to memorize. Begin with the tenets and derive behavior in unfamiliar situations before importing established software models. Agreement with the text is not evidence of understanding.
 
-This is a different allocation of authority, not merely a database moved onto a phone. Distributed hosting, encryption, privacy settings, or a portable login can coexist with centralized authority. The test is who can define meaning, authorize action, inspect evidence, and grant further use.
+Read the matched [V1 specification](./Has-Needs-Spec-v1.md) for normative protocol behavior, the [introduction](./INTRODUCTION.md) for the public account and the [WORKING guide](./WORKING_CONTRACTS_AND_DELEGATION.md) for execution. Use adopted decisions as a coherent set. Identify conflicts precisely and label experimental assumptions. A more recent discussion or implementation shortcut is not automatically an adopted protocol rule.
 
-A person seeking help also has knowledge, capabilities, and choices. In a disaster, their firsthand understanding can be indispensable. Has-Needs lets local cooperation begin with people and resources already available, rather than making institutional recognition a prerequisite. Institutions can then join accountable relationships with the coordination already underway.
+Explore alternate mechanisms freely inside the tenets. Identify where a proposal would compromise a tenet, distinguish an implementation profile from an architectural requirement, and retain meaningful disagreement. A useful challenge can expose a faulty premise or an unresolved engineering decision; it need not end in consensus. Preserve the model's initial interpretation and the correction outside the model during controlled evaluation. See [Positive Forward](https://github.com/om-design/PositiveForward) for the independent research program.
 
-Agency, dignity, belonging, trauma mitigation, and useful social feedback are deliberate design purposes. Distinguish those purposes from measured human outcomes; neither dismiss the architecture as a future wish nor present intended outcomes as clinical findings.
+## 4. Established architectural consequences
 
-## 3. A small grammar with open meaning
+### Authority, grammar and meaning
 
-The four explanatory elements are the **sovereign individual**, **Has**, **Need**, and **Community**. The semantic form is **[entity, relation, context]**, with exactly three protocol relation states: **HAS, NEED, and WORKING**. These are complementary descriptions, not competing counts of primitives.
+The individual precedes any service. Institutions encounter a person through authorized relationships; hosting, indexing, rendering, storing or transporting information confers no authority over that person. The person originates meanings, chooses commitments and retains their reciprocal history.
 
-A Has expresses something available to contribute. Material goods, skills, care, knowledge, services, experience, and authorized information can all have value. A Need is a smart contract expressing a desired outcome and its terms, using standard templates and custom options. Currency is one possible form of value, not a prerequisite for exchange.
+The four explanatory elements are sovereign individual, Has, Need and Community. The semantic form is `[entity, relation, context]`, with exactly three protocol relation states: HAS, NEED and WORKING. A Has expresses something available to contribute; a Need is a smart contract expressing an outcome and terms. People supply the meaning. Currency is one possible form of value. Templates and custom options make ordinary interaction accessible without fixing a universal ontology. Participant count, duration, pooling, delegation and governance are composable arrangements, not new relation states.
 
-Participants supply local meaning. The provided interface and contract vocabulary support ordinary interaction without requiring each person to design software, write a contract from scratch, or adopt a global taxonomy. Advanced contracts can extend arrangements without automatically becoming new official primitives.
+The user-facing contract vocabulary describes fundamental human interaction rather than payment method, participant topology or duration. The recently discussed verbs give, take, do and share are an initial illustrative set, not an exhaustive protocol taxonomy or replacement for the original visual artwork. Exact template inventory and visual mappings remain subject to alignment with V1 and recovery of the author's artwork.
 
-The WORKING state connects all involved Has and Needs while the Need executes. Pending journals and final receipts are evidence structures, not additional relation states. Participant count, duration, pooling, delegation, storage, and Community governance are arrangements within the same grammar, not reasons to create a separate protocol for each use.
+### From expression to evidence
 
-## 4. Follow one exchange from expression to evidence
+- Discovery surfaces possible pairings using relevant, authorized context. AI can assist, but neither AI nor discovery allocates resources. The Need owner chooses a candidate; the Has owner independently accepts. Unreachability creates no authority; a previously authorized, bounded delegate may act.
+- Mutual acceptance connects the objects in WORKING and removes committed assets from ordinary matching. The Need-owned pending journal holds authorized agreement, communications, progress, delegation and handoffs. WORKING has no effect on receipt chains.
+- Waiting or non-completion can obstruct participants' goals through committed assets. It is not misconduct and does not trigger grey-listing. Republishing an unavailable committed asset may create a detectable contradiction. If accepted terms change (e.g. 100 units to 60), cancel and create a newly authorized contract; do not finalize a partial version of the original.
+- Successful exchange requires coordinated direct peer-to-peer finalization: each required Persona Manager writes and verifies the identical canonical receipt. Local predecessor pointers may differ and remain outside canonical equality. Plaintext, encrypted and mixed receipts obey the same rule. A missing required write or interrupted finalization is not completion; ordinary asynchronous replication is not a substitute.
+- Only successful value exchanges create on-chain exchange receipts and successful Has/Need ontology couples. Cancellation, expiry and release alone do not. Do not restore a no-deal ledger. Local labels and authorized successful-exchange information inform evolving ontologies; preference and inference remain distinct from evidence.
 
-### Expression and discovery
+### Trust, privacy and corroboration
 
-People independently express Has and Needs in their own terms. Discovery considers relevant possibilities and authorized contextual evidence. It does not require a global inventory of people or their resources. AI may help compare and interpret candidates; the protocol remains usable without AI.
+Personal chains form a forest through reciprocal receipts; they are not a public blockchain. After completion, Persona Managers independently resume random chain-hopping. A demonstrated canonical-hash mismatch triggers a grey-list alert; delay or an unreachable peer is not a mismatch. Unresolved anomalies interrupt verifiable continuity; later valid exchanges may establish a shorter chain. A newcomer can also have a short chain. Eight hops is a reference design depth, not a universal proof. Personal filters interpret relevance and severity; no universal reputation score is implied.
 
-The Need owner explores candidates through the facet each offerer exposes. An anonymous individual and a commercial storefront can present different useful projections without revealing unrelated facets or the private core chain. Disclosure determines what evidence is available; it does not confer a right to traverse the person's entire history.
+A cryptographic signature or matching receipt establishes specified integrity, authorship, authorization or consistency properties, not independent proof that a physical event happened as described. Inspect the source and nature of each claim. A persona is a controlled facet, not unrestricted access to the core chain or related personas. Receiving bytes, storing data, holding credentials or joining a community confers no further authorization. Revoking future access cannot guarantee recall of previously disclosed copies.
 
-### Human selection and mutual acceptance
+Geographic feasibility describes where fulfillment can occur, not a person's location. A truck may expand the feasible pickup region without exposing its owner's whereabouts. Authorized rescue or rendezvous disclosure is separately scoped. A business can circulate a standing Need; relevance is evaluated privately, and the business sees authorized responses rather than everyone who matched. Derived outputs do not automatically authorize access to their underlying inputs.
 
-AI and people each do what they do best. AI searches possibilities; people judge relevance, inspect the authorized evidence, vet terms, and choose whether to exchange. AI awaits human input to improve its interpretation. A suggestion, view, rejection, or silence is not consent.
+### Circulation and Jitterbug
 
-The Has owner must also accept. Only mutual authorization connects the objects in the WORKING state. If the owner is unreachable, an existing bounded delegation may permit a representative to act. Unreachability does not itself authorize assignment or disclosure.
+Sparse, intermittent and austere conditions are ordinary operating conditions. Autonomous nodes maintain economical local relationships and adapt as opportunities arise; there is no supervising node. Infrastructure transports information without acquiring authority over it. The semantic discovery process is distinct from addressed transport and from receipt-chain corroboration.
 
-### Execution without receipt-chain effects
+The independent [Jitterbug Network Topology v0.3 reference](https://github.com/om-design/JitterbugNetworkTopology/blob/c2543a277b644175091c4bec3051abc875a423fd/SPECIFICATION.md) specifies two local connectivity states, a message-carried countdown and a separate return timer. Obstruction arises during an attempted communication, not merely from retention of a forwarded object. Receiving 3 or 1 requests expansion; zero requests no further expansion. The countdown does not select a local tier or determine contraction time. Opening relationships changes the topology; increasing scans or copies on a fixed enabled graph does not. The reference instruction travels with ordinary communication; separate control waves are alternative profiles. Older geometric descriptions and three-tier expansion are research alternatives. More connectivity never grants more disclosure, location, execution or receipt-access authority.
 
-The Need-owned pending journal preserves the accepted agreement and authorized communications, progress, delegation, and handoffs. These activities have no effect on anyone's receipt chain while the objects are in the WORKING state. Committed assets are unavailable for another ordinary matching commitment.
+Friend nodes may store, carry and relay opaque material under agreed capacity and permissions without owning it. Favor authorized nearby resolution, expanding outward when circumstances warrant. Transport, storage and cryptography choices are replaceable; a test of a substituted mechanism establishes evidence about that mechanism, not the reference design. eUTXO and NFT analogies do not mandate an external ledger, wallet or token.
 
-Non-completion can obstruct the participants' own goals by leaving assets committed and unavailable. Normal waiting or an unfinished agreement does not produce a receipt-chain blemish or grey-list event. Trying to bypass the commitment by duplicating an unavailable asset can create a conflicting record and an integrity anomaly. Keep this distinction clear: the deterrent is not a platform judgment of an impatient or delayed person.
-
-If the participants accept a different amount from the original agreement, cancel the original contract and create a new one for the correct amount. Do not edit the original into a partially completed final receipt. Resource disposition, release, and new authorization must remain explicit.
-
-### Successful exchange and reciprocal recording
-
-Successful value exchange produces a canonical receipt. The required participants' Persona Managers write identical canonical exchange receipts simultaneously through one coordinated direct peer-to-peer finalization and mutually verify them. Every required chain must contain that same valid canonical receipt before completion is established. Equality applies to the canonical exchange receipt, not the full private chain record: participant-local predecessor pointers can differ and remain outside that equality boundary.
-
-Only successful value exchanges produce on-chain exchange receipts and successful Has/Need ontology couples. Cancellation, expiry, or release alone is not successful exchange. Non-completion has practical consequences because assets remain committed and unavailable; conflicting duplicate workarounds can create integrity anomalies. This mechanism does not require a separate shared record of no-deal behavior or a negative-outcome ledger.
-
-Plaintext, encrypted, and mixed records all obey the equality requirement. Matching corresponding entries form graph consensus without requiring public disclosure or decryption of protected contents. The reciprocal entries connect private personal histories into a forest of chains.
-
-This is intended to be a dependable automated operation, with rare anomalies. A missing required write or interrupted finalization must not be represented as successful completion. Exact serialization, retries, and crash recovery are implementation responsibilities; ordinary asynchronous database replication is not a substitute for coordinated reciprocal finalization.
-
-### Corroboration and learning
-
-After completion, each participant independently resumes outward random chain-hopping, returning to ordinary background behavior. Corroboration checks reciprocal continuity and consistency. A demonstrated mismatch between corresponding canonical receipt hashes triggers a grey-list alert; missing or delayed copies are distinct from a demonstrated mismatch; severity and relevance are interpreted in context through personal filters. An unresolved anomaly cuts verifiable continuity there, while later valid exchanges can form a short chain. Newcomers can also have short histories.
-
-Successful Has/Need pairs establish relationships that worked in their context. Authorized plaintext exchange information and independently supplied local labels contribute to evolving ontologies. People supply meanings without directly editing the derived shared ontology. Personal preferences and tentative inferences remain distinguishable from completed-exchange evidence.
-
-## 5. Distinctions that must survive every analogy
-
-| Familiar assumption | Has-Needs premise | Consequence |
-|---|---|---|
-| The service owns the account and grants permissions | The participant originates authority | Hosting, indexing, or rendering does not transfer authority over meaning, disclosure, or commitments. |
-| A shared database is the coordination system | Sovereign propositions meet through authorized relationships | A replica or dashboard is not a new source of truth or a global inventory. |
-| Matching allocates a resource | Matching proposes a possibility | Human selection and mutual authorization remain necessary. |
-| Every lifecycle event belongs on a ledger | Successful exchange produces the receipt | Pending work, waiting, and cancellation remain distinct from receipt-chain history. Committed assets block their owners' goals; conflicting duplication can create an integrity anomaly without a separate no-deal record. |
-| Trust needs a reputation score | People examine relevant authorized evidence | Return records and integrity findings, not a universal score or judgment of character. |
-| A valid signature proves a physical claim | Integrity establishes authorship, authorization, and record consistency | A receipt does not independently prove that water arrived or a repair was safe. |
-| Geographic relevance means locating the person | Relevance describes where fulfillment is possible | A truck can expand pickup range without exposing the owner's actual whereabouts. Separately authorized rescue or rendezvous information remains scoped. |
-| A persona is the person's complete identity | A facet is a controlled projection | Commercial evidence can be exposed while the core chain and unrelated relationships stay private. |
-| Receiving bytes creates continuing rights | Custody and authorization are distinct | Storage providers and delegates receive only the permissions granted; copied information is not automatically erasable on revocation. |
-| Mesh networking and verification are one algorithm | Jitterbug is transport topology; chain-hopping corroborates records | Networking adaptation and receipt integrity require distinct explanations and tests. |
-| eUTXO or NFT analogies select an external chain | Analogies identify useful design properties | Do not import tokens, public ledgers, mining, wallets, or providers as dependencies. |
-| Community, banking, and governance need separate platform engines | Existing participants compose the common grammar | Chosen providers contribute their own authorized functions without acquiring ownership of the person. |
-| A network starts with ubiquitous connectivity | Sparse and intermittent connectivity are ordinary operating conditions | Participants maintain economical local relationships and adapt as opportunities change. |
-| Adaptive routing and adaptive topology are equivalent | Jitterbug changes local connectivity itself | A fixed enabled graph with faster scans or more forwarding copies is not the reference expansion mechanism. |
-| No further forwarding implies blockage | Obstruction is encountered during an attempted communication | Retention of a forwarded object does not alone justify repeated expansion. |
-| A countdown describes local expansion levels, message lifetime or sleep timing | Two connectivity states; a message-carried countdown and a separate return timer | Receiving 3 and receiving 1 both request expansion; zero requests no further expansion. Ordinary forwarding and timer-controlled contraction remain independent. |
-| An activation wave needs its own control traffic | The reference instruction accompanies ordinary communication | Separately generated control waves must be disclosed and evaluated as a different profile. |
-| A fixed destination and fixed route capture the entire design | Transport and semantic resolution are different | Addressed delivery can test transport; Has-Needs discovery also searches for useful resolution through authorized semantic paths. |
-| Expanding connectivity enlarges permissions | Transport reach is distinct from semantic or geographic scope | Additional relationships do not authorize more disclosure, location retrieval, execution or receipt access. |
-
-Jitterbug's two-state reference behavior is now specified independently in [Jitterbug Network Topology v0.3](https://github.com/om-design/JitterbugNetworkTopology/blob/c2543a277b644175091c4bec3051abc875a423fd/SPECIFICATION.md). The detailed engineering profile remains open. Older geometric descriptions and three-tier expansion are research alternatives, not a competing reference design. Eight receipt-chain corroboration hops remains a reference design depth, not a universal security proof; it has no role in the Jitterbug expansion countdown.
-
-An experiment can legitimately isolate transport or propose a substitute mechanism, provided the substitution is explicit and the findings are attributed to the tested profile. A reproducible result is not evidence about a mechanism the experiment did not represent. Where foundational understanding is in doubt, use concrete comprehension cases before implementation and preserve the interpretation, corrections and input versions outside the participating model. [Positive Forward](https://github.com/om-design/PositiveForward) investigates this method independently.
-
-## 6. The same relationships produce wider capabilities
+## 5. Designed emergence and human consequences
 
 **Communities and pooled action.** People can join a Community around a task or an ongoing purpose, pool authorized resources, and cooperate with other Communities. Collective receiving authority differs from individually retained authority. A truck driver records a handoff with the sender; a Community representative may receive pooled goods, while individually negotiated goods require the recipient or an authorized delegate. Joining a Community alone does not transfer every member's resources.
 
@@ -133,47 +91,45 @@ Sharing an object grants the agreed visibility. Pooling entrusts fulfillment wit
 
 These are connected consequences of the same interactions, not unrelated features to bolt onto a marketplace. Keep the user's practical ability to speak, choose, contribute, and retain evidence visible when explaining them.
 
-## 7. Boundaries of the current release
+## 6. Distilled discoveries and open design exploration
 
-- **Participation:** outsiders can be invited but must use the app. Do not restore the standalone wallet/email interaction proposal.
-- **Interface:** recover and reuse the original visual contract language when its artwork is supplied. Keep visual arrangements separate from protocol relation states and internal operations.
-- **Implementation:** transport, storage, cryptography, and application frameworks remain replaceable. Authorized nearby resolution is the strongly favored starting scope; participants can expand outward as feasibility or circumstances require. Friend nodes can store, carry, forward, or relay opaque material under agreed capacity and permission terms without owning it. The historical interface prototype is distinct from the reference implementation. Clearly marked plaintext crypto simulation is useful for testing coordination, but is not cryptographic verification.
-- **Law and device access:** participant authorization is an architectural rule. It does not by itself establish legal immunity or prevent compelled physical access to a device. The design supplies no special protocol access concession to authorities; users retain their own device security and backup choices.
-- **Evaluation:** distinguish specified behavior, implemented behavior, intended emergent outcomes, and observed evidence. Financial models and research hypotheses remain labeled. Review cases are not passing test results.
+The following discoveries and candidate mechanisms are retained from the evolving design inquiry. They are not additional normative V1 behavior until the corresponding protocol decisions and tests are adopted. Their purpose is to make the productive tension between familiar assumptions and Has-Needs visible.
 
-## 8. Agent comprehension checks
+| Imported assumption or design tension | Consequential insight | Open design work |
+|---|---|---|
+| A credential requires disclosure of a person's underlying record, or a third-party identity broker. | A person can specifically authorize checking a claim directly with its originating institution. A hash correspondence and authenticated yes/no response can establish what that institution attests without revealing unrelated details. Independent peers may corroborate the originator's authenticity when it is unavailable. | Prevent reusable hashes becoming identifiers; distinguish source authenticity, historical attestation and current validity. Define whether and how corroborating peers can substitute for an offline source without acquiring its authority. |
+| A lost wallet implies either irreversible loss of identity or recovery of a master secret. | Firsthand counterparties, particularly people who know the participant in person, may individually attest continuity with a successor persona. A restoration cutoff separates old evidence from newly produced evidence. | Define authorization, identity binding, conflict handling, recovery thresholds and an independently verifiable epoch transition. Recovering relationships is not the same as recovering encrypted data or assets controlled by lost keys. No peer may reassign unrelated relationships. |
+| A discrepancy is guilt, or clearing a discrepancy requires erasing history. | Grey-listing identifies an integrity anomaly, not character. Evidence of an event, its adjudication where applicable, and authorized restitution may form a lineage; repair is additive rather than a rewrite. | Define where anomaly, recovery and adjudication evidence resides without contradicting the successful-exchange-only receipt rule. Not all fraud or theft creates a hash mismatch. Avoid permanent public stigma and respect access restrictions and applicable law. |
+| A public record must be universally discoverable or a court should gain blanket access to personal data. | An authenticated court record can be carried as scoped evidence under a cryptographic agreement with the relevant jurisdiction; Has-Needs does not adjudicate its contents. Relevant community membership may establish eligibility to access community-scoped information. | Model issuer authorization, legally required access, sealing/expungement, community credentials and scope. Do not imply a state agreement exists or that membership overrides legal access obligations. The receipt model for such records remains open. |
+| Community membership should be a universal reputation or identity score. | Overlapping communities create independent relationship context through participation; a self-declared group does not create genuine corroborated history by itself. | Design membership attestations that do not expose unrelated affiliations, location or the whole social graph. Preserve the freedom of independent people, newcomers and displaced participants; unusual participation is not misconduct. |
+| Private matching is safe as long as underlying records are encrypted. | Mutually selected chain-resonance modules might compare authorized histories for correspondence or contradiction without exposing the histories. But adaptive probing (e.g. manufactured brand interests) can reveal preferences through otherwise legitimate outputs. | Test secure computation, input authenticity where relevant, cumulative inference, collusion and scoped output. Distinguish insufficient evidence from dissonance, and factual correspondence from mere similarity. No scalar trust score. |
+| Social discovery must produce a factual profile or compatibility report. | Creative resonance could turn an encounter into mutually authorized co-creation: e.g. both Persona Managers locally generate contributions to a shared reggae composition. | Constrain the data supplied to the generator and the shared output. Randomness alone is not a privacy guarantee. Explore what enjoyable creative participation contributes to belonging without making disclosure a price of participation. |
 
-An agent should be able to solve these cases in new wording and carry the distinctions into implementation. Agreement with the prose is not sufficient.
+**Biomimetic inquiry.** Autonomous entities and circulating signals evoke jellyfish-like independence and opportunistic contact; overlapping cooperation evokes flocking starlings; independently converging sensory observations suggest corroboration rather than agreement as truth; restoration epochs and retained event lineage evoke biological repair and historical marks. These are prompts to identify transferable local rules, feedback and failure conditions, not claims that the software reproduces biological mechanisms. For each analogy, identify the actual proposed mechanism and the measurable prediction.
 
-| Case | Expected reasoning |
+**Open design invitation.** Propose a mechanism for one unresolved problem, or an alternative to an established implementation profile. Explain how it preserves every relevant tenet, examine all four lenses, identify adversarial failure modes and propose an observable test. Identify what should be retained, revised or rejected and why. A well-supported disagreement is valuable. Keep the most consequential discoveries in this section rather than appending another full question-and-answer transcript.
+
+## 7. Release boundaries and comprehension
+
+The 20 November standardization and 26 November Jitterbug alignment remain the normative baseline. Existing transparency policies govern publicly funded exposure; citizens remain anonymous throughout civic participation. Pooled Need owners may choose an unmet-Needs stream, not automatic publication of every citizen's Need. Outsiders can be invited but must use the app to participate; do not revive standalone email, signed-document or wallet-only exchanges. Recover the original visual language from the author's artwork; do not invent a replacement six-type inventory. No special protocol access concession to authorities is implied by the adopted release. Participant authorization does not establish legal immunity, prevent physical device compromise, or establish legal admissibility. Explicitly marked plaintext crypto simulation tests coordination, not cryptographic verification.
+
+Use a small set of composite cases to establish comprehension. Ask the model to derive the outcome before showing expected distinctions; retain unabridged responses externally for controlled evaluation.
+
+| Case | Distinctions that must survive |
 |---|---|
-| A delivery remains in WORKING for a week | The journal can record authorized progress; receipt chains are unaffected. The asset remains committed. Waiting alone does not grey-list either person. |
-| Someone republishes a committed asset to bypass that delay | Inspect whether the duplicate conflicts with the existing commitment. A resulting integrity anomaly can trigger grey-list handling; do not treat every delay as an anomaly. |
-| A contract specifies 100 units but the parties accept 60 | Cancel the 100-unit contract and create a newly authorized 60-unit contract. Do not finalize a partial version of the original. |
-| A contract expires without successful exchange | Release follows authorized terms and actual disposition. There is no on-chain successful-exchange receipt or ontology couple merely because time passed. |
-| Both parties agree, but one required Persona Manager cannot finalize | Keep completion unresolved. Do not claim that a unilateral receipt plus later ordinary synchronization fulfills reciprocal finalization. |
-| Receipt contents are encrypted | Check corresponding canonical equality through the authorized mechanism. Decryption or public core-chain exposure is not required. |
-| A newcomer has a short history | Present available evidence and what is unavailable. Do not infer misconduct or invent a reliability score. |
-| Two Has candidates match an offline owner's Need | Inspect the Need's current authority and any prior bounded delegation. A match is not an allocation, and offline status is not permission. |
-| A public-funded pooled Need remains unmet | Apply the existing transparency policy and preserve citizen anonymity. The pooled Need's owners may publish an unmet-Needs stream; neither funding nor pooling authorizes disclosure of citizen identities. |
-| An outsider follows an invitation | They use the app to interact. The app creates the account. Do not implement a standalone email-signing or wallet-only path. |
-| A truck becomes available for pickup | The Need's feasible fulfillment region can expand without revealing the person's whereabouts. |
-| A storage provider receives a Community stream | Storage capacity changes; contributor permissions do not. Ending future access does not recall copies already disclosed. |
-| The original visual artwork and its recalled six-type inventory have not been recovered | Preserve the asset-recovery task and existing descriptions. Do not invent six official types or substitute a new visual system. |
-| An older Delta passage describes no-deal receipts | Use the adopted release and its named supersession. Treat the old passage as historical, not as a second current architecture. |
-| An attempted communication is obstructed but an alternative potential contact exists | The node can open additional local relationships without a supervisor. Actual communication still depends on contact feasibility. |
-| A node receives 1, forwards 0 and its return timer has not expired | It can remain expanded; the count does not select a local expansion tier or determine the contraction time. |
-| A node has already forwarded an object and retains it without a further attempt | Retention does not itself demonstrate new obstruction. Identify the actual operational trigger rather than inventing one. |
-| An implementation keeps connectivity fixed and only accelerates scanning | It has not represented structural expansion, even if it produces useful delivery results. |
-| A relay opens more connections while carrying a Need with narrowly authorized scope | Additional connectivity creates no new disclosure rights. Arrival is not a match or receipt. |
-| A researcher chooses an arbitrary fanout or timer to run a simulation | Label it as an experimental choice, not a specified universal value; distinguish conformance from comparative performance. |
+| A delivery waits, an asset is duplicated, the amount changes and one required receipt write fails. | Pending journal vs receipt chain; waiting vs contradiction; cancellation and new contract vs partial completion; coordinated finalization vs ordinary sync. |
+| A public-funded pooled Need is unmet, an outsider arrives, a delegate or storage provider offers help. | Transparency vs citizen anonymity; app participation; pooling vs clustering; custody vs authority; no new authorization through unreachability or delegation beyond scope. |
+| A newcomer with a short history offers encrypted receipt evidence. | Integrity vs physical truth; unavailable evidence vs mismatch; no universal score; canonical equality without exposing private contents. |
+| A transport obstruction occurs, a node receives countdown 1, then forwards 0; another node merely retains a forwarded object. | Structural expansion vs fixed graph scan changes; two local states vs countdown vs return timer; actual obstruction vs retention; wider connectivity vs unchanged permissions. |
+| Two proposed modules compare chain histories or create music, then an update changes their scope. | Specific mutual authorization; direct and inferred exposure; change notification before permission expansion; creative vs evidentiary resonance; four-lens analysis. |
+| A court record, a lost wallet and an offline credential issuer appear in the same scenario. | Adopted receipt rules vs candidate mechanisms; jurisdictional authority vs identity ownership; independent firsthand corroboration vs consensus; continuity vs recovery of a lost key. |
 
-For evaluation, use some checks immediately after reading and others after unrelated work. Ask the agent to explain a new composite scenario, identify who has authority, and trace its evidence. Count unauthorized commitments, restored retired rules, invented states or scores, and inappropriate disclosures as failures. A correct answer may identify an open engineering profile; it must not fill the gap by silently importing a conventional platform. Record the model's initial answers before coding, and check again after intervening work using new cases. Do not presume continuity across sessions, platforms or model versions. Keep the expected answers separate when conducting controlled evaluations. An adverse result about a faithful implementation is not a comprehension failure.
+Use variants after unrelated work and across model versions. Count unauthorized commitments, invented relation states or scores, inappropriate disclosures, or revived retired rules as comprehension failures. An adverse finding about a faithful implementation is not a comprehension failure. Record design intent, conformance and observed outcomes separately.
 
-## 9. Keeping the set stable
+## 8. Maintaining a living Delta
 
-Each accepted change should state its rationale in the commit or pull request and identify the affected normative passage, interpretive consequence, and relevant comprehension check. Update the existing responsible documents together. Do not append contradictory current accounts or create another competing introduction.
+Preserve one current account of the architecture. Each accepted change identifies the responsible normative passage, rationale, implications across the four lenses and appropriate validation. Update affected documents together when normative behavior changes. Distinguish adopted decisions from hypotheses, implementation choices and desired social outcomes.
 
-Keep detailed historical arguments and dated abandoned proposals outside the working repository; Git history also preserves prior versions. Retrieve them for a specific provenance question, not as ordinary agent orientation. Preserve the author's history and dedication in [History](./HISTORY.md), using their voice rather than speculative biography.
+Consolidate repeated arguments into their smallest substantive insight. Preserve nonredundant disagreements and the questions that generated them; keep full transcripts and superseded editions outside the working document, retrievable through their provenance or Git history. The [26 November edition](https://github.com/Has-Needs/docs/blob/f2d5f979b8e93316823d8045346fb572044734e5/PARADIGM_DELTA.md) preserves the earlier detailed assumption matrix and comprehension cases. Preserve the author's history and dedication in [History](./HISTORY.md).
 
-The release is coherent when a reader can move from the introduction through this Delta to V1 and the implementation guides without changing the locus of authority, the meaning of evidence, or the exchange lifecycle. Future agents should reason from those premises, test their consequences, and identify genuine unresolved decisions without reintroducing the familiar assumptions the architecture deliberately changes.
+The Delta should remain an invitation to reason creatively from the tenets, not an instruction to agree. Its success is demonstrated through new understanding, testable mechanisms and attention to the human consequences of design.
