@@ -2,7 +2,7 @@
 
 **Interpretive edition — 2 December 2026**
 
-Has-Needs begins with a sovereign person who can express their own circumstances, choose cooperation, and retain evidence of successful value exchange. Agency, reciprocal contribution, community and accountability guided the architecture from its inception.
+This Delta document is a guide to overcoming paradigm lock-in and an invitation to explore a different allocation of authority. Has-Needs begins with a sovereign person who can express their own circumstances, choose cooperation, and retain evidence of successful value exchange. Agency, reciprocal contribution, community and accountability guided the architecture from its inception, therefore it is fundamentally different than other approaches to social and humanitarian software.
 
 ## 1. Foundational tenets
 
