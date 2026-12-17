@@ -6,27 +6,49 @@ Imagine you have survived an earthquake. The building has collapsed around you, 
 
 Rescuers, aid organizations, and emergency managers are desperately trying to discover what has happened and where help is needed. Yet you know things about your situation that they cannot discover with any amount of money or resources. You are the expert on your situation, but you have no way to contribute what you know.
 
-Has-Needs was designed to change that. You can express your Need for rescue, share your firsthand knowledge, and receive updates as help is organized. Your voice becomes part of the effort, allowing you to participate in your own rescue and contribute information that may help others. You might know, for example, that there is a childcare center in the building next door.
+Has-Needs was designed to change that. You can express your Need for rescue, share your firsthand knowledge, and receive updates as help is organized. Your voice becomes part of the effort, allowing you to participate in your own rescue and contribute information that may help others; for example, if there is a childcare center in the building next door, guiding rescuers there could be useful.
 
-This immediate restoration of agency is central to Has-Needs. It is designed to help mitigate trauma by giving people meaningful ways to act, connect, and participate rather than simply wait for assistance.
+This immediate restoration of agency is central to Has-Needs. It is designed to help mitigate trauma by giving people meaningful ways to act, connect, and participate rather than simply wait for assistance. By creating a cryptographically sovereign being, Has-Needs makes your inputs "trustable" and of direct use to responders.
 
-And because nobody can predict who will survive a disaster, including the people responsible for coordinating the response, every participant must be capable of initiating cooperation. With Has-Needs, survivors can find one another, establish communities, and begin coordinating with the resources available to them, even before rescuers arrive.
+With that sovereignty however, an entire spectrum of capacity follows. When you are secured as an individual, what you say can be connected to what you have accomplished, to what you need from the world, to what matters most to you.. but in a way that is not observable by any outside entity, ever.
+
+Has-Needs as a system, is designed around a local first, peer to peer to peer mesh networking environment that adapts dataforms to the communication technology available. Has-Needs assumes intermittent network connectivity and dropping peers routinely. The data Has-Needs utilizes degrades gracefully while still being usable upstream.
+
+The interaction between sovereign beings occurs either directly through the terms of a Has and Need match, or as members of a Community. The Community is an architecturally simple but robust room where communications can occur. There is also a sub-Community of the same architecture and function just within the context of its parent.
+
+Community can be created ad-hoc for any purpose and for any duration. All rules and governance methods are up to the Community creator(s) and can tie directly in to DAO governance. Community covers all manner of communication from private conversation (2 person Community) to Tribal Council (multiple levels of sacred knowledge and community divisions of wisdom that may be shared selectively by consensus) etc. Any typical hierarchy can be replicated with this structure (often at significant cost and effort savings). This matters most in extreme events.
+
+Since nobody can predict who will survive a disaster, including the people responsible for coordinating the response, an optimal system makes every participant capable of initiating cooperation. With Has-Needs, survivors can find one another, establish Communities, and begin coordinating with the resources available to them, even before rescuers arrive. When aid does arrive, the picture provided connects capacity directly to deficit, answering the questions and notifying relevant parties. Even messaging from distant sources can be relayed through intermittently connected endpoints.
 
 ## How Has-Needs works
 
-Has-Needs emerged from direct experience in rescue, disaster response, crisis mapping, and community organizing, crystallizing during the 2010 Haiti earthquake response.
+Has-Needs emerged from direct experience in rescue, disaster response, crisis mapping, and community organizing, crystallizing during the 2010 Haiti earthquake hackathons in Cambridge, MA.
 
-It is a post-capitalist architecture for human cooperation, in which individuals and communities determine what has value, choose their exchanges, and retain evidence of what they accomplish. Currency is simply one possible form of value.
+Has-Needs is a post-capitalist architecture for human cooperation, in which individuals and communities determine what has value, choose their exchanges, and retain evidence of what they accomplish. Currency is simply one possible form of value. It's essence is a logical extension of the Sovereign being, armed with the most universally relevant tools required to exercise that sovereignty.
 
-Has-Needs is guided by foundational tenets including **individual sovereignty, consent, reciprocal value, fluid organization, and constant feedback**.
+Has-Needs is guided by foundational tenets including **absolute sovereignty, informed consent, reciprocal value, fluid organization, and constant feedback**.
 
-These principles inform a prosocial architecture, including the decision to only record value exchanges and structurally prevent extractive behavior.
+These principles inform an inherently prosocial architecture, including the decision to only record value exchange and structurally preventing extractive behavior. The resulting proposal has been thoroughly refined, edge case tested, and emergent behavior encoded for long term usefulness in any setting.
 
-One person creates a **NEED**; another offers a **HAS**. These independently created, anonymous objects describe what one person seeks and what another can contribute. Using local knowledge of previously successful exchanges, the matching engine evaluates the variables of relevant candidates and presents possibilities to the Need owner, who chooses which to pursue. The Has owner is then asked for consent. **Humans decide whether the match is useful, what to disclose, and whether to accept an agreement.**
+Warning! It creates paradigm shift. There is no "summary view" or an Admin to check everything out. No central dashboard showing customers or citizens - other than those who have already consented to providing that exact information to the specific entity viewing it and for the designated purpose only. Has-Needs is basically sovereign beings given the tools to identify and protect their data, opinions, artwork, likeness, and location from any and all unwanted oversight. These individuals can create smart contracts of any kind in addition to the 98% coverage ones, and create any conditions of their value exchange. With Has and Need objects independently seeking each other, Has-Needs is a localized supply source, direct channel to governance, marketplace of data, source of accountability, and record of events.
 
-With mutual agreement, the objects enter the **WORKING** state while the Need's smart contract executes. At successful completion, the Persona Managers write identical reciprocal receipts simultaneously to each required participant's personal receipt-chain in one coordinated direct peer-to-peer operation, then mutually verify them. Corresponding entries must match whatever their contents. These matching entries form graph consensus within a *forest of chains*. Participants retain control over what information they disclose and for what purpose. The receipts remain effective even when their contents are encrypted.
+This proof of personhood, in short, enables you to claim a single fact and have it believed, rather than proving yourself by divulging increasingly dangerous details over and over again.
+
+All claims are easily corroborated with the originating entities, thus no trust, and more importantly no reputation, is at work here. Something occurred or it didn't, and that concept carries throughout the design.
+
+Since Has and Need can be anything, intangibles, aspirational values and hopes can be accommodated, and there are no predetermined categories. Through use, the system evolves locally relevant ontologies and matching patterns.
+
+In operation, everyone creates **NEED** object for any purpose; Everyone offers **HAS** objects for anything they deem to be of value and worth exchanging. These independently created, anonymous objects describe what one person or group seeks and what another can contribute. Using local knowledge of previously successful exchanges, a semantic matching engine evaluates the variables of relevant candidates and presents possibilities to the Need owner, who chooses which to pursue. The Has owner is then asked for consent to the match.
+**The matching engine presents options and then waits eagerly for updates to the local ontology.**
+**Humans decide whether the match is useful, what to disclose, and whether to accept an agreement.**
+
+With mutual agreement, the objects enter a **WORKING** state, taking them out of circulation while the Need's smart contract executes. The Need has a resources for all interactions around that exchange including code execution, communications, third party certification, etc.. At successful completion, the entirety is packaged and the Persona Managers write identical reciprocal receipts simultaneously to each party's personal receipt-chain and cross-verify them. 
+
+These matching entries form a kind of graph-consensus within a *forest of chains*. Participants retain control over what information they disclose and for what purpose because the receipts remain effective even when their contents are encrypted. Without any central ledger or server, users are free to travel and interact anywhere they wish, becoming relevant to their interaction's surroundings rather than an online corporate social setting.
 
 Where participants make completed exchange information available in plaintext, **local ontologies** take shape on the fly. People who encounter an item may independently supply a label without seeing others' labels. Completed exchanges and these blind contributions help the ontology reflect local language, culture, and circumstances, including the fuzzy boundaries between communities. Individuals contribute context but cannot directly edit the resulting ontology. This evolving local understanding helps the matching engine find better possibilities, benefiting contributors through more relevant matches.
+
+A persona acts as a sheaf of someone's life book. The motivation to build up a tradesperson persona for example would be to showcase projects and skills that are verified and trustable by their presence. Allowing prospective customers to scan and review the plaintext portions of that persona could support more thoughtful choices. Every other persona used for its own purpose, but all within the control of users themselves, and without exposing the "core" identity.
 
 **Human intelligence fuels the system.** People supply meaning and make the decisions; the matching engine sorts through the associated variables. Communications are designed to work across available networks and degrade gracefully as connectivity changes. An invitation brings a new participant into the app, which creates their account and participation setup; interaction requires the app.
 
