@@ -38,9 +38,9 @@ The phrase “Pydantic at the front door, Ontology at the ledger, pure agent, no
 
 Has Needs assigns AI a bounded role: discover and interpret candidates, while the human decides whether a relationship should form. It is not tasked with calculating “the best match” and ranking people or resources for the user to filter.
 
-That distinction protects human choice in two ways. First, it avoids turning the person’s role into sorting an algorithmically ordered pile of candidates. Second, it prevents a prediction about what someone might prefer from becoming permission to act for them.
+That distinction protects the person’s primary talent: choosing. If AI is tasked with deciding which candidate is “best,” it has to invent a choice algorithm, and the person is left sorting through its ranked output. Has Needs uses AI to make relevant possibilities easier to notice while leaving selection with the person.
 
-The AI’s learning boundary follows recorded, executed events. An unselected candidate, browsing behavior, or private deliberation is not automatically a learning event. The AI is more like a **labrador retriever puppy eagerly waiting to see the outcome of each new match-candidate**: it can learn from the resolved interaction that the people actually chose, rather than probing the person’s rejected possibilities or inventing a choice policy.
+The AI’s learning boundary follows recorded, executed events. An unselected candidate, browsing behavior, or private deliberation is not automatically a learning event. Think of a Labrador retriever puppy beside its person: attentive to the results of the interactions the person chooses, eager to help on the next one, but never deciding which person or resource is “best.” Its learning comes from the executed, recorded outcome—not from rejected candidates, browsing, or private deliberation.
 
 The analogy describes a boundary, not a guarantee that any model is safe. Implementations must specify what event data is used, how it is minimized and retained, whether any model training occurs, and how authorization and deletion limits apply. Under V1, the AI must not possess capabilities that bypass the authorization gate or infer additional permission.
 
