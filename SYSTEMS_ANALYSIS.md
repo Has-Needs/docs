@@ -13,7 +13,7 @@ Its reference architecture is:
 - **Request-led interaction:** no general feed or unsolicited pursuit of nonrespondents. Discovery may suggest a candidate; people decide whether to proceed.
 - **Private personal continuity:** one owner-held receipt history sits behind the Persona Manager. Context-specific personas mediate outward interaction without exposing the core chain or correlating other facets.
 - **Evidence from completed exchange:** WORKING progress is kept in the Need-owned pending journal. Successful value exchange produces identical canonical receipts on the participating private personal chains; a match or promise alone does not.
-- **External evidence with bounded meaning:** a contract can preserve the parties' agreement and the provenance of an external attestation or event they record. Integrity shows what was signed, agreed, or attested; it does not by itself prove a physical event occurred exactly as described.
+- **External evidence with bounded meaning:** a completed Has-Need contract can preserve a permanent, jointly verifiable record of an external agreement or event the participants bring into the exchange, alongside any relevant outside attestation. The record establishes the integrity and provenance of what was signed, agreed, or attested; it does not by itself prove a physical event occurred exactly as described.
 
 The V1 specification says that it does not currently specify interoperability with external blockchains. Any bridge to Cardano, Ethereum, or another chain would therefore be a future integration profile, not a current V1 guarantee.
 
