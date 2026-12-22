@@ -34,15 +34,17 @@ The phrase “Pydantic at the front door, Ontology at the ledger, pure agent, no
 
 “Pure agent, no side effects” therefore means **no unapproved side effects**. Has Needs intentionally changes state when people authorize an agreement or record its outcome. An agent cannot create that authority on its own.
 
-## 3. AI waits for evidence; people choose
+## 3. A human airgap in the agent loop
 
-Has Needs assigns AI a bounded role: discover and interpret candidates, while the human decides whether a relationship should form. It is not tasked with calculating “the best match” and ranking people or resources for the user to filter.
+Has Needs gives AI a bounded role in candidate discovery and interpretation. The agent can search authorized context, find possible matches, and bring useful candidates into view. It does not decide which candidate is “best,” accept a match, enter WORKING, disclose personal information, execute an exchange, or write receipts. A human chooses whether to proceed.
 
-That distinction protects the person’s primary talent: choosing. If AI is tasked with deciding which candidate is “best,” it has to invent a choice algorithm, and the person is left sorting through its ranked output. Has Needs uses AI to make relevant possibilities easier to notice while leaving selection with the person.
+Giving an agent the job of understanding intent and selecting the best choice turns human context into a decision problem the agent must define for itself. It starts chasing proxies for “good,” and the person is left with an approval function for a decision the system has already made. Has Needs preserves a deliberate human airgap within the automated process. Choosing a favorite is a human strength; that choice is essential to forming the match and authorizing the next step.
 
-The AI’s learning boundary follows recorded, executed events. An unselected candidate, browsing behavior, or private deliberation is not automatically a learning event. Think of a Labrador retriever puppy beside its person: attentive to the results of the interactions the person chooses, eager to help on the next one, but never deciding which person or resource is “best.” Its learning comes from the executed, recorded outcome—not from rejected candidates, browsing, or private deliberation.
+The dog analogy describes how the agent’s loop should feel and stay bounded. An eager dog let loose to chase squirrels can become absorbed in its own hunt, then in its own reasoning about what makes a good choice. In Has Needs, the agent’s energy belongs in a purposeful seek-and-return pattern: find candidates within authorized scope, bring them to the person, pause for the person’s choice, and learn from the recorded outcome of the interaction the person chose. The agent learns from executed chain events; it does not learn a decision policy by speculating over rejected possibilities or private deliberation.
 
-The analogy describes a boundary, not a guarantee that any model is safe. Implementations must specify what event data is used, how it is minimized and retained, whether any model training occurs, and how authorization and deletion limits apply. Under V1, the AI must not possess capabilities that bypass the authorization gate or infer additional permission.
+This pattern also makes room for the satisfaction of seeking, finding, choosing, and reaching a goal. The familiar seek-to-result experience that Amazon is famous for can be directed toward tangible connection and benefit within a local community. The reward is a useful outcome and a relationship that matters to the people involved, rather than an engagement measure for the system.
+
+The loop does not guarantee a safe model by itself. Implementations must specify what event data is used, how it is minimized and retained, whether model training occurs, and how authorization and deletion limits apply. Under V1, the AI must not possess capabilities that bypass the authorization gate or infer additional permission.
 
 ## 4. What the record can establish
 
