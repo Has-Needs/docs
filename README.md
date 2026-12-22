@@ -17,6 +17,7 @@ Has-Needs is a post-capitalist architecture for sovereign human cooperation, gro
 | [Contract library](./CONTRACT_PRIMITIVES.md) | Arrangements using the common interaction grammar |
 | [UI Vision](./UI_Vision.md) | Candidate exploration, participant control, existing visual language, and accessibility |
 | [Implementation profile](./Tech_Stack.md) | Replaceable technologies, data boundaries, and engineering priorities |
+| [Systems analysis](./SYSTEMS_ANALYSIS.md) | How adjacent architectures differ from Has-Needs and where interoperability may fit |
 | [White paper](./HAS_NEEDS_WHITE_PAPER.md) | Argument, research foundations, hypotheses, and evaluation |
 | [Business model](./Business_Model.md) | The savings-based funding proposal and its assumptions |
 | [History](./HISTORY.md) | The personal account and dedication |
