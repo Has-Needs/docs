@@ -2,30 +2,34 @@
 
 **Specification V1**
 
-*A sovereign protocol with network-level non-enumerability for discovering and preserving
-successful state transitions*
+*A sovereign protocol with network-level non-enumerability for discovering and preserving successful state transitions*
 
-**VERSION 1 STANDARDIZATION REVIEW DRAFT — NOT PUBLISHED; IMPLEMENTATION CONFORMANCE VALIDATION PENDING**
-
-November 2026
+**VERSION 1 STANDARDIZATION REVIEW DRAFT** November 2026
 
 **Core proposition**
 
-**Has-Needs is not a system for describing resources.  
-It is a system for discovering and preserving successful state
-transitions.**
+**Has-Needs is a sovereign system for describing resources through discovering and preserving successful state transitions.** While Has-Needs proposes a single method of exchange recording the intent is to provide the value of Digital identity (DID) with sufficient infrastructure to allow effective use of the DID through interaction with others.
 
-**Architectural reduction.** After more than fifteen years of examining humanitarian, civic, social, and commercial interactions, the semantic data triplet—`[entity, relation, context]`—coalesced these scenarios into one small grammar. Only `HAS`, `NEED`, and `WORKING` are protocol relation states. The four explanatory elements—sovereign individual, Has, Need, and Community—describe participants and propositions, not four relation states. The reduction removes the need to pre-build distinct interaction categories and makes new uses composable rather than exceptional.
+**Architectural reduction.** After more than fifteen years of examining humanitarian, civic, social, and commercial interactions, the semantic data triplet—`[entity, relation, context]` coalesced these scenarios into one small grammar. With 'relation' states being only `HAS`, `NEED`, and `WORKING`. The four functional elements are **Has, Need, Sovereign individual, and Community/sub-Community (consensed group of Sovereign individuals)**.
+This system removes the need to pre-build distinct interaction categories and makes new uses composable rather than exceptional.
 
 # Document status
 
-**Document authority.** V1 is the normative Has-Needs architectural specification. This standardized edition incorporates the author's decisions adopted on 20 November 2026, with the Jitterbug topology alignment adopted on 26 November 2026 and the foundational tenets and architectural assurance clarification adopted on 2 December 2026; it does not assert implementation conformance. It defines an independent, sovereignty-first protocol for human exchange, including its architectural invariants, implementation expectations, and areas requiring validation. Its transport, storage, cryptography, and application framework choices remain replaceable; proposed human outcomes remain subjects for participatory evaluation.
+**Document authority.** V1 is the normative Has-Needs architectural specification. This standardized edition incorporates the author's decisions adopted on 20 November 2026, with the Jitterbug topology alignment adopted on 26 November 2026 and the foundational tenets and architectural assurance clarification adopted on 2 December 2026; it does not assert implementation conformance. It defines an independent, sovereignty-first protocol for human exchange, including its architectural invariants, implementation expectations, and areas requiring validation. Its transport, storage, cryptography, and application framework choices remain modular and replaceable; proposed human outcomes remain subjects for participatory evaluation.
 
-The [Paradigm Delta](./PARADIGM_DELTA.md) explains this architecture without importing conventional software assumptions. It interprets the normative requirements stated here rather than establishing another architecture. [Agent instructions](./AGENTS.md) define the reading order and update discipline.
+The [Paradigm Delta](./PARADIGM_DELTA.md) is designed to assist intelligences in preventing inadvertent importing of conventional software and emergency management assumptions. It interprets the normative requirements stated here rather than establishing another architecture. [Agent instructions](./AGENTS.md) define the reading order and update discipline.
 
 **Design discipline.** The specification distinguishes enduring architectural properties, requirements for conforming implementations, and open or replaceable engineering decisions. Validation of an implementation and evaluation of human outcomes are separate tasks.
 
-**Foundational tenets.** Absolute personal sovereignty; personal location is permanently secret; no personal information is ever exposed without specific authorization, regardless of complexity; each individual independently determines what constitutes value; trust derives from correspondence with reality, not agreement alone, and contradictions must remain detectable. Specific owner-authorized disclosure remains bounded to its purpose; no general location retrieval is authorized. The [Paradigm Delta](./PARADIGM_DELTA.md#2-four-continuous-design-lenses) establishes four continuous design-review lenses: architectural integrity, biomimetic principles, designed emergence, and prosocial and sociological implications. Apply each to material design proposals, distinguishing intended outcomes from observed results.
+**Foundational tenets.** 
+- Absolute personal sovereignty.
+- Personal chain identity, and physical location are permanently secret.
+- No personal information is ever exposed without specific authorization, regardless of complexity.
+- Each individual independently determines what constitutes value.
+- Trust derives from correspondence with reality, not agreement alone, and contradictions must remain detectable. Specific owner-authorized disclosure remains bounded to its purpose.
+- No general location or object retrieval is authorized.
+
+The [Paradigm Delta](./PARADIGM_DELTA.md#2-four-continuous-design-lenses) establishes four continuous design-review lenses: architectural integrity, biomimetic principles, designed emergence, and prosocial and sociological implications. Apply each to material design proposals, distinguishing intended outcomes from observed results.
 
 ## Reader map
 
@@ -55,55 +59,54 @@ These definitions describe Has-Needs behavior, not merely analogies to existing 
 | **Sovereign participant** | A person or other authorized entity originating its own Has, Need, permissions, and participation evidence. | An account owned by a platform or a compulsory government identity record. |
 | **Has** | A participant-originated statement of something available to contribute, including capability, knowledge, care, goods, or other value. | A centrally inventoried asset or a transferable cryptocurrency by default. |
 | **Need** | A participant-originated, executable proposition defining what is sought and the conditions for satisfaction; its contract is the executive function. | An institutional service ticket, passive database row, or an admission of helplessness. |
-| **WORKING** | The relation entered after participants mutually accept a match, temporarily removing the committed objects from ordinary matching while agreed terms execute. | A fourth object type, an autonomous workflow engine, or proof of completion. |
+| **WORKING** | The relation entered after participants mutually accept a match and where the objects remain while the Need's smart contract executes. Any requests to pair with these resources will return "WORKING", indicating that they are unavailable. | A fourth object type, an autonomous workflow engine, or proof of completion. |
 | **Match candidate** | A possible fit found or suggested by discovery tools, including AI. | A decision, reservation, or binding assignment. People choose whether to accept. |
 | **Need authority** | The authorization path through which a Need accepts commitments and permitted state changes. Its owner is the primary recipient of updates, subject to accepted collective-pool terms. | A global scheduler, an institution's presumed power, or an offline provider's unilateral assignment. |
-| **Pending journal** | Need-owned evidence of accepted commitments, contract-relevant events, and associated communications during WORKING. | A separate mediator, universal transaction log, or automatic completion merely because progress was reported. |
-| **Completion / canonical receipt** | Successful value exchange under the accepted Need's terms, recorded in identical canonical receipts on all required personal chains. | A proposed match, mutual Ready alone, payment settlement, or a unilateral declaration. |
-| **Personal chain / forest of chains** | Each participant's independently held continuity of completed receipt evidence; collectively, many such chains form a forest. | A public blockchain, one global ledger, or unrestricted browsing of other people's histories. |
-| **Persona Manager** | The participant-side authority for identity facets, scoped disclosure, permissions, and authorized presentation of evidence. | A platform account manager or identity broker. |
+| **WORKING space** | Need-owned evidence of accepted commitments, contract-relevant events, and associated communications during WORKING. | A separate mediator, universal transaction log, or automatic completion merely because progress was reported. |
+| **Completion / canonical receipt** | Successful value exchange under the accepted Need's terms, recorded in identical canonical receipts on all participating personal chains. | A proposed match, mutual Ready alone, payment settlement, or a unilateral declaration. |
+| **Personal chain / forest of chains** | Each participant's independently held continuity of completed receipt evidence; collectively, many such chains form a forest where recursive validation is an ubiquitous background activity. Each personal chain is permanently abstracted behind the Persona Manager. | A public blockchain, one global ledger, or unrestricted browsing of other people's histories. |
+| **Persona Manager** | The participant-side authority for identity facets, scoped disclosure, permissions, and authorized presentation of evidence. The Persona manager (PM) presents user-created facets that interact with each other and write to the core chain. The PM ingests useful messages from the local stream, and performs validation activity. The PM operates from the Secure Kernel and can interact only with other validated kernels. Any PM can provide its secure kernel to another PM. | A platform account manager or identity broker. |
 | **Permission token / contract** | Verifiable, bounded authorization for a particular information use or exchange, under the relevant recipient, purpose, scope, and duration. | A blanket privacy-policy checkbox or automatic legal determination. |
 | **Attestation** | A scoped statement made by a party competent to assert a particular fact, presented under applicable permissions. | Ownership of the person's identity or automatic legal acceptance of the statement. |
 | **Community** | Any voluntarily constituted grouping for a relationship, purpose, or coordination, whether local or geographically dispersed. | Necessarily a neighborhood, municipality, institution, or compulsory membership. |
-| **Collective pooled Need** | Participants join agreed collective terms that can authorize a representative to accept fulfillment for the pool. | Mere sharing of a Need, or the transport of multiple individually controlled items. |
+| **Pooled Has and Needs** | Members of a Community may delegate a Has or Need to it, and can authorize a representative to accept fulfillment for the pool. | Mere sharing of a Need, or the transport of multiple individually controlled items. |
 | **Consolidated logistics** | Separate owners coordinate transport or other practical handling of their items under agreed responsibilities. | Delegation of the owners' acceptance authority to the carrier. |
 | **Trust vetting** | A permitted, live examination of relevant reciprocal relationship evidence and chain-hop paths. | A stored numerical reputation score or central trust registry. |
-| **Ontology** | Evolving, human-interpretable labels and relationships informed by what exchanges have worked. | A fixed authoritative classification of people or objective truth. |
-| **OCA / Data View** | Owner-controlled overlays and selectively exposed projections of information for particular purposes. | Copying an entire private record into a shared database. |
+| **Ontology** | Evolving, human-interpretable labels and relationships informed by completed exchanges. | A fixed authoritative classification of people or objective truth. |
+| **OCA / Data View** | Overlays Capture Architecture (OCA) defines capabilities of owner-controlled overlays and selectively exposed projections of information for particular purposes. | Copying an entire private record into a shared database. |
 | **Portable evidence** | Receipts and authorized attestations whose integrity and provenance can be verified across institutional and national boundaries. | Automatic legal admissibility, factual infallibility, or recognition of professional credentials. |
-| **Designed emergence** | Deliberately arranging a small set of mechanisms so useful social capabilities arise through participants' voluntary interactions. | An AI choosing outcomes, an unplanned accident, or a collection of separate institution-specific apps. |
+| **Designed emergence** | Deliberately arranging a small set of mechanisms so useful social capabilities arise through participants' voluntary interactions and self-motivated default behaviors. | An AI choosing outcomes, an unplanned accident, or a collection of separate institution-specific apps. |
 
-**Reading rule:** Has-Needs supplies a sovereign coordination and reciprocal-evidence layer. It is not designed to displace banks, payment networks, public agencies, courts, or other existing infrastructure, nor to mediate every disagreement. Those institutions can participate under the same Has/Need/WORKING grammar.
+**Reading rule:** Has-Needs supplies a sovereign coordination and reciprocal-evidence layer. It is not designed to displace banks, payment networks, public agencies, courts, or other existing infrastructure, nor to mediate any disagreement. Those institutions can participate under the same Has/Need/WORKING grammar.
 
 # Part I - Introduction
 
 ## 1. Geographic information, human agency, and the Haiti turning point
 
-Has-Needs emerged from decades of observing how people, places, institutions, and social relationships work together—and what happens when a support structure fails. Its founder's childhood trauma, time in foster care, and experiences with caregivers made the importance of having a voice unmistakable. Early conversations with his mother about the social changes of the 1960s and 1970s gave that confusion a direction: question how society works and whom it serves. Across cultures and communities, in travel and reading, and through work as a paramedic, the recurring questions became: **Who can speak? Who is heard? What helps people act together? What happens when this part of the system breaks?** Buckminster Fuller's work and a longstanding interest in geographic information reinforced that systems perspective.
+Has-Needs emerged from decades of observing how people, places, institutions, and social relationships work together—and what happens when a support structure fails. Its founder's childhood trauma, time in foster care, and experiences as a caregiver made the importance of having a voice unmistakable. Early exposure to the social changes of the 1960s and 1970s seeded inquiry on how society works and whom it serves. Buckminster Fuller's work reinforced that systems perspective.
 
-Geographic information had already become a practical design field. Before Haiti, the founder followed GIS-based disaster reporting and worked with Greg Gollberg in Idaho on a GIS fire-prediction environment. He was also exploring GIS as a way to represent individual human Needs—not merely geographic hazards or institutional assets.
+Before the 2010 Haiti earthquake hackathons, the founder had been active in using Geographic Information Systems (GIS) to reinforce clearcut boundaries, explore fire-prediction simulations, to represent individual human Needs, and connect sports enthusiasm to environmental activism.
 
-**In 1996–97**, while developing a handheld wind sail meant to make outdoor activity enjoyable and connect that experience with environmental awareness, he spoke with aeronautics researcher **Ilan Kroo**, who had previously worked at NASA Ames. He proposed draping satellite imagery onto a globe so people could see environmental conditions and choose where to travel or avoid. Kroo responded positively, and the founder regards this conversation as the inspiration for **NASA World Wind**. NASA's public history dates World Wind development to **2002** and its release to **2004**; the influence of that earlier conversation is recorded here as the founder's firsthand account.
-
-**In 2006–07**, the founder built a **NASA World Wind plugin** that could ingest CSV files and display geographic data through icons and color. He submitted the **finished project, World Wind plugin, and a demonstration to the Millennium Development Goals-themed Imagine Cup**, identifying that event as the submission destination. The original entry materials and precise submission date have not yet been recovered. This work provided a concrete, extensible way to visualize many kinds of information in geographic context and anticipated Has-Needs' use of the globe as a literacy-accessible human interface.
+**In 1996**, while developing a handheld wing-sail meant to make outdoor activity enjoyable and connect that experience with environmental awareness, conversations with NASA's **Ilan Kroo** about draping satellite imagery onto a globe were instrumental in the creation of **World Wind**. The objective was to make environmental conditions tangible when choosing where to sail, and provide health impacting data.
+**In 2008**, the founder commissioned a **NASA World Wind plugin** that could ingest CSV files and display geographic data through icons and color. He submitted the **finished project and demonstration to the Millennium Development Goals-themed Imagine Cup**. This work provided a concrete, extensible way to visualize many kinds of information in geographic context and anticipated Has-Needs' use of the globe as a literacy-accessible human interface.
 
 Cryptography and the emerging ideas behind blockchain suggested a practical way to protect individual continuity and participation independently of institutional identity systems. That insight became the foundation of Has-Needs' own sovereign architecture, without connection to any existing blockchain.
 
 ### The Haiti turning point
 
-The 2010 Haiti earthquake response and associated hackathons brought these ideas into focus. The founder encountered an exceptional concentration of humanitarian professionals, researchers, academics, and technologists, with considerable capacity to mobilize resources. **They were also struggling with a fundamental information shortage.** He watched people search urgently for institutional databases that might tell them what was actually happening on the ground.
+The 2010 Haiti earthquake response and associated Boston area hackathons brought these ideas into focus. The founder encountered an exceptional concentration of humanitarian professionals, researchers, academics, and technologists, with considerable capacity to mobilize resources. **They were struggling with a fundamental information shortage.** He watched people search urgently for institutional databases that might tell them what was actually happening on the ground.
 
-He proposed a direct source: **invite people in Haiti to call in and report what they knew and needed**. By his first-hand account, everyone in the room laughed. He was told that citizen reports could not be trusted—not as a limited caution concerning particular reports, but as an accepted institutional rule applying across levels and functions of humanitarian response. The force of that consensus was the revelation: **ordinary people were excluded as trustworthy sources by default, even while responders desperately needed the information only those people could provide.**
+Knowing the saturation of mobile devices in Haiti, he proposed a direct source: **invite the earthquake survivors to report what they need**. By his first-hand account, nearly everyone in the room laughed. He was told that citizen reports were simply not trusted as an accepted institutional rule applying across levels and functions of humanitarian response. The force of that consensus was the revelation: **ordinary people are automatically excluded as trustworthy sources, even while responders desperately need information only those people could provide.** The founder in that moment was galvanized with the objective to 'make people trustable'.
 
-An important practical artifact nevertheless emerged from the discussion. A mechanism was created for incoming citizen messages; reports were translated, categorized, and incorporated into the general Needs information system. The founder identifies that work as a direct outcome of his suggestion. The broader proposal—to secure individuals so they could retain ownership of their knowledge and participate directly in matching, decisions, commitments, and resolution—was not adopted there.
+The founder proposed **"Needs one - Has one"** as a bulletin board type of resource matching platform. While it was not adopted as a hackathon project, a mechanism was created for incoming citizen messages that were translated, categorized, and incorporated into the general Needs information system. The need for sovereignty soon became apparent.
 
-That distinction exposed the problem Has-Needs addresses: **a system can collect information from citizens while still refusing to treat them as sovereign participants.** In the founder's assessment, the underlying presumption against direct citizen-reported information has remained influential across institutional response, despite some localized initiatives that take a different approach. Rather than asking institutions simply to trust unverified assertions, Has-Needs makes individual participation possible through sovereign claims, scoped disclosure, mutual agreement, verifiable recorded events, and reciprocal evidence.
+In the founder's assessment, the underlying presumption against direct citizen-reported information has remained influential across institutional response, despite some localized initiatives that take a different approach. Rather than asking institutions simply to trust unverified assertions, Has-Needs makes individual participation possible through sovereign claims, scoped disclosure, mutual agreement, verifiable recorded events, and reciprocal evidence. None of which, rely upon a central authority or oversight.
 
-The breakthrough was recognizing that technical capability and professional expertise could not, by themselves, overcome a model in which the affected person remained only an input to institutional decision-making. Securing the individual made a different architecture conceivable. That realization galvanized Has-Needs.
+The breakthrough was recognizing that technical capability and professional expertise could not, by themselves, overcome a model in which the affected person remained only an input to institutional decision-making. Securing the individual makes an entirely different architecture conceivable.
 
-The founder's formal studies also served the design. He took **emergency-management courses at Capella University in 2009**. After a post-Haiti earthquake forum at **UMass Boston**, he chose an academic path expressly to advance Has-Needs, graduating in **2013 with dual degrees in psychology and sociology**. His curriculum emphasized **trauma, Indigenous studies, and epigenetics** to inform an architecture in which sovereignty, agency, community participation, and resilience are foundational rather than incidental. These inquiries complemented decades of earlier social-justice, environmental, and geospatial work and more than 15 years of dedicated Has-Needs development since Haiti. See [Origins and Development History](./HISTORY.md).
+The founder's formal studies have served the design. From undergraduate emergency-management courses in 2009 to dual BA degrees in psychology and sociology from Umass Boston. His curriculum emphasized **individual and community trauma, Indigenous studies, cognitive science and epigenetics** to inform an architecture in which sovereignty, agency, community participation, and resilience are foundational rather than incidental. These inquiries complemented decades of earlier social-justice, environmental, and geospatial work. More than 15 years of dedicated Has-Needs development since Haiti has produced working prototypes and a solid foundation. See [Origins and Development History](./HISTORY.md).
 
-In parallel, he spent years studying cryptography and evaluating successive **Web3, blockchain, and interchain** technologies against the requirements of Has-Needs. He concluded that none of the architectures he examined supplied the whole sovereignty-first design. Their reusable ideas informed Has-Needs' own independent object, contract, and reciprocal-receipt model. Beginning in **2022**, he also investigated **generative AI** as a tool for semantic assistance and accessible interaction. **Work with Perplexity helped him discover Has-Needs' `[entity, relation, context]` triplet**, a pivotal transition that supplied a shared semantic grammar for diverse human interactions after years of independent inquiry. See [Origins and Development History](./HISTORY.md) for the wider range of intellectual and practical influences. The architecture continues to assign consequential state transitions to explicit participant authorization and protocol validation, not to an AI model.
+In parallel, he spent years studying cryptography and evaluating successive **Web3, blockchain, and interchain** technologies against the requirements of Has-Needs. He concluded that none of the architectures he examined supplied the sovereignty-first design. Their reusable ideas informed Has-Needs' own independent object, contract, and reciprocal-receipt model. Beginning in **2022**, he began exploring **generative AI** as a tool for semantic assistance and accessible interaction leading to the Has-Needs **`[entity, relation, context]` triplet** suppling a shared semantic grammar for diverse human interactions.
 
 **AI-assisted development methodology.** The founder used generative AI as an interdisciplinary research partner to examine other distributed-ledger security models, test assumptions about technical workflows, and identify ways to preserve their useful protections within a novel, independent protocol. Systems thinking and iterative simplification remained human-directed; AI expanded the technical knowledge available for evaluating alternatives. The full account appears in [Origins and Development History — AI-Assisted Research and Architectural Development](./HISTORY.md#ai-assisted-research-and-architectural-development).
 
@@ -113,40 +116,22 @@ When people must report through a hierarchy, first-hand information is summarize
 
 The human capability sometimes called *agency* is easier to recognize in ordinary words: **I can speak. I can choose. I can contribute. I can cooperate.** These capacities can help people endure traumatic experiences and find their way through recovery. They matter in everyday life as well: relationships, insecurity, marginalization, institutional encounters, and unexpected disruptions can all threaten a person's sense of control. Reciprocal, place-rooted social systems—including many Indigenous traditions of shared responsibility—offer a model of individuals remaining respected within mutual-care communities, rather than becoming anonymous units at the bottom of a reporting hierarchy.
 
-Has-Needs gives each sovereign participant a direct way to express Needs, offer capabilities, negotiate commitments, and retain reciprocal evidence. Geography and locally successful relationships guide useful discovery. Secure communication, selective disclosure, and the person's own history make direct participation technically practical. Organizations, agencies, and communities can join these interactions and coordinate collectively, without taking ownership of the individuals or their information.
+Has-Needs gives each sovereign participant a direct way to express Needs, offer capabilities, negotiate commitments, and retain reciprocal evidence. Geography and locally successful relationships guide useful discovery. Secure communication, selective disclosure, and the person's own history make direct participation technically practical. Organizations, agencies, and communities can join these interactions and coordinate collectively, while respecting sovereign ownership of the individual's information.
 
-This is the architecture's starting point: **the individual is a capable participant in the system, not merely a data source feeding it**.
-
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Foundational aim<br />
-</strong>Mitigate trauma and support recovery by protecting every person's voice and ability to act, enabling direct, sovereign cooperation in everyday life and crisis.</th>
-</tr>
-</thead>
-<tbody>
-</tbody>
-</table>
+This is the architecture's starting point: **individual** is the 'basic capable participant' in the system, not merely a data source feeding it.
 
 ## 2. The smallest human grammar
 
 Has-Needs begins with a minimal semantic triplet: `[entity, relation, context]`.
-The `relation` field has exactly three protocol states: `HAS`, `NEED`, or
-`WORKING`. A person or other sovereign participant can say, in effect,
-“I need this” or “I have this.” A Need specifies a desired outcome and may
-seed the ontology by stating what would count as an acceptable match. A Has
-states an available capability or resource. When one or more Has and Need
-objects are mutually accepted into an exchange, their relation becomes
-`WORKING` for the duration of that binding. Reasoning and discovery tools
-propose candidate matches; the human participants choose whether to proceed.
-A separate, authorization-checking protocol mechanism—not the AI—performs
-state changes, preserves accepted commitments in the pending journal, and records
+The `relation` field has exactly three protocol states: `HAS`, `NEED`, or `WORKING`.
+A person or other sovereign participant can say, in effect, “I need this” or “I have this.” A Need specifies a desired outcome and may seed the ontology by stating what would count as an acceptable match.
+A Has states an available capability or resource. When one or more Has and Need objects are mutually accepted into an exchange, their relation becomes
+`WORKING` for the duration of that binding.
+Reasoning and discovery tools propose candidate matches; the human participants choose whether to proceed.
+A separate, authorization-checking protocol mechanism—not the AI—performs state changes, preserves accepted commitments in the pending journal, and records
 successful value exchanges in identical personal-chain receipts.
 
-**The interface is provided; meanings originate with the participants.** Accessible graphical controls and a defined set of basic contract actions support giving, receiving, and exchange without requiring written language or preset institutional categories. Each participant supplies the meaning of their Has or Need; locally relevant ontology grows through authorized relationships and evidence of completed exchanges (§14). Custom contracts can extend the basic actions; adoption as an official primitive requires an explicit protocol decision (§13).
+**The interface is provided; meanings originate with the participants.** Accessible graphical controls and a defined set of basic contract actions support giving, receiving, and exchange without requiring written language or preset institutional categories. Each participant supplies the meaning of their Has or Need; locally relevant ontology grows through authorized relationships and evidence of completed exchanges (§14). Custom contracts can extend the basic actions.
 
 I NEED THIS.  
 I HAVE THIS.  
@@ -156,37 +141,31 @@ WE REMEMBER WHAT WORKED.
 
 ## 3. Plain-language trust model
 
-Has-Needs distinguishes context-appropriate uniqueness and continuity from disclosure of civil identity. Participants present only the attestations and personal context authorized for a particular interaction. Scoped semantic routing helps requests encounter compatible capabilities without a centralized inventory. Accepted commitments retain a pending history; successfully completed value exchanges yield identical participant-held receipts. A secure wrapper and explicit authorization govern disclosure of protected content. Cryptographic construction, operational assurance, routing performance, and adversarial behavior require validation at the relevant risk level.
+Has-Needs distinguishes context-appropriate uniqueness and continuity from disclosure of civil identity. Participants present only the attestations and personal context authorized for a particular interaction. Scoped semantic routing helps requests encounter compatible capabilities without a centralized inventory. Accepted commitments retain a pending history; successfully completed value exchanges yield identical participant-held receipts. A secure wrapper and explicit authorization govern disclosure of protected content.
 
 ## 4. From recovery to sustainability
 
-**The purpose of Has-Needs is trauma mitigation through empowerment, with faster recovery as a desired human outcome.** A person who can make decisions, communicate needs, contribute capabilities, and retain meaningful relationships has practical ways to regain control and participate in their own recovery.
+**A primary purpose of Has-Needs is trauma mitigation through empowerment, with faster recovery as a desired human outcome.** A person who can make decisions, communicate needs, contribute capabilities, and retain meaningful relationships has practical ways to regain control and participate in their own recovery.
 
 Trauma is not confined to formally declared disasters. A person's ordinary life may include instability, loss, exclusion, coercion, institutional neglect, or other experiences that overwhelm their available support. Has-Needs therefore begins in everyday life. Its sovereign interactions, local relationships, and continuity of shared commitments are useful before, during, and after acute disruption. The same architecture serves resilience, sustainability, governance, research, commerce, finance, mutual aid, agriculture, logistics, and ordinary projects.
 
-Disaster is a revealing and demanding test of the architecture, not a separate mode that must be activated and later retired. Agency, connectedness, personal and community efficacy, and meaningful participation remain valuable throughout the continuum. Whether the design measurably reduces trauma or speeds recovery is an important subject of participatory evaluation.
+Disaster is a revealing and demanding test of the architecture, not a separate mode that must be activated and later retired. Agency, connectedness, personal and community efficacy, and meaningful participation remain valuable throughout the continuum.
 
-**Local relevance precedes global reach.** Conventional web-platform experiences commonly begin with a global service, its index, and its accounts; participants then search for nearby relevance within that provider's system. Has-Needs reverses the starting point: sovereign participants, proximity communities, permissioned relationships, and locally accumulated evidence of completed interactions constitute the immediate coordination environment. Relevant Has/Need propositions propagate outward across chosen scopes when necessary, without any platform acquiring ownership of identities, locations, or relationships. This is an architectural inversion of centralized service discovery—not a claim that Internet transport itself lacks geographic routing.
+**Local relevance precedes global reach.** Conventional web-platform experiences commonly begin with a global service, its central database index, and user accounts; participants then search for nearby relevance within that provider's system. Has-Needs reverses this entire paradigm: sovereign participants, proximity communities, permissioned relationships, and locally accumulated evidence of completed interactions constitute the immediate coordination environment. Relevant Has/Need propositions propagate outward across chosen scopes when necessary, without any platform acquiring ownership of identities, locations, or relationships. This is an architectural inversion of typical centralized service discovery and hierarchical organization.
 
-A shared grammar also extends the accountability of commerce to domains
-where commitments can be hard to inspect. When a vendor, municipality,
-or humanitarian organization accepts a Need into `WORKING`, the agreed
-deliverable, timing, and outcome can become visible to authorized
-participants. An accepted promise is distinguishable from completed work;
-a completed exchange leaves verifiable evidence. The protocol does not
-force anyone to accept a request or substitute for legal enforcement.
+A shared grammar also extends the accountability of commerce to domains where commitments can be hard to inspect. When a vendor, municipality, or humanitarian organization accepts a Need into `WORKING`, the agreed deliverable, timing, and outcome is only visible to authorized participants. An accepted promise is distinguishable from completed work; a completed exchange leaves verifiable evidence. As a local-first mesh-first protocol, Has-Needs is effectively infinitely scaleable, even though the same components are used throughout.
 
 ## 4.1 Designed prosocial emergence and trauma-informed architecture
 
-Has-Needs combines geographic-information and systems perspectives with longstanding study of trauma and social exclusion. **Its design examines desired prosocial endpoints—such as preserving people's voice and capacity to act, mitigating trauma, and strengthening resilience—then works back to the minimal primitives that allow those behaviors to emerge naturally.** The minimal grammar, sovereign boundaries, mutual commitments, outcome evidence, and voluntary community formation are expressions of that method. These mechanisms apply in ordinary life as much as in exceptional crises; the intended human effects remain hypotheses to assess.
+Has-Needs combines geographic-information and systems perspectives with longstanding study of trauma and social exclusion. **Its design examines desired prosocial endpoints—such as preserving people's voice and capacity to act, mitigating trauma, and strengthening resilience; then works back to the minimal primitives that allow those behaviors to emerge naturally.** The minimal grammar, sovereign boundaries, mutual commitments, outcome evidence, and voluntary community formation are expressions of that method. These mechanisms apply in ordinary life as much as in exceptional crises.
 
-**Foundational tenet: Sovereignty is the foundation of resilience.** People and communities need meaningful authority over the decisions, information, relationships, and resources that affect them. Has-Needs begins by securing each participant's ability to choose, act, and share on their own terms. From this foundation, people can create and enter collective spaces by mutual consent, undertake explicit commitments, and build shared capacity without transferring ownership of themselves to an intermediary. Sovereignty is not isolation: **it makes genuine interdependence possible because cooperation becomes a choice rather than a condition of submission.**
+**Foundational tenet: Sovereignty is the foundation of resilience.** People and communities need meaningful authority over the decisions, information, relationships, and resources that affect them. Has-Needs begins by securing each participant's ability to choose, act, and share on their own terms. From this foundation, people can compose and decompose collective spaces by mutual consent, undertake explicit commitments, and build shared capacity without transferring ownership of themselves to an intermediary. Sovereignty is not isolation: **it makes genuine interdependence possible because cooperation becomes a choice rather than a condition of submission.** Sovereignty also ensures capacity regardless of who survives an event.
 
-**Protecting Indigenous wisdom and traditional knowledge is a central application of sovereign participation.** The people and communities who hold such knowledge retain authority over whether, how, and to whom it may be preserved, taught, shared, withheld, or used under their own cultural protocols. An individual persona's disclosure permission must not be treated as authority to release knowledge governed collectively.
+**Protecting Indigenous wisdom and traditional knowledge is a central application of sovereign participation.** The people and communities who hold such knowledge retain authority over whether, how, and to whom it may be preserved, taught, shared, withheld, or used under their own cultural protocols. An individual persona's disclosure permission is not treated as authority to release knowledge governed collectively.
 
 Indigenous peoples' political, cultural, and territorial sovereignty is not interchangeable with an individual's control of digital identity or data. Has-Needs respects these distinct forms of self-determination: existing communities retain their own legitimate authority and cultural governance, while the protocol gives participants sovereign tools for consent, bounded delegation, cooperation, and reciprocal evidence. Participation does not silently transfer personal authority to a community, nor confer community authority on a platform.
 
-**Designed emergence** means ordinary interactions are arranged to make constructive social behaviors accessible, legible, and useful without imposing a central definition of virtue. Reciprocity, diligence, honest commitments, connection, self-determination, belonging, and collective efficacy are intended to strengthen the human conditions that help people withstand adversity and recover. These are design hypotheses to test through lived experience and research.
+**Designed emergence** means ordinary interactions are arranged to make constructive social behaviors accessible, legible, and useful without imposing a central definition of virtue. Reciprocity, diligence, honest commitments, connection, self-determination, belonging, and collective efficacy are intended to strengthen the human conditions that help people withstand adversity and recover.
 
 | Architecture and mechanism | Intentionally encouraged human or social effect |
 |---|---|
@@ -205,110 +184,51 @@ These behavioral effects are **deliberately sought**, but the protocol does not 
 
 The same successful exchange can resolve a Need, establish reciprocal evidence, enrich a local map of what worked, and furnish the basis for a new voluntary relationship. Geographic matching furthers this goal without requiring someone in crisis to make their actual whereabouts discoverable. No intermediary needs to own that relationship. This social consequence is part of the architectural purpose, not a coincidental aftereffect.
 
-**Has-Needs influences behavior by making sovereign cooperation easier, not by commandeering attention or choices.** There is no behavioral dossier, engagement-optimized feed, or institutionally imposed reputation. Consent, proportional disclosure, and the right to refuse are preserved.
+**Has-Needs influences behavior by making sovereign cooperation easier, not by commandeering attention or choices.** There is no behavioral dossier, engagement-optimized feed, kudos, or institutionally imposed reputation. Consent, proportional disclosure, and the right to refuse are preserved.
 
 Field research must distinguish architectural conformance from psychosocial outcomes, including whether participants experience greater agency, dignity, belonging, effective reciprocity, and appropriate confidence—and whether any adverse or exclusionary consequences emerge. Participatory evaluation with disaster-affected and historically excluded communities is essential.
 
 # Part II - Architectural invariants
 
-These invariants describe Has-Needs as designed. They explain why its capabilities coexist rather than prescribe what an unrelated future project ought to contain. An implementation that violates them may still be useful software, but it is not the protocol described here.
+These invariants describe Has-Needs as designed. An implementation that violates them may still be useful software, but it is not the protocol described here.
 
-**1. Person-first sovereignty and chosen interdependence.** The unique
-being is primary and exists outside communities by default. Communities,
-agencies, vendors, researchers, and governments interact with the person;
-they do not become the root owner of that person's identity or history.
-Sovereign participation can create or join collective spaces by mutual
-consent and explicit, bounded delegation. Such cooperation does not erase
-individual authority, and collective or Indigenous governance is respected
-on its own terms rather than replaced by platform control.
+**1. Person-first sovereignty and chosen interdependence.** The unique being is primary and exists outside communities by default. Communities, agencies, vendors, researchers, and governments interact with the person; they do not become the root owner of that person's identity or history. Sovereign participation can create or join collective spaces by mutual consent and explicit, bounded delegation. Such cooperation does not erase individual authority, and collective or Indigenous governance is respected on its own terms rather than replaced by platform control.
 
-**Architectural assurance.** Conforming implementations MUST enforce existing authorization boundaries across software updates, contracts, community agreements, AI, analytical modules and delegation. A proposed expansion of authorization MUST be presented to the affected individual before it takes effect and MUST NOT proceed without specific authorization. The affected individual MUST be the primary recipient of notification of detected unauthorized changes or exposure at the earliest feasible opportunity. Implementations MUST assess direct disclosure, metadata and reasonably foreseeable inference, including cumulative and adaptive queries, and MUST preserve the existing boundary when new authorization is absent. Detection limits, offline notification delivery and compromise assumptions MUST be made explicit and independently testable; this requirement does not assert perfect detection or implementation conformance.
+**Architectural assurance.** Conforming implementations MUST enforce existing authorization boundaries across software updates, contracts, community agreements, AI, analytical modules and delegation. A proposed expansion of authorization MUST be presented to the affected individual before it takes effect and MUST NOT proceed without specific authorization. The affected individual MUST be the primary recipient of notification of detected unauthorized changes or exposure. Implementations MUST assess direct disclosure, metadata and reasonably foreseeable inference, including cumulative and adaptive queries, and MUST preserve the existing boundary when new authorization is absent. Detection limits, offline notification delivery and compromise assumptions MUST be made explicit and independently testable; this requirement does not assert perfect detection or implementation conformance.
 
-**2. Canonical triplet, three relation states.** Every protocol object has a
-human- and machine-readable semantic form `[entity, relation, context]`,
-where `relation` is one of `HAS`, `NEED`, or `WORKING`. Has and Need remain
-independently addressable sovereign objects; the triplet does not imply a
-central table, shared database, or globally enumerable registry.
+**2. Canonical triplet, three relation states.** Every protocol object has a human- and machine-readable semantic form `[entity, relation, context]`, where `relation` is one of `HAS`, `NEED`, or `WORKING`. Has and Need remain independently addressable sovereign objects; the triplet does not imply a central table, shared database, or globally enumerable registry.
 
-**3. No central authoritative inventory.** The protocol has no required
-central database of Has or Need objects. Objects may live on participant
-devices and chosen replicas and may move or be cached across many
-transports.
+**3. No central authoritative inventory.** The protocol has no required central database of Has or Need objects. Objects may live on participant devices and chosen replicas and may move or be cached across many transports.
 
 **4. Network non-enumerability with sovereign self-inspection.** Has-Needs gives participants direct inspection of their own Has, Need, Working, receipt, ontology, and related objects, and of objects explicitly disclosed to them within authorized scopes. It provides no privileged operation equivalent to “show me every Need owned by everyone.” Across sovereign boundaries, discovery proceeds through reciprocal semantic matching, not global database browsing. Conforming implementations MUST preserve both owner self-inspection and network non-enumerability.
 
-**5. Availability is default.** A Has or Need participates in matching
-unless it is bound into Working or otherwise withdrawn by its
-owner/policy. “Floating” is descriptive, not a required state field.
+**5. Availability is default.** A Has or Need object participates in matching unless it is bound into Working or withdrawn by its owner. When match candidates are selected, they retrieve the current state from their counterpart, and are presented to their respective owner, e.g. a Need owner is presented relevant Has objects and any that return "WORKING" are removed from the candidate list.
 
-**6. Working is the third relation state and an active binding.** `WORKING`
-means the relevant Has and Need objects have been mutually accepted into an
-active agreement. Their relation changes to `WORKING`, removing the bound objects
-from ordinary matching for the duration of the agreement. Optional Need contract
-subtypes can define distribution behavior without changing this basic lifecycle.
+**6. Working is the third relation state and an active binding.** `WORKING` means the relevant Has and Need object owners have mutually accepted a match. Their relation changes to `WORKING`, and a query from additional potential matches receives a 'WORKING' response- effectively removing the bound objects from the candidate pool. Optional Need contract subtypes can define distribution behavior without changing this basic lifecycle.
 
-**7. Successful value exchange appends final provenance.** Only successful value exchanges produce canonical receipts on participants' personal chains. Cancellation, expiry, non-completion, and release alone produce no exchange receipt. There is no required “Spent” state. Availability follows the applicable agreement and actual resource disposition: release MUST NOT make delivered or consumed assets available again. Quantity balances, portion allocation, and remainder creation belong to specialized Need contract subtypes, not required core behavior.
+**7. Successful value exchange appends final provenance.** Only successful value exchanges produce canonical receipts on participants' personal chains. These are written identically and hash comparison is used to ensure that they are a permanent pair. There is no required “Spent” state. Availability follows the applicable agreement and actual resource disposition: release MUST NOT make delivered or consumed assets available again. Quantity balances, portion allocation, and remainder creation belong to specialized Need contract subtypes, not required core behavior. Any incorrect offer risks discovery when a match is selected, which would affect future interactions via user filters.
 
-**8. WORKING is separate from the receipt chain.** Mutual acceptance is preserved in the Need-owned append-only pending journal; authorized progress and unresolved commitments remain there. Entering, remaining in, cancelling, or leaving the WORKING state has no receipt-chain effect by itself. Keeping assets bound makes them unavailable to the owner's other goals; non-completion does not automatically penalize either participant, create a failure receipt, or populate a negative ledger. If the parties accept a smaller delivered amount instead of the original agreement, they cancel the original contract and create a new contract for the correct amount. Only successful completion of that new contract yields its reciprocal receipt. Receipts append in completion order, never retroactively at acceptance. Exploration, unaccepted matches, browsing, and behavioral exhaust do not become permanent shared records.
+**8. WORKING is separate from the receipt chain.** Mutual acceptance is preserved in the Need-owned append-only WORKING space; authorized progress and unresolved commitments remain there. Once a WORKING state is entered, there will be an on-chain outcome, either a Completed exchange, or a cancelled event. Keeping assets bound makes them unavailable to the owner's other goals; non-completion does not populate a negative ledger. If the parties accept a smaller delivered amount instead of the original agreement, they cancel the original contract and create a new contract for the correct amount. Only successful completion of that new contract yields its reciprocal receipt. Receipts append in completion order, never retroactively at acceptance. Exploration, unaccepted matches, browsing, and behavioral exhaust do not become permanent shared records.
 
-**9. Trust is inspected, not stored as a score.** The system does not
-produce a persistent trust score, kudos, stars, or universal social rank. Instead,
-vetting exposes authorized **recorded events** to the participant: prior resolved in-chain interactions, receipt-linked hop distance, consistency checks, applicable grey-list status, and, only where disclosed, accepted but unresolved Pending context. Unaccepted proposals and inferred behavior contribute no vetting evidence. The human participant decides whether the recorded evidence is sufficient for the interaction.
+**9. Trust is inspected, not stored as a score.** The system does not produce a persistent trust score, kudos, stars, or universal social rank. Instead, vetting exposes authorized **recorded events** to the participant: prior resolved in-chain interactions, receipt-linked hop distance, consistency checks, applicable grey-list status, and, only where disclosed, accepted but unresolved Pending context. Unaccepted proposals and inferred behavior contribute no vetting evidence. The human participant decides whether the recorded evidence is sufficient for the interaction.
 
-**10. AI discovers candidates; human choice completes the match.**
-The boundary is architectural, not advisory. AI and other reasoning
-tools MAY discover resources, interpret authorized ontology and metadata,
-ask clarifying questions, and propose candidate matches. They MUST NOT
-accept a match, enter `WORKING`, disclose personal information, execute
-an exchange, or write chain receipts. These actions belong to the
-authorization-checking protocol mechanism after human selection. For
-repetitive interactions, a participant MAY explicitly preauthorize a
-narrow, revocable rule; deterministic policy evaluation may execute
-within those exact bounds without another prompt. An AI MUST NOT infer
-additional permission from predicted preferences, and MUST NOT possess
-the capabilities needed to bypass the authorization gate. An unselected
-candidate is not automatically a recorded or learned event.
+**10. AI discovers candidates; human choice completes the match.** The boundary is architectural, not advisory. AI and other reasoning tools MAY discover resources, interpret authorized ontology and metadata, ask clarifying questions, and propose candidate matches. They MUST NOT accept a match, enter `WORKING`, disclose personal information, execute an exchange, or write chain receipts. These actions belong to the authorization-checking protocol mechanism after human selection. For repetitive interactions, a participant MAY explicitly preauthorize a narrow, revocable rule; deterministic policy evaluation may execute within those exact bounds without another prompt. An AI MUST NOT infer additional permission from predicted preferences, and MUST NOT possess the capabilities needed to bypass the authorization gate. An unselected candidate is not automatically a recorded or learned event.
 
-**11. Ontology is local and evidentiary.** The ontology is not “the
-truth.” It is a scoped map of declared relationships and, more
-importantly, what has worked. It can be private, shared selectively, and
-re-ranked by permitted receipt-derived outcomes. Human choice enriches
-this map through completed, recorded exchange; no AI needs to observe
-the person's deliberation or collect rejected candidates.
+**11. Ontology is local and evidentiary.** The ontology is not “the truth.” It is a scoped map of declared relationships and, more importantly, what has worked most recently and is therefore self-pruning. It can be private, shared selectively, and re-ranked by permitted receipt-derived outcomes. Human choice enriches this map through completed, recorded exchange; no AI needs to observe the person's deliberation or collect rejected candidates.
 
-**12. Disclosure is a state transition.** The Persona Manager and OCA
-may reveal more or less of an object as a relationship changes. Privacy
-is not a one-time access checkbox. An owner MAY establish narrow
-preauthorized data-use contracts, executed mechanically only when their
-complete conditions are met; AI cannot expand the granted scope.
+**12. Disclosure is a state transition.** The Persona Manager and OCA may reveal more or less of an object as a relationship changes. Privacy is not a one-time access checkbox. An owner MAY establish narrow preauthorized data-use contracts, executed mechanically only when their complete conditions are met; AI cannot expand the granted scope.
 
-**13. Aggregation does not become ownership.** Higher-level actors may
-receive permissioned aggregate views without absorbing the underlying
-sovereign objects into an authoritative institutional inventory.
+**13. Aggregation does not become ownership.** Higher-level actors may receive permissioned aggregate views without absorbing the underlying sovereign objects into an authoritative institutional inventory.
 
-**14. Higher layers never cancel the base layer.** A Need can remain
-eligible for direct person-to-person resolution even while it
-contributes to a family, community, agency, or regional aggregate,
-subject to the owner’s policy.
+**14. Higher layers never cancel the base layer.** A Need can remain eligible for direct person-to-person resolution even while it contributes to a family, community, agency, or regional aggregate, subject to the owner’s policy.
 
-**15. Transport is replaceable.** Bluetooth, IP, WebRTC, SMS, radio,
-satellite, serial, human relay, or future transports are convergence
-layers. None defines Has-Needs semantics.
+**15. Transport is replaceable.** Bluetooth, IP, WebRTC, SMS, radio, satellite, serial, human relay, or future transports are convergence layers. None defines Has-Needs semantics.
 
 **16. Graceful degradation.** Has-Needs retains its human Has/Need coordination grammar as cloud, AI, ontology, rich UI, bandwidth, or individual nodes become unavailable; richer capabilities degrade without erasing the underlying interaction.
 
-**17. Marketing by search, not surveillance.** Vendors express precise propositions and discover compatible, willing counterparties
-without buying prospect lists, collecting behavioral dossiers, or
-enumerating the network's private Needs. A vendor improves the offer,
-not a profile of everyone who passes by. Non-response is not an
-exchange or a reason to record, score, or pursue an individual.
+**17. Marketing by search, not surveillance.** Vendors express precise propositions and discover compatible, willing counterparties without buying prospect lists, collecting behavioral dossiers, or enumerating the network's private Needs. A vendor improves the offer, not a profile of everyone who passes by. Non-response is not an exchange or a reason to record, score, or pursue an individual.
 
-**18. Accepted commitments produce cross-domain accountability.**
-The same Has/Need/Working grammar applies to commerce, public services, and humanitarian aid. Once parties accept, agreed terms can identify the
-responsible actor, deliverable, deadline, escalation, and completion
-criteria. Authorized observers can distinguish pending obligations from
-attested outcomes. Mere discovery or an unaccepted request creates
-no obligation.
+**18. Accepted commitments produce cross-domain accountability.** The same Has/Need/Working grammar applies to commerce, public services, and humanitarian aid. Once parties accept, agreed terms can identify the responsible actor, deliverable, deadline, escalation, and completion criteria. Authorized observers can distinguish pending obligations from attested outcomes. Mere discovery or an unaccepted request creates no obligation.
 
 **19. Prosocial emergence without behavioral extraction.** The architecture makes reciprocal commitments, sovereign participation, inspectable interaction evidence, and voluntary association ordinary capabilities. It does not require centralized moral ratings, compulsory participation, or behavioral targeting. Behavioral outcomes remain empirical hypotheses, not protocol conformance claims; see §4.1 and §53.
 
@@ -324,17 +244,11 @@ no obligation.
 
 # Part III - Core protocol model
 
-<a id="5-objects-are-sovereign-claims-not-database-rows"></a>
 ## 5. Sovereign semantic objects and their custody
 
 Each person can contribute consequential local knowledge under their own authority. The object’s integrity, lineage, and authorization boundaries determine how it may be used.
 
-A Has or Need object is a portable signed semantic proposition whose
-authoritative meaning is controlled by its issuer and cryptographic
-lineage, not by the server on which a copy happens to reside. A device,
-cloud service, semantic Friend node, DXOS replica, or community service
-may store or relay a copy. None becomes authoritative merely by storing
-it.
+A Has or Need object is a portable signed semantic proposition whose authoritative meaning is controlled by its issuer and cryptographic lineage, not by the server on which a copy happens to reside. A device, cloud service, semantic Friend node, DXOS replica, or community service may store or relay a copy. None becomes authoritative merely by storing it.
 
 participant A participant B  
 \| \|  
@@ -378,8 +292,6 @@ Has-Needs distinguishes identifier families by purpose. Implementations can enco
 | Community / sub-community ID   | Names an optional purpose-scoped coordination space.                                                                                         |
 | Chain-entry ID                 | Identifies a participant-local append-only entry that points to a canonical receipt hash.                                                    |
 
-<!-- Clarifications incorporated 21 October 2026: contract execution, delegation, streams, outcomes, and evidence. -->
-
 ## 7. Need object
 
 A Need is a self-contained **eUTXO-inspired executable smart-contract object** expressing a desired outcome, the conditions and permissions governing its satisfaction, and any optional executable logic. The contract resides in the Need rather than a separate contract object or execution environment. Creating a Need seeds ontology by stating what may count as a match.
@@ -402,9 +314,7 @@ A Need is a self-contained **eUTXO-inspired executable smart-contract object** e
 
 The Need executes its conditions under established permissions while the matched Has and Need are in `WORKING`. Its append-only pending journal preserves accepted commitments and authorized progress; the journal is neither a fourth relation state nor an execution container. “Need-owned” describes the structural relationship, not an issuer's authority to rewrite another participant's evidence. Participants inspect commitments involving them through their Persona Managers.
 
-A Need can outlive individual bindings. Closing one shipment, service period,
-or contribution does not close an encompassing community Need. Journal encoding,
-ordering, replication, checkpoints, and retention remain implementation work.
+A Need can outlive individual bindings. Closing one shipment, service period, or contribution does not close an encompassing community Need. Journal encoding, ordering, replication, checkpoints, and retention remain implementation work.
 
 ## 8. Has object
 
@@ -426,13 +336,13 @@ A Need is a smart contract supplied through standard templates and custom option
 
 ### 8.1 Need-authorized assignment and delegated availability
 
-A proposed match is not an allocation. An assignment or material status transition MUST be authorized through the Need's current authority and recorded as Need-owned pending evidence. The Need owner is the primary recipient of progress updates; this owner-first design preserves agency and awareness. A provider MUST NOT treat an unreachable Need as permission to assign itself.
+A proposed match is not an allocation. An assignment or material status transition MUST be authorized through the Need's current authority and recorded as Need-owned pending evidence. The Need owner is the primary recipient of progress updates, quickly followed by all other connected participants; this owner-first design preserves agency and awareness. A provider MUST NOT treat an unreachable Need as permission to assign itself.
 
 Pooling logistics does not itself delegate authority: a participant's item MAY travel in a consolidated shipment while its owner retains individual control, with vendor, carrier, and recipient accepting their respective responsibilities. Separately, a participant MAY join a collective pooled Need whose terms grant a designated representative bounded authority to negotiate and accept collective fulfillment while that participant is unreachable. Joining under those terms supplies the representative's authority; no independent handoff subsystem is implied. The original participants retain their individual provenance and the rights specified by their pool terms. Authorized updates MUST remain available to participants when they reconnect. Implementations MUST reject assignments lacking valid Need authority, including stale or conflicting delegation. The implementation profile must specify authority ordering, replay protection, and notification delivery under partition.
 
 ## 9. Working relation and binding
 
-`WORKING` is the third allowed relation state. The WORKING state connects all involved Has and Needs while the Need/smart contract executes under mutually accepted terms. The committed objects are excluded from ordinary matching. The Need remains the locus of contract execution and pending evidence (§7.1).
+`WORKING` is the third allowed relation state. The WORKING state connects all involved Has and Needs while the Need/smart contract executes under mutually accepted terms. The committed objects will return 'WORKING' to any status query from potential matches and become effectively excluded from entering any other 'WORKING' relationship. The Need remains the locus of contract execution and pending evidence (§7.1).
 
 | **Field**          | **Meaning**                                                       |
 |--------------------|-------------------------------------------------------------------|
@@ -461,7 +371,7 @@ Persona Managers compare the corresponding canonical receipt hashes. **The excha
 
 **Encrypted corroboration and facets.** Corresponding canonical receipt bytes remain identical even when all exchange content is encrypted. Corroboration MUST NOT require disclosure of plaintext or direct access to a core personal chain. Facets supply purpose and context within owner-selected disclosure. Bob the woodworker may expose “deck,” “recycled wood,” and “accurate quote” while customer identity, address, and cost remain encrypted; Jim may expose evidence of prompt payment and clear instructions. Anonymous facets are permitted, with the interaction limits their owners choose or counterparties require.
 
-**Outward continuation.** Immediately after a completed, mutually verified write, each participant independently initiates randomized verification hops outward from that exchange. These resemble ubiquitous background hopping. Jitterbug supplies adaptive message transport; receipt corroboration is a distinct process using it. This resemblance is not a traffic-analysis indistinguishability guarantee.
+**Outward continuation.** Immediately after a completed, mutually verified write, each participant independently initiates randomized verification hops outward from that exchange. Jitterbug supplies adaptive message transport; receipt corroboration is a distinct process using it.
 
 Illustrative canonical receipt and private chain entries:
 
@@ -492,7 +402,7 @@ An agreed expiry MAY release applicable commitments according to the contract. R
 
 ## 11. Accepted evidence and default durability
 
-**Accepted obligations and completed exchanges have distinct evidentiary roles.** The Need-owned append-only pending journal begins at mutual acceptance into the WORKING state and retains authorized commitments, communications, progress, cancellation, and unresolved obligations. It has no receipt-chain effect. Only successful value exchanges append identical canonical receipts to the participants' personal chains (§10).
+**Accepted obligations and completed exchanges have distinct evidentiary roles.** The Need-owned append-only pending journal begins at mutual acceptance into the WORKING state and retains authorized commitments, communications, progress,   cancellation, and unresolved obligations. It has no receipt-chain effect. Only successful value exchanges append identical canonical receipts to the participants' personal chains (§10).
 
 Receipts provide the successful-exchange links used for chain-hop corroboration and locally useful ontology couples. Authorized pending information may support execution, updates, and owner-controlled views, but MUST NOT be promoted into a completed receipt link, a public negative record, or an automatic penalty for non-completion. Unaccepted candidates, browsing, ignored messages, proximity observations, inferred intentions, and everyday behavior are not vetting evidence.
 
@@ -504,22 +414,13 @@ Access to pending evidence remains scoped. A Community owner may choose to publi
 
 The eUTXO/NFT pairing combines **a condition-governed Need with an individually traceable Has**. Has-Needs retains object lineage and validates authorized commitments across goods, reusable capacities, loans, services, knowledge, and access. Specialized distribution Need contracts provide quantity allocation and remainder handling when an interaction calls for them.
 
-
-The core preserves object references, accepted terms, and final receipts so that
-participants can verify what occurred. It does not implement inventory accounting
-as a basic function: remaining amounts, partial allocation, balance updates, and
+The core preserves object references, accepted terms, and final receipts so that participants can verify what occurred. It does not implement inventory accounting as a basic function: remaining amounts, partial allocation, balance updates, and
 automatic creation of remainder Has objects are not required core behaviors.
 
-An optional **distribution Need smart-contract subtype** can execute quantity
-tracking and allocation rules when a use case needs them. That subtype defines
-how quantities are committed, what remains available, whether a Has retains its
-identity or creates linked objects, and what release or fulfillment changes.
-These are contract-specific choices, not a fourth relation state or a new core
-protocol object. See the candidate example in CONTRACT_PRIMITIVES.md.
+An optional **distribution Need smart-contract subtype** can execute quantity tracking and allocation rules when a use case needs them. That subtype defines how quantities are committed, what remains available, whether a Has retains its
+identity or creates linked objects, and what release or fulfillment changes. These are contract-specific choices, not a fourth relation state or a new core protocol object. See the candidate example in CONTRACT_PRIMITIVES.md.
 
-All such execution remains subject to participant authorization and preserves
-actual exchange evidence. The subtype's accounting, concurrency, and recovery
-rules must be specified before claiming it safely manages remaining quantities.
+All such execution remains subject to participant authorization and preserves actual exchange evidence. The subtype's accounting, concurrency, and recovery rules must be specified before claiming it safely manages remaining quantities.
 
 ## 13. Primitive transaction geometries
 
@@ -530,23 +431,15 @@ rules must be specified before claiming it safely manages remaining quantities.
 | Aggregate    | many Has -\> 1 Need     | A house repair satisfied by labor + material + transport + funds |
 | Pool         | many Has -\> many Needs | Coordinated distribution, mutual aid, pooled provisioning        |
 
-These are relationship geometries, not new primitives. A core design
-test is that increasingly complex coordination should be expressible by
-composing Has, Need, Working, receipt, and optional community context
-rather than inventing special-purpose object classes.
+These are relationship geometries, not new primitives. A core design test is that increasingly complex coordination should be expressible by composing Has, Need, Working, receipt, and optional community context rather than inventing special-purpose object classes.
 
 # Part IV - Ontology, matching, discovery and non-enumerability
 
-<a id="14-ontology-what-has-worked-not-the-truth"></a>
 ## 14. Ontology grows from human meaning and resolved exchanges
 
 Has-Needs supplies the interaction controls; **participants originate the meanings** of their Has, Need, labels, and distinctions. The local ontology develops from those voluntary expressions and from relationships participants authorize. Completed exchanges provide contextual evidence about which semantic paths have worked. Outside ontologies may be consulted by choice. Indigenous and community-governed knowledge remains under the authority of its holders.
 
-A Has-Needs ontology may contain declarative semantic relationships, but
-its distinctive evidence comes from completed exchanges. A Need says
-what the issuer thinks may satisfy it. A Has says what the issuer thinks
-it can provide. A match proposes overlap. Human acceptance says the
-overlap is worth attempting. Completion supplies stronger evidence that
+A Has-Needs ontology may contain declarative semantic relationships, but its distinctive evidence comes from completed exchanges. A Need says what the issuer thinks may satisfy it. A Has says what the issuer thinks it can provide. A match proposes overlap. Human acceptance says the overlap is worth attempting. Completion supplies stronger evidence that
 the relationship was useful in that context.
 
 DECLARED EXPECTATION  
@@ -559,36 +452,15 @@ DECLARED EXPECTATION
 ### 14.1 Five-stage matching and completion boundary
 
 1. **Discover resources.** AI or deterministic tools begin in owner-authorized proximity communities and relevant local semantic contexts, heavily weighting compatible spheres of possibility and locally useful receipt-derived pathways. They extend to wider communities or bounded remote search (including shopping agents) as allowed by the objects' scope, not by enumerating a global inventory.
-2. **Interpret meaning.** These tools consider disclosed ontologies,
-   metadata, context, constraints, and owner-maintained preference files.
-   Preferences remain explicit owner-controlled settings, not a license
-   for an AI to infer or enlarge authority.
-3. **Propose match candidates.** Tools may ask useful narrowing questions
-   and rank or explain candidates. **AI authority stops here.**
-4. **Select.** Human participants choose whether to agree. No AI
-   component makes this choice, observes a person's unrecorded
-   deliberation as training data, or treats ignored options as outcomes.
-   Existing narrowly defined preauthorizations may cover routine
-   choices without fresh prompting.
-5. **Execute and record.** A separate mechanistic protocol layer
-   validates required authorization, connects the involved Has and Needs in the WORKING state when mutually
-   accepted, processes permitted contract operations, and later records
-   a final canonical receipt only when successful value exchange under the accepted contract has the required attestations.
-   Acceptance and authorized progress are retained in the pending journal.
+2. **Interpret meaning.** These tools consider disclosed ontologies, metadata, context, constraints, and owner-maintained preference files. Preferences remain explicit owner-controlled settings, not a license for an AI to infer or enlarge authority.
+3. **Propose match candidates.** Tools may ask useful narrowing questions and rank or explain candidates. **AI authority stops here.**
+4. **Select.** Human participants choose whether to agree. No AI component makes this choice, observes a person's unrecorded
+   deliberation as training data, or treats ignored options as outcomes. Existing narrowly defined preauthorizations may cover routine choices without fresh prompting.
+5. **Execute and record.** A separate mechanistic protocol layer validates required authorization, connects the involved Has and Needs in the WORKING state when mutually accepted, processes permitted contract operations, and later records a final canonical receipt only when successful value exchange under the accepted contract has the required attestations. Acceptance and authorized progress are retained in the pending journal.
 
-In a conforming implementation, a candidate generator MUST lack keys,
-privileges, and protocol capabilities for committing these transitions.
-The protocol MUST validate authorizations independently of the agent.
-This is a construction constraint rather than a promise of safety from
-an arbitrary general-purpose agent given unrestricted system access.
+In a conforming implementation, a candidate generator MUST lack keys, privileges, and protocol capabilities for committing these transitions.  The protocol MUST validate authorizations independently of the agent. This is a construction constraint rather than a promise of safety from an arbitrary general-purpose agent given unrestricted system access.
 
-The high-value learning signal for future matching is the *recorded
-exchange outcome*, not the AI's observation of a person's momentary
-judgment. The ontology may use scoped, receipt-derived resolution edges;
-the owner may change explicit preferences independently. A declined
-candidate requires no global or permanent negative record. Human
-intelligence enters the system through actual choices that result in
-permitted, recorded outcomes.
+The high-value learning signal for future matching is the *recorded exchange outcome*, not the AI's observation of a person's momentary judgment. The ontology may use scoped, receipt-derived resolution edges; the owner may change explicit preferences independently. A declined candidate requires no global or permanent negative record. Human intelligence enters the system through actual choices that result in permitted, recorded outcomes.
 
 ### 14.2 Segmented AI, human intelligence, and useful search
 
@@ -602,11 +474,7 @@ All such AI components are optional and replaceable: **the human-readable triple
 
 ## 15. Semantic edges and resolution edges
 
-Has-Needs distinguishes semantic relationships from resolution
-evidence. “Bottled water is a kind of potable water” is not the same
-assertion as “this local supplier recently satisfied this kind of water
-Need.” Conflating them would turn an ontology into a hidden ranking
-system.
+Has-Needs distinguishes semantic relationships from resolution evidence. “Bottled water is a kind of potable water” is not the same assertion as “this local supplier recently satisfied this kind of water Need.” Conflating them would turn an ontology into a hidden ranking system.
 
 | **Edge type**          | **Question answered**                                             | **Evidence**                                               |
 |------------------------|-------------------------------------------------------------------|------------------------------------------------------------|
@@ -614,27 +482,17 @@ system.
 | Resolution edge        | This pathway produced a completed outcome in context              | Receipt-derived; weighted locally by recency/context       |
 | Safety/validation edge | Additional quality, certification, measurement, or later evidence | May arrive long after completion; does not rewrite history |
 
-<a id="16-local-resolution-ranking-is-distinct-from-trust-and-reputation"></a>
+
 ## 16. Locally ranked paths to resolution
 
 Each participant may maintain a continuously re-ranked list of likely resolution paths for a semantic class. Locality and authorized proximity-community history receive strong default weight alongside semantic compatibility, feasibility, time, and context. The ranking asks: “For this sort of Need, under circumstances like these, which path has worked recently for me or for sources I have chosen to trust?” Individual trust evaluation remains governed by the event-based evidence rules in §23.1.
 
-A declarative preference may begin high in the list and remain high if
-it produces successful matches. Completion and recency may move a
-previously secondary path to the top. Old evidence may decay without
-being erased. A worker who begins passing cases to another worker
-naturally ceases to be the default if the second person becomes the one
-actually completing them.
+A declarative preference may begin high in the list and remain high if it produces successful matches. Completion and recency may move a reviously secondary path to the top. Old evidence may decay without being erased. A worker who begins passing cases to another worker naturally ceases to be the default if the second person becomes the one actually completing them.
 
 ## 17. Self-pruning and novelty
 
-The system is deliberately permitted to begin undefined. Human intellect
-supplies the last step in matching; the ontology assists rather than
-governs. If a “community tool space” repeatedly resolves a Need that was
-initially expected to be satisfied by a “bike mechanic,” that successful
-resolution may become locally useful even though it was not anticipated
-by the original category. The goal is the result, not preservation of
-the initial taxonomy.
+The system is deliberately permitted to begin undefined. Human intellect supplies the last step in matching; the ontology assists rather than governs. If a “community tool space” repeatedly resolves a Need that was initially expected to be satisfied by a “bike mechanic,” that successful resolution may become locally useful even though it was not anticipated
+by the original category. The goal is the result, not preservation of the initial taxonomy.
 
 ### 17.1 The organizational self-pruning tree
 
@@ -642,15 +500,9 @@ A request can follow an organization's hierarchy through authorized delegation t
 
 ## 18. Personal and shared ontology scopes
 
-Ontology itself is a sovereign resource. A person might privately keep
-the vendors they actually transact with after comparing many
-alternatives, share that edge set only with family, expose another
-portion to peers, and publish nothing globally. A government may publish
-an asserted service ontology; individuals may accept it provisionally
-while receipt-derived evidence gradually shows which services actually
-resolve Needs.
+Ontology itself is a sovereign resource. A person might privately keep the vendors they actually transact with after comparing many alternatives, share that edge set only with family, expose another portion to peers, and publish nothing globally. A government may publish an asserted service ontology; individuals may accept it provisionally while receipt-derived evidence gradually shows which services actually resolve Needs.
 
-<a id="19-network-non-enumerability-there-is-no-global-shopping-list-view"></a>
+
 ## 19. Non-enumerable network discovery and scoped self-inspection
 
 Has-Needs lets participants inspect their own Has, Need, Working, and receipt objects and the objects others have explicitly disclosed to them. Across sovereign boundaries, discovery proceeds by encounters between authorized semantic propositions within owner-chosen scopes. A Need can circulate within its permitted scope; a Has can remain latent until a compatible Need is encountered. A privileged role does not grant a protocol-wide view of other people's private objects. **Conforming implementations MUST preserve both owner self-inspection and network non-enumerability** (invariant 4, Part II).
@@ -659,25 +511,16 @@ A Persona Manager may render owner-scoped or permissioned community Data Views, 
 
 ### 19.1 The bazaar: commercial discovery without a data broker
 
-A vendor lays out a digital blanket: what it Has, what it Needs from a
-counterparty, and the value and conditions it offers. Instead of buying
-thousands of names to reach a small interested fraction, it seeks
-semantic compatibility among participants who elect to respond.
-Customers are not required to become visible, disclose their
-preferences, or receive unsolicited contact merely to be candidates.
-A vendor can refine its own propositions from useful exchanges rather
+A vendor lays out a digital blanket: what it Has, what it Needs from a counterparty, and the value and conditions it offers. Instead of buying thousands of names to reach a small interested fraction, it seeks semantic compatibility among participants who elect to respond. Customers are not required to become visible, disclose their preferences, or receive unsolicited contact merely to be candidates. A vendor can refine its own propositions from useful exchanges rather
 than accumulate dossiers on nonrespondents.
 
-"Marketing by search" does not permit a global search across private
-personal inventories: authorized scopes, semantic discovery, and
-consent still govern every interaction. A non-response means no deal,
-not a negative behavioral data point.
+"Marketing by search" does not permit a global search across private personal inventories: authorized scopes, semantic discovery, and consent still govern every interaction. A non-response means no deal, not a negative behavioral data point.
 
 ### 19.2 Participant-originated Has: offering personal attributes on the owner's terms
 
-Commercial discovery is **symmetric**. A vendor may issue a Need for a specific characteristic, permission, capability, or audience, and an individual may independently offer a corresponding Has. The individual is not only a data subject who answers requests: the same sovereign participant may proactively make a selected, bounded proposition discoverable and negotiate value in return.
+Commercial discovery is **symmetric**. A vendor may issue a **Need** for a specific characteristic, permission, capability, or audience, and an individual may independently offer a corresponding Has. The individual is not only a data subject who answers requests: the same sovereign participant may proactively make a selected, bounded proposition discoverable and negotiate value in return.
 
-For example, someone who controls an Instagram account with approximately **100,000 followers** may issue a Has offering evidence of that audience, promotional reach, or time-limited access to a specific engagement opportunity. A vendor may issue a Need for an audience of that size and offer payment, products, services, or another agreed incentive. Scoped semantic matching identifies compatibility; the person's Persona Manager decides whether to present the opportunity. The fact or size of the audience may be self-asserted or separately attested; neither the asserted count nor control of the account discloses the person's civil identity or grants access to followers.
+For example, someone who controls an Instagram account with approximately **100,000 followers** may issue a **Has** offering evidence of that audience, promotional reach, or time-limited access to a specific engagement opportunity. A vendor may issue a Need for an audience of that size and offer payment, products, services, or another agreed incentive. Scoped semantic matching identifies compatibility; the person's Persona Manager decides whether to present the opportunity. The fact or size of the audience may be self-asserted or separately attested; neither the asserted count nor control of the account discloses the person's civil identity or grants access to followers.
 
 A Has can remain **latent** until a compatible authorized Need is encountered. Publishing the semantic proposition is not publishing the underlying attribute value, personal records, social graph, contact details, or associated identities. The owner can choose which facet is revealed at each step and whether to accept an offer. A proposed match conveys no entitlement to inspect the object further, contact the person outside agreed channels, or retain a prospect record.
 
@@ -687,12 +530,7 @@ If both parties agree, the selected Has and Need are connected in the WORKING st
 
 ## 20. Emergency manager example: fire status
 
-An emergency manager who wants citizen ground truth does not request
-“all citizen Needs” or silently observe the population. The manager
-creates a scoped Need such as FIRE STATUS. A citizen may possess a
-compatible Has such as FIRE REPORT and voluntarily elect to respond.
-That exchange may occur pseudonymously, at coarse location resolution,
-or with progressively greater disclosure if the citizen chooses.
+An emergency manager who wants citizen ground truth does not request “all citizen Needs” or silently observe the population. The manager creates a scoped Need such as FIRE STATUS. A citizen may possess a compatible Has such as FIRE REPORT and voluntarily elect to respond. That exchange may occur pseudonymously, at coarse location resolution, or with progressively greater disclosure if the citizen chooses.
 
 Emergency manager:  
 NEED token=FIRE_STATUS  
@@ -812,16 +650,10 @@ live vetting evidence presented at the moment it is needed.
 
 **Vetting is event-based, not behavior-based.** It inspects only verifiable interaction events legitimately available to the requester. Canonical receipts supply the reciprocal, successful-exchange links used for chain-hop topology and hash consistency checks. Where authorized, pending-journal information can be displayed as execution context; WORKING has no receipt-chain effect and non-completion supplies no automatic penalty or negative ledger entry. No accepted interaction means no shared transaction event to vet. Searching, browsing, ignoring a proposal, being nearby, or declining a match does not create behavioral evidence for a profile. Every exposed event remains subject to its own disclosure boundary.
 
-A **first-order connection** exists when the current participant already has an
-in-chain interaction with the candidate. That prior mutually held interaction is
-direct evidence of relationship. If the candidate is not on an applicable
-grey-list and is not excluded by the participant's personal filters, a first-order
-connection is treated as already trusted for ordinary matching and deeper chain
-hopping need not be required unless the participant or contract asks for it.
+A **first-order connection** exists when the current participant already has an in-chain interaction with the candidate. That prior mutually held interaction is direct evidence of relationship. If the candidate is not on an applicable
+grey-list and is not excluded by the participant's personal filters, a first-order connection is treated as already trusted for ordinary matching and deeper chain hopping need not be required unless the participant or contract asks for it.
 
-Where no first-order relationship exists, the vetting process may traverse
-receipt-linked relationships outward. The interface makes the process visible rather than collapsing it into an opaque score. It may animate the
-checking process and show, at minimum:
+Where no first-order relationship exists, the vetting process may traverse receipt-linked relationships outward. The interface makes the process visible rather than collapsing it into an opaque score. It may animate the checking process and show, at minimum:
 
 - how many hops have been examined;
 - the nearest verified connection distance;
@@ -831,32 +663,20 @@ checking process and show, at minimum:
 - whether the participant's personal filters exclude the candidate;
 - whether the requested verification depth has been reached.
 
-Relationship distance is itself useful human information. A second-order
-connection ("someone I have exchanged with has exchanged with this participant")
-and a third-order connection carry different intuitive meaning from an unknown
+Relationship distance is itself useful human information. A second-order connection ("someone I have exchanged with has exchanged with this participant") and a third-order connection carry different intuitive meaning from an unknown
 eighth-order path. The interface preserves that topology rather than replacing it with a synthetic number.
 
-For chain-hop vetting, **eight hops is the chosen full reference depth in
-V1**. Implementations SHOULD be able to check through eight hops. A participant
-or contract MAY knowingly accept a smaller depth—for example three hops—when that
-is sufficient for the risk, urgency, or context. This changes the amount of
-evidence requested; it does not create or modify a stored trust score. Reaching eight hops is not a proof of authenticity or a universal security threshold; assurance depends on the threat model and the evidence encountered.
+For chain-hop vetting, **eight hops is the chosen full reference depth in V1**. Implementations SHOULD be able to check through eight hops. A participant or contract MAY knowingly accept a smaller depth—for example three hops—when that
+is sufficient for the risk, urgency or context. This changes the amount of evidence requested; it does not create or modify a stored trust score. Reaching eight hops is not a proof of authenticity or a universal security threshold; assurance depends on the threat model and the evidence encountered.
 
-The result of vetting is therefore evidence presented to a sovereign decision
-maker, not a durable reputation artifact. Human judgment remains final.
+The result of vetting is therefore evidence presented to a sovereign decision maker, not a durable reputation artifact. Human judgment remains final.
 
 **Grey-list mechanism.** Once all participants are Ready to commit, their Persona Managers coordinate writing identical canonical receipts to their private chains. Corresponding hashes must match. A demonstrated discrepancy between corresponding canonical receipt hashes MUST be treated as tampering and immediately grey-list the involved chains until resolved. A delayed or absent copy is distinct from a pair of mismatched receipts.
 
-Grey-list status is a chain-level flag in the shared ontology, propagated
-peer-to-peer. Verification checks whether the corresponding receipt hashes
-match; it does not decide which participant's account of events is true. The
-flag carries the discrepancy evidence without becoming a numerical trust score.
+Grey-list status is a chain-level flag in the shared ontology, propagated peer-to-peer. Verification checks whether the corresponding receipt hashes match; it does not decide which participant's account of events is true. The flag carries the discrepancy evidence without becoming a numerical trust score.
 
-A missing copy, an unresolved commitment, or a journal replica awaiting an event
-does not by itself demonstrate two different canonical receipt hashes. This
-distinction does not weaken the rule: any actual discrepancy between corresponding
-canonical receipt hashes is treated as tampering. Journal comparison and
-reconciliation procedures remain to be specified.
+A missing copy, an unresolved commitment, or a journal replica awaiting an event does not by itself demonstrate two different canonical receipt hashes. This distinction does not weaken the rule: any actual discrepancy between corresponding
+canonical receipt hashes is treated as tampering. Journal comparison and reconciliation procedures remain to be specified.
 
 The relationship view may show authorized receipt-derived event links without displaying or traversing underlying private chains. Selecting a disputed event reveals only authorized context and counterpart connections. Integrity anomalies may become visible through those relationships; short history alone means limited evidence. Cancellation, dispute, unresolved WORKING, and verified hash discrepancy remain distinguishable. No automatic non-completion penalty or negative history is created. Duplicate asset representations can expose inconsistencies, but an unresolved commitment alone is not tampering.
 
@@ -864,45 +684,24 @@ An unresolved integrity anomaly cuts verifiable continuity at that point. Later 
 
 ### 23.2 Transparent Trust Kernel and randomized peer refresh
 
-The **Trust Kernel** is the small, transparent, community-testable code and policy
-surface responsible for the protocol's most security-sensitive invariant checks.
-Its value comes from inspectability and broad testing, not from secrecy or from a
+The **Trust Kernel** is the small, transparent, community-testable code and policy surface responsible for the protocol's most security-sensitive invariant checks. Its value comes from inspectability and broad testing, not from secrecy or from a
 central distributor.
 
-Participants SHOULD be able to identify the kernel version or fingerprint presented
-during an interaction. This makes kernel state part of the live vetting surface and
-allows stale, divergent, or suspect kernels to be detected.
+Participants SHOULD be able to identify the kernel version or fingerprint presented during an interaction. This makes kernel state part of the live vetting surface and allows stale, divergent, or suspect kernels to be detected.
 
-Kernel identification and kernel remediation SHOULD be separated. If an interaction
-reveals that the local kernel is stale or invalid, the current counterparty SHOULD NOT
-automatically become the privileged source of the replacement. Instead, the participant
-waits for the **next randomly encountered eligible peer** and may receive a newer kernel
-candidate from that peer.
+Kernel identification and kernel remediation SHOULD be separated. If an interaction reveals that the local kernel is stale or invalid, the current counterparty SHOULD NOT automatically become the privileged source of the replacement. Instead, the participant waits for the **next randomly encountered eligible peer** and may receive a newer kernel candidate from that peer.
 
-The random peer is a transport source, not an authority. A candidate update MUST be
-validated locally against transparent kernel-update rules before activation. The
-mechanism is intended to combine three properties:
+The random peer is a transport source, not an authority. A candidate update MUST be validated locally against transparent kernel-update rules before activation. The mechanism is intended to combine three properties:
 
-- **community-tested transparency** — the kernel can be inspected, reproduced, and
-  challenged by the community;
-- **distributed propagation** — no fixed server or institutional actor is required
-  to deliver an update;
-- **source separation** — the peer that exposes a problem is not automatically the
-  peer trusted to repair it.
+- **community-tested transparency** — the kernel can be inspected, reproduced, and challenged by the community;
+- **distributed propagation** — no fixed server or institutional actor is required to deliver an update;
+- **source separation** — the peer that exposes a problem is not automatically the peer trusted to repair it.
 
-Implementations SHOULD preserve the currently running kernel until a replacement has
-passed local validation, and SHOULD retain enough version/fingerprint information to
-explain which kernel was active for a given interaction without turning kernel metadata
-into a global tracking identifier.
+Implementations SHOULD preserve the currently running kernel until a replacement has passed local validation, and SHOULD retain enough version/fingerprint information to explain which kernel was active for a given interaction without turning kernel metadata into a global tracking identifier.
 
-This update mechanism is distinct from chain-hop trust vetting. Chain hopping helps a
-person understand the relationship topology of another participant; kernel refresh
-helps each node maintain a common, inspectable execution foundation.
+This update mechanism is distinct from chain-hop trust vetting. Chain hopping helps a person understand the relationship topology of another participant; kernel refresh helps each node maintain a common, inspectable execution foundation.
 
-## 24. OCA: Overlays Capture Architecture
-
-OCA expresses the familiar human practice of revealing different facets of oneself to different people, for different purposes, over time. Disclosure proportional to the relationship reduces pressure to surrender a complete institutional profile as the price of participation. Greater confidence and agency are intended effects to evaluate, not asserted clinical outcomes.
-
+## 24. OCA: Overlays Capture Architecture OCA expresses the familiar human practice of revealing different facets of oneself to different people, for different purposes, over time. Disclosure proportional to the relationship reduces pressure to surrender a complete institutional profile as the price of participation. Greater confidence and agency are intended effects to evaluate, not asserted clinical outcomes.
 
 **OCA's structural and semantic layers are not themselves access permissions.** In the published OCA model, a *Capture Base* identifies attribute names and types. Cryptographically linked *Overlays* specify task-oriented metadata: human-readable labels, formats, units, mappings, and sensitive-attribute indicators. The OCA Bundle binds this descriptive context without requiring the underlying personal values to be disclosed. For example, an OCA Sensitive Overlay can flag `shoe_size` as sensitive; that flag informs a policy engine, but does not itself encrypt the value, issue consent, or authorize a requester.
 
@@ -927,48 +726,18 @@ OCA expresses the familiar human practice of revealing different facets of onese
 | Working                | Operational details necessary to perform the exchange                      |
 | Successful completion | Receipt evidence and only the durable fields authorized by contract/policy |
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Core principle<br />
-</strong>Disclosure becomes a state transition.</th>
-</tr>
-</thead>
-<tbody>
-</tbody>
-</table>
-
 ### Composable API use and personal data streams
 
 Any entity MAY provide data within its control to another through a composable API mechanism under the applicable Need. Personal data streams, bounded projections, and a Community's communications stream to secure storage use this same mechanism. The Community MUST determine responsible parties and permissions for its Need while respecting contributor and subgroup scopes. A change of storage provider MUST preserve those permissions. Custody of encrypted communications does not grant decryption, disclosure, or delegated execution rights. The agreement defines access, retention, retrieval, expiry, and permitted onward use.
 
 ### 24.1 Consent packets and the data-request concierge
 
-An owner MAY maintain explicit preference files and reusable disclosure
-rules for recurring Needs for personal attributes (for example, a ZIP
-code or shirt size). A request can be displayed as a set of fields and
-terms: allow some, decline others, or counter-offer a narrower set.
-The requester's original Need may then remain unsatisfied.
+An owner MAY maintain explicit preference files and reusable disclosure rules for recurring Needs for personal attributes (for example, a ZIP code or shirt size). A request can be displayed as a set of fields and terms: allow some, decline others, or counter-offer a narrower set. The requester's original Need may then remain unsatisfied.
 
-The concierge is a proposal interface, not a repository of personal
-data. It MAY suggest which existing packet or permitted sources could
-satisfy a request. It MUST NOT independently gather, compile, own, or
-transmit protected data. The owner can approve a packet in advance or
-approve an on-demand packet defined in response to a specific request.
-A separate policy-enforcing mechanism assembles only the authorized
-projection directly from owner-controlled sources and grants use under
+The concierge is a proposal interface, not a repository of personal data. It MAY suggest which existing packet or permitted sources could satisfy a request. It MUST NOT independently gather, compile, own, or transmit protected data. The owner can approve a packet in advance or approve an on-demand packet defined in response to a specific request. A separate policy-enforcing mechanism assembles only the authorized projection directly from owner-controlled sources and grants use under
 the agreed contract.
 
-Routine fulfillment MAY occur without interruption only when every
-preauthorized condition—recipient, fields, purpose, value terms, duration,
-and applicable disclosure scope—is met. If terms differ, the proposal
-returns to the human for selection or counter-offer. Revocation can
-stop future controlled access, but cannot retroactively erase copies
-already disclosed. This bounded automation is contract execution, not
-AI authority to negotiate away personal rights.
+Routine fulfillment MAY occur without interruption only when every preauthorized condition—recipient, fields, purpose, value terms, duration, and applicable disclosure scope—is met. If terms differ, the proposal returns to the human for selection or counter-offer. Revocation can stop future controlled access, but cannot retroactively erase copies already disclosed. This bounded automation is contract execution, not AI authority to negotiate away personal rights.
 
 **A request for personal information is a Need, not an identity lookup.** A vendor may express a Need for shoe size, hair color, a favorite shirt, a credential, or other narrowly specified information. The person's Persona Manager evaluates relevance against the active persona and owner's rules, and MAY notify the owner: who is requesting what, for what purpose, and under which proposed terms. The owner may refuse, supply just that field, offer a derived predicate, counter-offer, or require compensation. A search match does not grant the vendor a right to retrieve or collect any attribute.
 
@@ -1022,23 +791,11 @@ Participants MAY selectively present corresponding receipt evidence and scoped t
 
 ## 25. The secure wrapper requirement
 
-Protected personal and semantic content MUST NOT become readable merely
-because a relay, cache, community host, cloud service, or routing node
-carries the object. The architecture intends explicit permission to be
-the normal path to semantic disclosure. However, experts should
-distinguish protected content from unavoidable side channels: transport
-timing, radio proximity, packet size, repeated geographic predicates, and connection metadata can leak information unless separately mitigated. V1 therefore treats metadata
-minimization and unlinkability as security work, not as already-solved
-guarantees.
+Protected personal and semantic content MUST NOT become readable merely because a relay, cache, community host, cloud service, or routing node carries the object. The architecture intends explicit permission to be the normal path to semantic disclosure. However, experts should distinguish protected content from unavoidable side channels: transport timing, radio proximity, packet size, repeated geographic predicates, and connection metadata can leak information unless separately mitigated. V1 therefore treats metadata minimization and unlinkability as security work, not as already-solved guarantees.
 
 ## 26. Loss, recovery and continuity
 
-Permanent loss of one device or key should not imply permanent loss of
-personhood. Because completed exchanges create corresponding evidence in
-other participants’ records, a person may rebuild sufficient continuity
-from backups, counterpart receipts, trusted attestations, and surviving
-chain fragments. The reconstructed history may be incomplete;
-completeness is not required for new participation.
+Permanent loss of one device or key should not imply permanent loss of personhood. Because completed exchanges create corresponding evidence in other participants’ records, a person may rebuild sufficient continuity from backups, counterpart receipts, trusted attestations, and surviving chain fragments. The reconstructed history may be incomplete; completeness is not required for new participation.
 
 new key/persona  
 -\> local backup fragments  
@@ -1049,12 +806,9 @@ new key/persona
 
 # Part VI - Transport and semantic routing
 
-<a id="27-the-transport-is-a-semantic-fabric-not-one-network"></a>
 ## 27. Transport-independent semantic exchange
 
-Has-Needs defines a transport-independent semantic object. Adapters encode only what each medium requires. The same object may move through Bluetooth, Wi-Fi, IP,
-WebRTC, SMS, packet radio, satellite, serial, delay-tolerant links,
-shared terminals, feature phones, or human intermediaries.
+Has-Needs defines a transport-independent semantic object. Adapters encode only what each medium requires. The same object may move through Bluetooth, Wi-Fi, IP, WebRTC, SMS, packet radio, satellite, serial, delay-tolerant links, shared terminals, feature phones, or human intermediaries.
 
 ## 28. Fast plane and slow plane
 
@@ -1063,16 +817,11 @@ shared terminals, feature phones, or human intermediaries.
 | Fast plane | Tiny live coordination signals        | New Has/Need, match offer, acceptance, Working, release, completion, urgency, expiry                      |
 | Slow plane | Eventual convergence and richer state | Ontology deltas, receipts, chain validation, key changes, revocation, community history, ranking evidence |
 
-A scarce radio link SHOULD prioritize live human coordination over
-background maintenance. Random validation and ontology synchronization
-can wait for bandwidth; an urgent Need may not.
+A scarce radio link SHOULD prioritize live human coordination over background maintenance. Random validation and ontology synchronization can wait for bandwidth; an urgent Need may not.
 
 ## 29. Semantic datagram
 
-The wire representation is not yet frozen. A minimal semantic datagram
-is expected to contain some subset of the following, with
-transport-specific omission or compression when context makes a field
-implicit.
+The wire representation is not yet frozen. A minimal semantic datagram is expected to contain some subset of the following, with transport-specific omission or compression when context makes a field implicit.
 
 | **Field**               | **Role**                                                 |
 |-------------------------|----------------------------------------------------------|
@@ -1115,23 +864,9 @@ The network-rind expansion instruction, where Jitterbug is used, is mutable tran
 
 ## 31. Routing toward resolution
 
-Address-directed transport seeks a route to a known destination. Has-Needs discovery also has to find where a compatible Has or Need may be resolved, even when the resolving participant is not known in advance. The owner's proximity communities and permitted geographic scope are strongly weighted initial contexts. Has-Needs can additionally ask where a semantic class has recently found successful resolution. A local node might learn that token A4:17 has recently completed successful exchanges through neighbor B.
-It need not know that A4:17 means potable water in order to prefer the
-successful path.
+Address-directed transport seeks a route to a known destination. Has-Needs discovery also has to find where a compatible Has or Need may be resolved, even when the resolving participant is not known in advance. The owner's proximity communities and permitted geographic scope are strongly weighted initial contexts. Has-Needs can additionally ask where a semantic class has recently found successful resolution. A local node might learn that token A4:17 has recently completed successful exchanges through neighbor B. It need not know that A4:17 means potable water in order to prefer the successful path.
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Routing principle<br />
-</strong>Jitterbug changes locally enabled communication relationships; Has-Needs can use those relationships to route exposed semantic intent toward historically successful resolution paths using only the message rind. Addressed delivery remains a valid transport operation.</th>
-</tr>
-</thead>
-<tbody>
-</tbody>
-</table>
+Jitterbug changes locally enabled communication relationships; Has-Needs can use those relationships to route exposed semantic intent toward historically successful resolution paths using only the message rind. Addressed delivery remains a valid transport operation.
 
 ### 31.1 Geographic relevance without location retrieval
 
@@ -1149,39 +884,19 @@ Hierarchical geographic scope may be expressed by coarse regional tokens or succ
 
 ## 32. Semantic Friend node
 
-A “shoebox” or other volunteered local node can act as a semantic Friend
-node: a locally persistent replica, ontology cache, store-carry-forward
-relay, offline rendezvous point, duplicate-suppression cache, integrity-checking
-participant, and increasingly intelligent semantic router. People may
-deliberately host and share useful ontology as a form of being helpful
+A “shoebox” or other volunteered local node can act as a semantic Friend node: a locally persistent replica, ontology cache, store-carry-forward relay, offline rendezvous point, duplicate-suppression cache, integrity-checking participant, and increasingly intelligent semantic router. People may deliberately host and share useful ontology as a form of being helpful
 to their family, peers, neighborhood, or profession.
 
-The Friend node MUST NOT become the owner of the people or objects it
-assists. Its intelligence improves routing but is not required for
-participation: a dumb relay may forward; a smart Friend may prefer paths
-associated with previous fulfillment. Custody and integrity checking do not
-authorize execution; any delegated action follows §35.3.
+The Friend node MUST NOT become the owner of the people or objects it assists. Its intelligence improves routing but is not required for participation: a dumb relay may forward; a smart Friend may prefer paths associated with previous fulfillment. Custody and integrity checking do not authorize execution; any delegated action follows §35.3.
 
-<a id="33-existing-standards-worth-borrowing-not-inheriting-wholesale"></a>
 ## 33. Reusable standards and replaceable implementation components
 
-Has-Needs can adopt mature standards for encoding, security, and delivery while retaining authority over its own semantics. CBOR is specifically designed for small
-code/message size; COSE supplies signing/MAC/encryption structures over
-CBOR; HPKE provides a standard public-key encryption construction; MLS
-addresses asynchronous secure group messaging; Bundle Protocol v7
-formalizes store-carry-forward for delay-tolerant networks. Bluetooth
-Mesh provides TTL, message caching, managed flooding and directed
-forwarding. These are candidate building blocks, not definitions of
-Has-Needs.
+Has-Needs can adopt mature standards for encoding, security, and delivery while retaining authority over its own semantics. CBOR is specifically designed for small code/message size; COSE supplies signing/MAC/encryption structures over CBOR; HPKE provides a standard public-key encryption construction; MLS addresses asynchronous secure group messaging; Bundle Protocol v7
+formalizes store-carry-forward for delay-tolerant networks. Bluetooth Mesh provides TTL, message caching, managed flooding and directed forwarding. These are candidate building blocks, not definitions of Has-Needs.
 
 ## 33.1 Shared ontology as semantic compression
 
-A local ontology should usually synchronize as a relatively expensive
-seed event followed by append-style deltas. Once two peers share a
-namespace and token dictionary, common meanings do not need to be
-retransmitted in full. A constrained transport can send a compact token
-plus only the semantic difference required for this interaction. The
-receiving device reconstructs richer meaning from local context.
+A local ontology should usually synchronize as a relatively expensive seed event followed by append-style deltas. Once two peers share a namespace and token dictionary, common meanings do not need to be retransmitted in full. A constrained transport can send a compact token plus only the semantic difference required for this interaction. The receiving device reconstructs richer meaning from local context.
 
 Initial synchronization:  
 namespace A4 + token dictionary + selected resolution edges  
@@ -1193,23 +908,13 @@ Receiver reconstructs locally:
 A4:17 = potable water  
 known substitutions / exclusions / recent resolution paths
 
-This makes successful local coordination cumulative: the community
-becomes cheaper to communicate within as shared semantic context grows.
-A semantic Friend node may act as an ontology host or cache, but the
-ontology remains scoped and selectively shareable rather than globally
-authoritative.
+This makes successful local coordination cumulative: the community becomes cheaper to communicate within as shared semantic context grows. A semantic Friend node may act as an ontology host or cache, but the ontology remains scoped and selectively shareable rather than globally authoritative.
 
 ## 33.2 Canonical meaning, transport expression and rendering
 
-Has-Needs separates canonical meaning from both wire encoding and human
-presentation. No semantic act—creating a Need or Has, understanding a candidate, accepting an exchange, or reviewing completion—depends inherently on written words or an externally fixed category. Implementations SHOULD offer accessible nonwritten interaction pathways wherever those acts are offered; a language-specific label is an optional local rendering, not the ontology itself.
+Has-Needs separates canonical meaning from both wire encoding and human presentation. No semantic act—creating a Need or Has, understanding a candidate, accepting an exchange, or reviewing completion—depends inherently on written words or an externally fixed category. Implementations SHOULD offer accessible nonwritten interaction pathways wherever those acts are offered; a language-specific label is an optional local rendering, not the ontology itself.
 
-The same semantic object may be aggressively compressed on
-Bluetooth, rendered as plain text on a terminal or Deaf-accessible text
-interface, spoken by a voice system, shown as an icon for low-literacy
-use, plotted on a map, aggregated for an emergency manager, or supplied
-to a local reasoning engine. None of these presentations is the
-canonical object.
+The same semantic object may be aggressively compressed on Bluetooth, rendered as plain text on a terminal or Deaf-accessible text interface, spoken by a voice system, shown as an icon for low-literacy use, plotted on a map, aggregated for an emergency manager, or supplied to a local reasoning engine. None of these presentations is the canonical object.
 
 canonical Has/Need object  
 \|  
@@ -1224,20 +929,11 @@ local reconstruction
 renderer / reasoning  
 text \| icon \| speech \| map \| agency view \| Sattva/AI
 
-A Sattva-like deterministic reasoning layer may assist with semantic
-normalization, ambiguity detection, matching, routing relevance,
-compression, anomaly flags, and deciding when an expensive language
-model is useful. It remains advisory: it does not become the authority
-that decides whether a human Need is satisfied.
+A Sattva-like deterministic reasoning layer may assist with semantic normalization, ambiguity detection, matching, routing relevance, compression, anomaly flags, and deciding when an expensive language model is useful. It remains advisory: it does not become the authority that decides whether a human Need is satisfied.
 
 ## 34. DXOS and SmallWeb placement
 
-DXOS is relevant as an optional rich-peer substrate for local-first
-replicated state: its ECHO layer provides secure P2P CRDT replication,
-offline writes, multiple writers, and spaces. SmallWeb is relevant as a
-lightweight way to instantiate community-facing services by mapping
-directories to subdomains. Neither should define the wire primitive. A
-Has or Need must remain meaningful if both are replaced.
+DXOS is relevant as an optional rich-peer substrate for local-first replicated state: its ECHO layer provides secure P2P CRDT replication, offline writes, multiple writers, and spaces. SmallWeb is relevant as a lightweight way to instantiate community-facing services by mapping directories to subdomains. Neither should define the wire primitive. A Has or Need must remain meaningful if both are replaced.
 
 **A DXOS Space is a replica-sharing boundary, not a field-level Has-Needs consent contract.** An owner-only local Space may retain private source objects; narrowly shared Spaces can hold expressly approved collaborative projections. Copying plaintext into a member-readable Space constitutes disclosure that may not be retractable later. Controlled live data SHOULD instead be served by an owner-authorized contract API that does not replicate the entire source. ECHO/HALO/MESH are candidate storage/identity/transport tools, not the sovereign identity authority or final receipt system. See [DXOS/OCA Architectural Choices](./Tech_Stack.md#data-and-replication).
 
@@ -1247,16 +943,13 @@ Has or Need must remain meaningful if both are replaced.
 
 **Community** means any voluntarily constituted grouping around a relationship, interest, goal, or exchange. It is not inherently geographic, municipal, residential, or institutional. A proximity community is only one subtype used when geographic relevance improves discovery.
 
-The sovereign being exists outside communities by default. A community is an optional place for communication around any purpose or goal and may collect permissioned Has and Need objects, shared ontology fragments, project state, and task groups. Proximity communities are heavily weighted discovery environments: their locally relevant Has/Need propositions, permitted social context, and successful interaction evidence can guide useful matching before global search. Their value arises from the relationships and geographic feasibility they represent, not authority over members. It is logical rather than
-identical to one server: state may be replicated across members,
-semantic Friend nodes, cloud services, or local-first peers.
+The sovereign being exists outside communities by default. A community is an optional place for communication around any purpose or goal and may collect permissioned Has and Need objects, shared ontology fragments, project state, and task groups. Proximity communities are heavily weighted discovery environments: their locally relevant Has/Need propositions, permitted social context, and successful interaction evidence can guide useful matching before global search. Their value arises from the relationships and geographic feasibility they represent, not authority over members. It is logical rather than identical to one server: state may be replicated across members, semantic Friend nodes, cloud services, or local-first peers.
 
 ### 35.1 Sovereign participation and enduring communities
 
 Sovereign entities can prove uniqueness without giving up identity. As such, you are able to enter collective spaces by mutual consent, without external ‘services’ like Facebook or Bluesky being involved. Has-Needs operationalizes it with a needs matching system that adapts to all interaction types.
 
-This is the architectural objective; the risk-specific uniqueness mechanisms
-remain subject to the security evaluation described in this specification.
+This is the architectural objective; the risk-specific uniqueness mechanisms remain subject to the security evaluation described in this specification.
 
 A Need for collective space can establish a Community as an open-ended, one-to-many match. Purpose and chosen DAO governance policies are contract terms. All involved Has and Needs are connected in the WORKING state while the Need/smart contract executes; duration does not create a new kind of state or primitive. Constituent bindings may resolve under their own terms. Each community operation requires the authority established by the applicable agreement.
 
@@ -1268,43 +961,27 @@ A Need for collective space can establish a Community as an open-ended, one-to-m
 | Join a collective pooled Need | Accept the pool's terms, including any representative's bounded authority to accept collective fulfillment. |
 | Consolidate a shipment or other logistics | Coordinate multiple individually controlled items under transport agreements; no collective acceptance authority is implied. |
 
-Joining a community alone does not delegate a member's resources. An existing
-Need retains its identity and provenance in each authorized context; references
-in several contexts must not permit duplicate commitment. A collective pooled Need can execute under the representative authority granted by joining its terms while contributors are offline. Consolidated logistics retain the individual authorizations required by each participant's terms before execution.
+Joining a community alone does not delegate a member's resources. An existing Need retains its identity and provenance in each authorized context; references in several contexts must not permit duplicate commitment. A collective pooled Need can execute under the representative authority granted by joining its terms while contributors are offline. Consolidated logistics retain the individual authorizations required by each participant's terms before execution.
 
-Shipper agreements specify capacity, allocation, authorization cutoff, physical
-readiness, departure, delivery, and missed-readiness consequences. An absent item
-cannot be treated as shipped. Release, waiting, or a later shipment remain choices
+Shipper agreements specify capacity, allocation, authorization cutoff, physical readiness, departure, delivery, and missed-readiness consequences. An absent item cannot be treated as shipped. Release, waiting, or a later shipment remain choices
 to specify in the terms; automatic recommitment to changed terms is not implied.
 
 **Recorded handoffs.** A driver scans and accepts package A onto the truck; the handing-over entity also records that handoff in the exchange. Departure at the agreed time need not wait for every anticipated shipment. At delivery, a representative authorized by a Community pooled Need can receive and scan its pooled items. Individually negotiated deliveries require the recipient or their explicitly authorized delegate. These are delegated actions within the WORKING state, with handoff evidence in the Need-owned journal, not new protocol primitives.
 
 ### 35.3 Owner contact and delegated service
 
-Every interaction communicates with the relevant owner or explicitly authorized
-endpoint. Hosting, caching, or checking bytes does not confer authority to advance
-an agreement. Delegation defines which actions may be performed for whom and
-within what bounds. Owner/delegate handoff, revocation, expiry, and concurrency
-under disconnection remain open mechanisms; both must not independently commit
-the same resource.
+Every interaction communicates with the relevant owner or explicitly authorized endpoint. Hosting, caching, or checking bytes does not confer authority to advance an agreement. Delegation defines which actions may be performed for whom and
+within what bounds. Owner/delegate handoff, revocation, expiry, and concurrency under disconnection remain open mechanisms; both must not independently commit the same resource.
 
-“I Need a friendly node” uses an ongoing community relationship, matched to the
-shoebox / semantic Friend node's Has of storage, relay, or authorized execution.
-The creator can bootstrap capacity and members can share its provision under
-agreed terms. Redundancy and departure/repair responsibilities need explicit
-design; storage custody alone supplies no execution authority.
+“I Need a friendly node” uses an ongoing community relationship, matched to the shoebox / semantic Friend node's Has of storage, relay, or authorized execution. The creator can bootstrap capacity and members can share its provision under
+agreed terms. Redundancy and departure/repair responsibilities need explicit design; storage custody alone supplies no execution authority.
 
 ### 35.4 Evidence retention and participant capacity
 
-Compact authorization and journal/receipt references can be retained separately
-from large media payloads. Member contributions, redundant copies, departure,
-repair, retrieval, and expiry require explicit terms. An append-only reference
-cannot reconstruct bytes after all copies are lost. Neither unlimited device
-storage nor cost-free permanent media retention is assumed.
+Compact authorization and journal/receipt references can be retained separately from large media payloads. Member contributions, redundant copies, departure, repair, retrieval, and expiry require explicit terms. An append-only reference
+cannot reconstruct bytes after all copies are lost. Neither unlimited device storage nor cost-free permanent media retention is assumed.
 
-Cooperation under chosen delegation is intended to strengthen confidence and
-community efficacy. Successful shared fulfillment may make future cooperation
-feel safer; this is a design hypothesis to evaluate, not a measured guarantee.
+Cooperation under chosen delegation is intended to strengthen confidence and community efficacy. Successful shared fulfillment may make future cooperation feel safer; this is a design hypothesis to evaluate, not a measured guarantee.
 
 ### 35.5 Cooperation and connection emerge from exchange
 
@@ -1314,30 +991,11 @@ A disaster survivor, farmer, professional, volunteer, or public servant may be b
 
 ## 36. Communication follows semantic context
 
-Communication follows the Need/smart contract throughout the WORKING state. Negotiation, decisions, delegation, handoffs, and contract-relevant communications accrue in the append-only journal and are encapsulated in the canonical receipt at successful completion, with the chosen encryption and disclosure. An open-ended Community Need can continue accumulating communications under its terms and stream them to secure storage through the same composable API mechanism. A person leaving may take their own content
-and authorized history; other participants may retain legitimate copies
-of material that was already shared with them.
-
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Record distinction<br />
-</strong>Receipts preserve successful value exchanges. Journals remain appendable while their Need contracts execute in the WORKING state.</th>
-</tr>
-</thead>
-<tbody>
-</tbody>
-</table>
+Communication follows the Need/smart contract throughout the WORKING state. Negotiation, decisions, delegation, handoffs, and contract-relevant communications accrue in the append-only journal and are encapsulated in the canonical receipt at successful completion, with the chosen encryption and disclosure. An open-ended Community Need can continue accumulating communications under its terms and stream them to secure storage through the same composable API mechanism. A person leaving may take their own content and authorized history; other participants may retain legitimate copies of material that was already shared with them.
 
 ## 37. Sub-communities instead of noise-control bureaucracy
 
-When attention becomes dense around a subproblem, participants can form
-a sub-community rather than forcing one giant channel to rely on
-increasingly elaborate notification filters. The same grammar repeats
-fractally.
+When attention becomes dense around a subproblem, participants can form a sub-community rather than forcing one giant channel to rely on increasingly elaborate notification filters. The same grammar repeats fractally.
 
 Build House  
 Framing  
@@ -1347,53 +1005,29 @@ Permit Coordination
 Materials  
 Inspection
 
-Each community and sub-community has a separate execution scope, journal,
-membership permissions, and conversation context. Parent membership does not
-automatically grant access to subgroup communications. Sharing selected status
-or aggregate attributes requires explicit permission. A VM per Need is a possible
-implementation, not a required runtime.
+Each community and sub-community has a separate execution scope, journal, membership permissions, and conversation context. Parent membership does not automatically grant access to subgroup communications. Sharing selected status or aggregate attributes requires explicit permission. A VM per Need is a possible implementation, not a required runtime.
 
-A sub-community is not merely a chat channel. It can have its own Has,
-Need, members, ontology, disclosure boundaries, conversations, and
-receipts. When no longer useful, activity simply decays; useful receipts
-and ontology evidence remain.
+A sub-community is not merely a chat channel. It can have its own Has, Need, members, ontology, disclosure boundaries, conversations, and receipts. When no longer useful, activity simply decays; useful receipts and ontology evidence remain.
 
 ## 38. Project management emerges from Has/Need coordination
 
-A project such as “build the house” can be a community whose unresolved
-Needs and available Has objects constitute much of the live project
-state. Kanban boards, Gantt charts, maps, budgets, and checklists become
-views over the same semantic substrate rather than separate systems of
-record.
+A project such as “build the house” can be a community whose unresolved Needs and available Has objects constitute much of the live project state. Kanban boards, Gantt charts, maps, budgets, and checklists become views over the same semantic substrate rather than separate systems of record.
 
 COMMUNITY: Build House  
   
-Needs: permit \| excavation \| framing \| electrical \| roofing \|
-inspection  
-Has: architect \| excavator \| carpenter \| truck \| donated lumber \|
-budget  
+Needs: permit \| excavation \| framing \| electrical \| roofing \| inspection  
+Has: architect \| excavator \| carpenter \| truck \| donated lumber \| budget  
   
-Each accepted match -\> WORKING / pending journal -\> successful exchange -\> receipt -\> new
-Has/Needs; cancellation or non-completion adds no receipt
+Each accepted match -\> WORKING / pending journal -\> successful exchange -\> receipt -\> new 
+Has/Needs; cancellation or non-completion adds receipt
 
 ### 38.1 Commercial-style accountability in governance and aid
 
-In ordinary commerce, a broken promise may quickly cost a vendor
-the sale. Governance and humanitarian aid can have slower, more diffuse
-feedback loops. Has-Needs applies the same evidence-producing agreement
-grammar to all of them.
+In ordinary commerce, a broken promise may quickly cost a vendor the sale. Governance and humanitarian aid can have slower, more diffuse feedback loops. Has-Needs applies the same evidence-producing agreement grammar to all of them.
 
-For example, a citizen expresses a Need for a municipal service. The
-municipality is not obliged by the protocol merely because it was asked.
-But when the authorized agency agrees and the involved Has and Needs are connected in the WORKING state,
-the contract can expose an agreed deliverable, responsible participant,
-clock, deadline, and escalation rules within permitted scopes.
-An unresolved backlog or recurring delay can become observable as a workflow problem. Accepted promises thereby generate operational evidence that can make resourcing and management bottlenecks visible to authorized participants. The intention is to encourage diligence and responsive governance without presuming fault or substituting for due process. Completing the job creates canonical outcome evidence;
-an internal ticket alone is not proof that the Need was met.
+For example, a citizen expresses a Need for a municipal service. The municipality is not obliged by the protocol merely because it was asked. But when the authorized agency agrees and the involved Has and Needs are connected in the WORKING state, the contract can expose an agreed deliverable, responsible participant, clock, deadline, and escalation rules within permitted scopes. An unresolved backlog or recurring delay can become observable as a workflow problem. Accepted promises thereby generate operational evidence that can make resourcing and management bottlenecks visible to authorized participants. The intention is to encourage diligence and responsive governance without presuming fault or substituting for due process. Completing the job creates canonical outcome evidence; an internal ticket alone is not proof that the Need was met.
 
-The mechanism provides visibility into accepted obligations. Legal
-enforcement, due process, public policy, and veracity of physical
-outcomes remain separate concerns.
+The mechanism provides visibility into accepted obligations. Legal enforcement, due process, public policy, and veracity of physical outcomes remain separate concerns.
 
 ### 38.2 Civic accountability and anonymous citizen exposure
 
@@ -1409,9 +1043,7 @@ Workers who already participate can enter a new project with selected capabiliti
 
 ## 39.1 Data Views are sovereign projections
 
-Data Views are a major interaction feature. They let a participant render, filter,
-group, sort, compare, and act on objects they own or are authorized to see without
-creating a second system of record. A Data View is a projection over the same
+Data Views are a major interaction feature. They let a participant render, filter, group, sort, compare, and act on objects they own or are authorized to see without creating a second system of record. A Data View is a projection over the same
 Has-Needs substrate.
 
 Examples include:
@@ -1424,141 +1056,87 @@ Examples include:
 - an emergency-manager operational picture derived from consented reports;
 - a project board, timeline, resource layer, budget view, or Gantt view.
 
-A Data View MAY combine owned objects with objects explicitly disclosed by others,
-derived aggregates, ontology, and locally computed routing or resolution evidence.
-The view MUST NOT silently expand the participant’s authority over underlying objects.
-Changing a view changes representation and attention, not ownership.
+A Data View MAY combine owned objects with objects explicitly disclosed by others, derived aggregates, ontology, and locally computed routing or resolution evidence. The view MUST NOT silently expand the participant’s authority over underlying objects. Changing a view changes representation and attention, not ownership.
 
 ## 39.2 The globe/map is the primary literacy-agnostic spatial renderer
 
 The primary rich interface is globe- or map-based because geographic reference is integral to semantic context. The globe never implies that actual participant locations can be retrieved. It renders only owned or expressly authorized spatial applicability, permitted coarse regions, and derived compatibility; an unknown or protected position is not an invitation to infer a map pin.
-The spatial interface is valuable because geography, proximity, direction, scale,
-movement, and relationship can be understood with minimal dependence on literacy,
-language, or institutional vocabulary.
 
-The globe is therefore best understood as a Data View over a participant’s sovereign
-information space. It may render the user’s own Has, Need and Working objects, local
-ontology, candidate matches, community projections, routes, hazards, receipts,
-or permissioned public resources as icons, layers, relationships, and spatial patterns.
+The spatial interface is valuable because geography, proximity, direction, scale, movement, and relationship can be understood with minimal dependence on literacy, language, or institutional vocabulary.
 
-What appears on the globe depends on the active Persona, OCA disclosure state,
-permissions, semantic scope, and selected Data View. It is not a window onto a
-globally enumerable database.
+The globe is therefore best understood as a Data View over a participant’s sovereign information space. It may render the user’s own Has, Need and Working objects, local ontology, candidate matches, community projections, routes, hazards, receipts, or permissioned public resources as icons, layers, relationships, and spatial patterns.
 
-A person affected by disaster might see nearby resources and unresolved Needs.
-An emergency manager might see a consented fire-status layer and response assets.
-A farmer might see produce, buyers, transport, water, weather, and market-day
-commitments. A displaced person entering a town might scan a QR code and receive a
-local resource view without surrendering identity. The underlying protocol objects
-remain the same.
+What appears on the globe depends on the active Persona, OCA disclosure state, permissions, semantic scope, and selected Data View. It is not a window onto a globally enumerable database.
 
-Rich visual interaction favors direct manipulation, icons, spatial layers, simple gestures, and locally meaningful symbols. Text, speech, SMS, terminal,
-screen-reader, and other renderers remain first-class alternatives. Renderer choice
-MUST NOT alter protocol semantics.
+A person affected by disaster might see nearby resources and unresolved Needs. An emergency manager might see a consented fire-status layer and response assets. A farmer might see produce, buyers, transport, water, weather, and market-day
+commitments. A displaced person entering a town might scan a QR code and receive a local resource view without surrendering identity. The underlying protocol objects remain the same.
+
+Rich visual interaction favors direct manipulation, icons, spatial layers, simple gestures, and locally meaningful symbols. Text, speech, SMS, terminal, screen-reader, and other renderers remain first-class alternatives.
+
+Renderer choice MUST NOT alter protocol semantics.
 
 ## 39.3 RGB layers as a visual lingua franca
 
-The rich interface renders heterogeneous sovereign data sources into RGB visual layers. RGB is a presentation and composition surface, not the canonical
-storage format and not a claim that arbitrary semantic data can be uniquely encoded in
+The rich interface renders heterogeneous sovereign data sources into RGB visual layers. RGB is a presentation and composition surface, not the canonical storage format and not a claim that arbitrary semantic data can be uniquely encoded in
 a single color value.
 
-A source may be a Has, Need, receipt-derived history, sensor stream, location history,
-weather field, transaction history, community aggregate, ontology category, or other
-authorized data. Its underlying representation remains intact. The renderer maps
-selected dimensions into a color field, gradient, intensity, pattern, or other RGB layer.
+A source may be a Has, Need, receipt-derived history, sensor stream, location history, weather field, transaction history, community aggregate, ontology category, or other authorized data. Its underlying representation remains intact. The renderer maps selected dimensions into a color field, gradient, intensity, pattern, or other RGB layer.
 
-This creates a common interaction language across otherwise unrelated data while
-preserving provenance back to the originals.
+This creates a common interaction language across otherwise unrelated data while preserving provenance back to the originals.
 
 ## 39.4 Data Stories are live semantic expressions
 
-A Data Story exists as soon as selected layers are related by an operator. It does not
-need to be saved, named, published, packaged, or exchanged first. The expression itself
-is already a meaningful derived view.
+A Data Story exists as soon as selected layers are related by an operator. It does not need to be saved, named, published, packaged, or exchanged first. The expression itself is already a meaningful derived view.
 
 For example:
 
     rainfall_24h + (dew_point_today × cassava_crop)
 
-is a Data Story at the moment it is rendered. It expresses a situated relationship
-between current environmental conditions and a specific crop. The underlying rainfall,
-dew-point, and crop data remain intact; the expression creates a temporary semantic
-relationship among them.
+is a Data Story at the moment it is rendered. It expresses a situated relationship between current environmental conditions and a specific crop. The underlying rainfall, dew-point, and crop data remain intact; the expression creates a temporary semantic relationship among them.
 
-Simple mathematical or logical operators MAY include addition, subtraction, difference,
-intersection, multiplication, thresholding, masking, normalization, and temporal
-comparison. The operator set is an interface choice, but each derived expression SHOULD
-retain provenance to its inputs, transformation, time scope, and permissions.
+Simple mathematical or logical operators MAY include addition, subtraction, difference, intersection, multiplication, thresholding, masking, normalization, and temporal comparison. The operator set is an interface choice, but each derived expression SHOULD retain provenance to its inputs, transformation, time scope, and permissions.
 
-A Data Story MAY remain transient. If useful, it MAY be saved or named, becoming a
-reusable derived object or live view. It may then serve as an input to another story,
-be shared with a person or community, or be offered as a Has in a value exchange.
+A Data Story MAY remain transient. If useful, it MAY be saved or named, becoming a reusable derived object or live view. It may then serve as an input to another story, be shared with a person or community, or be offered as a Has in a value exchange.
 
 ## 39.5 Streamed Data Stories as value exchange
 
-A Data Story MAY also be a bounded live stream computed from continuously changing
-inputs. A participant can expose the derived stream without necessarily exposing the
-underlying raw sources.
+A Data Story MAY also be a bounded live stream computed from continuously changing inputs. A participant can expose the derived stream without necessarily exposing the underlying raw sources.
 
-Another participant may express a Need for the resulting data product. The owner may
-respond with a compatible Has whose contract specifies the story, transformation,
-resolution, frequency, duration, compensation or reciprocal value, and disclosure
-conditions.
+Another participant may express a Need for the resulting data product. The owner may respond with a compatible Has whose contract specifies the story, transformation, resolution, frequency, duration, compensation or reciprocal value, and disclosure conditions.
 
-This makes data sharing an ordinary Has/Need value exchange rather than a platform
-privilege.
+This makes data sharing an ordinary Has/Need value exchange rather than a platform privilege.
 
 # Part VIII - Security, adversarial conditions and graceful degradation
 
 ## 40. Security goals
 
-- Authenticate objects and transitions without requiring universal
-  identity exposure.
+- Authenticate objects and transitions without requiring universal identity exposure.
 
-- Prevent unauthorized modification and replay of protected protocol
-  objects.
+- Prevent unauthorized modification and replay of protected protocol objects.
 
-- Limit disclosure to Persona/OCA policy and explicit contract
-  progression.
+- Limit disclosure to Persona/OCA policy and explicit contract progression.
 
 - Avoid centralized or network-wide enumeration of other participants’ Needs, Has objects, histories, and identities while preserving full owner visibility into a participant’s own state and permissioned local holdings.
 
 - Permit local/offline verification of as much evidence as practical.
 
-- Preserve enough distributed evidence to recover continuity after
-  device/key loss.
+- Preserve enough distributed evidence to recover continuity after device/key loss.
 
-- Minimize the consequences of compromised relays, caches, and community
-  services.
+- Minimize the consequences of compromised relays, caches, and community services.
 
-- Keep algorithm choice replaceable so prototype cryptography can be
-  hardened later.
+- Keep algorithm choice replaceable so prototype cryptography can be hardened later.
 
 ## 41. What cryptography can and cannot prove
 
-Cryptography can prove control of keys, integrity of statements,
-continuity of object lineage, and mutual attestation of completion. It
-does not automatically prove that a physical claim is true. Someone can
-sign a false Has. The protocol relies on the exchange itself, optional
-class-specific validation, and later evidence to distinguish claims from
-outcomes.
+Cryptography can prove control of keys, integrity of statements, continuity of object lineage, and mutual attestation of completion. It does not automatically prove that a physical claim is true. Someone can sign a false Has. The protocol relies on the exchange itself, optional class-specific validation, and later evidence to distinguish claims from outcomes.
 
 ## 42. False Has and physical truth
 
-If a participant claims to have 5,000 liters of water and a collector
-arrives to find none, the attempted exchange fails. That non-completion creates no exchange receipt, automatic penalty, or public negative ledger event. The owner remains free to choose future counterparties; the protocol does not automatically deprioritize a participant for this non-completion. For safety-critical semantic classes the Need may require
-additional attestations or measurements before Working or completion.
+If a participant claims to have 5,000 liters of water and a collector arrives to find none, the attempted exchange fails. That non-completion creates no exchange receipt, automatic penalty, or public negative ledger event. The owner remains free to choose future counterparties; the protocol does not automatically deprioritize a participant for this non-completion. For safety-critical semantic classes the Need may require additional attestations or measurements before Working or completion.
 
 ## 43. Long-latency harms and exposure tracing
 
-Completion means the agreed exchange occurred; it does not mean the
-exchange was universally safe forever. The architecture’s immutable
-lineage can become especially valuable when harm is discovered later. If
-a well, tanker, material batch, shelter, or medicine source is later
-found unsafe, participants may determine whether their own receipt
-lineage intersects the source and selectively warn others who can prove
-relevant exposure. Later evidence updates interpretation without
-rewriting the original completed history.
+Completion means the agreed exchange occurred; it does not mean the exchange was universally safe forever. The architecture’s immutable lineage can become especially valuable when harm is discovered later. If a well, tanker, material batch, shelter, or medicine source is later found unsafe, participants may determine whether their own receipt lineage intersects the source and selectively warn others who can prove relevant exposure. Later evidence updates interpretation without rewriting the original completed history.
 
 ## 44. Key/device loss
 
@@ -1566,30 +1144,15 @@ Because counterparties retain their own matching evidence, the forest of chains 
 
 ## 45. Network suppression
 
-A hostile actor that physically controls all available communications
-can suppress traffic; no cryptography can force a disconnected radio to
-transmit. Has-Needs reduces the value of controlling one infrastructure
-by making useful organization cheap to regenerate: direct peer-to-peer,
-local Friend nodes, community services, SMS/radio relays, human
-intermediaries, and other paths can coexist. The system should prefer
-multipath availability over dependence on one authoritative network.
+A hostile actor that physically controls all available communications can suppress traffic; no cryptography can force a disconnected radio to transmit. Has-Needs reduces the value of controlling one infrastructure by making useful organization cheap to regenerate: direct peer-to-peer, local Friend nodes, community services, SMS/radio relays, human intermediaries, and other paths can coexist. The system should prefer multipath availability over dependence on one authoritative network.
 
 ## 46. Ontology poisoning
 
-A malicious actor may publish bad semantic mappings or misleading
-service claims. The damage is limited by local ranking, source
-provenance, human acceptance, and the fact that completion evidence is
-contextual rather than a universal truth score. A public ontology is
-advisory; it does not overwrite a person’s private understanding merely
-because it is widely published.
+A malicious actor may publish bad semantic mappings or misleading service claims. The damage is limited by local ranking, source provenance, human acceptance, and the fact that completion evidence is contextual rather than a universal truth score. A public ontology is advisory; it does not overwrite a person’s private understanding merely because it is widely published.
 
 ## 47. Extreme scarcity
 
-Has-Needs cannot create absent physical resources. Scarcity, triage,
-eligibility, rationing, lottery, or vulnerability rules can be expressed
-in Need scope and contract conditions or in transparent
-community/governance processes. The matching layer should not silently
-invent distributive-justice rules.
+Has-Needs cannot create absent physical resources. Scarcity, triage, eligibility, rationing, lottery, or vulnerability rules can be expressed in Need scope and contract conditions or in transparent community/governance processes. The matching layer should not silently invent distributive-justice rules.
 
 ## 48. Graceful degradation ladder
 
@@ -1605,25 +1168,17 @@ human relay
 \|  
 "Who has this?" / "Who needs this?"
 
-The primitive survives because it formalizes a human behavior that
-predates the technology. The technology enhances reach, privacy,
-persistence, validation, and efficiency; it should not become a
-prerequisite for the underlying coordination pattern.
+The primitive survives because it formalizes a human behavior that predates the technology. The technology enhances reach, privacy, persistence, validation, and efficiency; it should not become a prerequisite for the underlying coordination pattern.
 
 # Part IX - Reference prototype profile and validation plan
 
 ## 49. Prototype objective
 
-The next reference implementation tests the complete semantic loop before
-attempting industrial-strength cryptography or a production mesh. The
-goal is not a polished application. It is to demonstrate that the
-primitives remain sufficient under increasingly difficult scenarios.
+The next reference implementation tests the complete semantic loop before attempting industrial-strength cryptography or a production mesh. The goal is not a polished application. It is to demonstrate that the primitives remain sufficient under increasingly difficult scenarios.
 
 ## 50. Reference Prototype Profile A (replaceable)
 
-The following is a deliberately conservative implementation profile for
-experimentation. It is not part of the architectural core and may be
-replaced without changing Has-Needs semantics.
+The following is a deliberately conservative implementation profile for experimentation. It is not part of the architectural core and may be replaced without changing Has-Needs semantics.
 
 | **Function**             | **Candidate**                                            | **Reason**                                              |
 |--------------------------|----------------------------------------------------------|---------------------------------------------------------|
@@ -1641,13 +1196,7 @@ replaced without changing Has-Needs semantics.
 
 ## 51. Three-person complete-loop simulation
 
-The first reference simulation uses three participants: Alice
-creates a Need, Bob has a compatible Has, and Carol runs a semantic
-Friend node. The Friend must be able to relay the object without reading
-protected payload. Alice and Bob progressively disclose, accept, enter
-Working, communicate, complete, receive the same canonical receipt,
-append local receipt pointers, and update their local ontology/routing
-evidence.
+The first reference simulation uses three participants: Alice creates a Need, Bob has a compatible Has, and Carol runs a semantic Friend node. The Friend must be able to relay the object without reading protected payload. Alice and Bob progressively disclose, accept, enter Working, communicate, complete, receive the same canonical receipt, append local receipt pointers, and update their local ontology/routing evidence.
 
 N31 CREATED  
 N31 TOKEN=A4:17  
@@ -1665,7 +1214,8 @@ CANONICAL RECEIPT R44 CREATED
 R44 copied to both participants  
 local chain entries point to HASH(R44)  
   
-Core loop records the successful value exchange and referenced objects; cancellation, expiry, and non-completion append no receipt.  
+Core loop records the successful value exchange and referenced objects; cancellation, expiry, and non-completion append no receipt.
+
 Optional distribution-subtype experiments separately define quantity and remainder behavior.  
   
 Local ontology / semantic routing evidence updates
@@ -1769,24 +1319,19 @@ These are review cases, not claims of implemented or passing behavior.
 Evaluation distinguishes **architecture conformance** (does the mechanism preserve its invariants?), **operational results** (are Needs actually resolved?), and **human outcomes** (are the intended trauma-informed and prosocial effects experienced?). The first two do not prove the third.
 
 
-- Time to first useful resolution, not merely time to first data
-  collection.
+- Time to first useful resolution, not merely time to first data collection.
 
 - Number and proportion of Needs reaching completed exchange.
 
 - Amount of personal data disclosed per successful resolution.
 
-- Number of steps requiring institutional mediation versus direct
-  resolution.
+- Number of steps requiring institutional mediation versus direct resolution.
 
-- Ability to function under partition, intermittent connectivity and
-  loss of a node.
+- Ability to function under partition, intermittent connectivity and loss of a node.
 
-- Accuracy with which useful aggregate response pictures emerge from
-  consented exchanges.
+- Accuracy with which useful aggregate response pictures emerge from consented exchanges.
 
-- Rate of unnecessary retransmission and duplicate processing on
-  constrained transports.
+- Rate of unnecessary retransmission and duplicate processing on constrained transports.
 
 - Geographic match coverage for fixed, mobile, broad-region, remote, unknown and withheld contexts, without retrievable personal location.
 
@@ -1796,14 +1341,11 @@ Evaluation distinguishes **architecture conformance** (does the mechanism preser
 
 - Location-inference exposure from repeated spatial predicates, metadata, compromised endpoints, and collusion; computational and bandwidth cost of protected matching.
 
-- Human comprehension: can participants explain why a match was proposed
-  and what will be disclosed next?
+- Human comprehension: can participants explain why a match was proposed and what will be disclosed next?
 
-- Ontology efficiency: do successful local paths become easier/cheaper
-  to discover over repeated trials?
+- Ontology efficiency: do successful local paths become easier/cheaper to discover over repeated trials?
 
-- Recovery quality after key/device loss: can the participant resume
-  useful interaction with a partially reconstructed history?
+- Recovery quality after key/device loss: can the participant resume useful interaction with a partially reconstructed history?
 
 ### 53.1 Participatory evaluation of prosocial effects
 
@@ -1813,36 +1355,26 @@ Negative findings also matter: pressure to disclose, coercive pooling, exclusion
 
 ## 54. Expert review questions
 
-1.  Can the two-primitives-plus-binding model express the hard scenarios
-    without inventing hidden central state?
+1.  Can the two-primitives-plus-binding model express the hard scenarios without inventing hidden central state?
 
-2.  Can non-enumerability be maintained while still supporting useful
-    emergency aggregation and public-interest situational awareness?
+2.  Can non-enumerability be maintained while still supporting useful emergency aggregation and public-interest situational awareness?
 
-3.  What minimum uniqueness/anti-Sybil properties are required by risk
-    class, and which cryptographic constructions best satisfy them
-    without global identity exposure?
+3.  What minimum uniqueness/anti-Sybil properties are required by risk class, and which cryptographic constructions best satisfy them without global identity exposure?
 
-4.  Can OCA capability transitions be made compact enough for
-    constrained links without creating dangerous metadata side channels?
+4.  Can OCA capability transitions be made compact enough for constrained links without creating dangerous metadata side channels?
 
 5.  What network-rind metadata is required to implement Jitterbug's local connectivity adaptation, and what semantic-rind information is required for Has-Needs resolution? Which representations and integrity mechanisms preserve scope and privacy? Evaluate topology behavior independently of semantic discovery before assessing the integrated system.
 
-6.  How should canonical receipts commit to match conversation without
-    making private communication unnecessarily durable?
+6.  How should canonical receipts commit to match conversation without making private communication unnecessarily durable?
 
-7.  What is the smallest recovery protocol that can re-establish
-    continuity from counterpart receipt evidence after key/device loss?
+7.  What is the smallest recovery protocol that can re-establish continuity from counterpart receipt evidence after key/device loss?
 
-8.  How should a Friend node learn routing success while preventing its
-    local routing table from becoming a covert reputation or
-    surveillance system?
+8.  How should a Friend node learn routing success while preventing its local routing table from becoming a covert reputation or surveillance system?
 
 9.  Which transport adapters can preserve the same semantics at radically different bandwidths, and what fields can be inferred rather than transmitted? Which HE/MPC/local-check combinations can provide useful non-retrievable spatial predicates without enabling a location oracle?
 
 10. What formal properties can be proven about core lineage and, for quantity-aware contract subtypes, conservation,
-    duplicate suppression, and non-enumerability in a reference
-    implementation?
+    duplicate suppression, and non-enumerability in a reference implementation?
 
 # Appendix A - Compact conceptual schemas
 
@@ -1977,94 +1509,46 @@ append HASH(R92) append HASH(R92)
 
 # Appendix D - Selected evidence and implementation references
 
-These references are informative. They support the disaster rationale or
-identify mature implementation components worth evaluating; none is
-claimed to define Has-Needs.
+These references are informative. They support the disaster rationale or identify mature implementation components worth evaluating; none is claimed to define Has-Needs.
 
-**\[1\] Hobfoll et al. (2007), “Five essential elements of immediate and
-mid-term mass trauma intervention.”** Identifies safety, calming,
-self/community efficacy, connectedness and hope as empirically supported
-principles. [<u>Source</u>](https://pubmed.ncbi.nlm.nih.gov/18181708/)
+**\[1\] Hobfoll et al. (2007), “Five essential elements of immediate and mid-term mass trauma intervention.”** Identifies safety, calming, self/community efficacy, connectedness and hope as empirically supported principles. [<u>Source</u>](https://pubmed.ncbi.nlm.nih.gov/18181708/)
 
-**\[2\] IASC Guidelines for Mental Health and Psychosocial Support in
-Emergency Settings (2007).** Major inter-agency humanitarian guidance
-spanning community mobilization, coordination, information, protection
-and recovery.
+**\[2\] IASC Guidelines for Mental Health and Psychosocial Support in Emergency Settings (2007).** Major inter-agency humanitarian guidance spanning community mobilization, coordination, information, protection and recovery.
 [<u>Source</u>](https://www.who.int/publications/i/item/iasc-guidelines-for-mental-health-and-psychosocial-support-in-emergency-settings)
 
-**\[3\] Norris et al. (2008), “Community resilience as a metaphor,
-theory, set of capacities, and strategy for disaster readiness.”** Major
-resilience synthesis emphasizing social capital,
-information/communication and community competence.
+**\[3\] Norris et al. (2008), “Community resilience as a metaphor, theory, set of capacities, and strategy for disaster readiness.”** Major resilience synthesis emphasizing social capital, information/communication and community competence.
 [<u>Source</u>](https://pubmed.ncbi.nlm.nih.gov/18157631/)
 
-**\[4\] UNDRR (2023), Thematic report on local, Indigenous and
-traditional knowledge for disaster risk reduction in the Pacific.**
-Calls for stronger integration, documentation and access to
-local/Indigenous/traditional knowledge.
+**\[4\] UNDRR (2023), Thematic report on local, Indigenous and traditional knowledge for disaster risk reduction in the Pacific.** Calls for stronger integration, documentation and access to local/Indigenous/traditional knowledge.
 [<u>Source</u>](https://www.undrr.org/publication/thematic-report-local-indigenous-and-traditional-knowledge-disaster-risk-reduction)
 
-**\[5\] RFC 8949 - Concise Binary Object Representation (CBOR).**
-Compact/extensible binary data format designed for small code and
-message sizes.
+**\[5\] RFC 8949 - Concise Binary Object Representation (CBOR).** Compact/extensible binary data format designed for small code and message sizes.
 [<u>Source</u>](https://www.rfc-editor.org/rfc/rfc8949.html)
 
-**\[6\] RFC 9052 - CBOR Object Signing and Encryption (COSE).**
-Signatures, MACs, encryption and key structures over CBOR.
+**\[6\] RFC 9052 - CBOR Object Signing and Encryption (COSE).** Signatures, MACs, encryption and key structures over CBOR.
 [<u>Source</u>](https://www.rfc-editor.org/rfc/rfc9052.html)
 
-**\[7\] RFC 9171 - Bundle Protocol Version 7.** Standards-track
-store-carry-forward / delay-tolerant bundle protocol.
+**\[7\] RFC 9171 - Bundle Protocol Version 7.** Standards-track store-carry-forward / delay-tolerant bundle protocol.
 [<u>Source</u>](https://www.rfc-editor.org/rfc/rfc9171.html)
 
-**\[8\] RFC 9180 - Hybrid Public Key Encryption (HPKE).** Standard
-hybrid public-key encryption construction suitable for
+**\[8\] RFC 9180 - Hybrid Public Key Encryption (HPKE).** Standard hybrid public-key encryption construction suitable for
 recipient-specific protected payloads.
 [<u>Source</u>](https://www.rfc-editor.org/rfc/rfc9180.html)
 
-**\[9\] RFC 9420 - Messaging Layer Security (MLS).** Asynchronous group
-key establishment with forward secrecy and post-compromise security.
+**\[9\] RFC 9420 - Messaging Layer Security (MLS).** Asynchronous group key establishment with forward secrecy and post-compromise security.
 [<u>Source</u>](https://www.rfc-editor.org/rfc/rfc9420.html)
 
-**\[10\] Bluetooth Mesh Protocol Specification v1.1 and Directed
-Forwarding overview.** TTL, message caching, managed flooding,
-friendship behavior and directed forwarding are relevant transport
-precedents.
+**\[10\] Bluetooth Mesh Protocol Specification v1.1 and Directed Forwarding overview.** TTL, message caching, managed flooding, friendship behavior and directed forwarding are relevant transport precedents.
 [<u>Source</u>](https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/MshPRT_v1.1/out/en/index-en.html)
 
-**\[11\] DXOS ECHO documentation.** Current example of P2P CRDT
-replication, offline writes and client-held data; candidate rich-peer
-substrate only.
+**\[11\] DXOS ECHO documentation.** Current example of P2P CRDT replication, offline writes and client-held data; candidate rich-peer substrate only.
 [<u>Source</u>](https://dxos.org/docs/echo/introduction/)
 
-**\[12\] SmallWeb documentation.** Current example of lightweight
-app/service instantiation from directory/subdomain structure; candidate
-community interaction shell only.
+**\[12\] SmallWeb documentation.** Current example of lightweight app/service instantiation from directory/subdomain structure; candidate community interaction shell only.
 [<u>Source</u>](https://www.smallweb.run/docs/guides/http)
 
 # Closing statement
 
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Has-Needs in one paragraph<br />
-</strong>The protocol starts with two independently addressable
-sovereign objects: Has and Need. They are not rows in a central database
-and are not globally enumerable. They discover one another through
-scoped semantic matching; people decide whether to bind them into
-Working; accepted obligations persist in the Need-owned pending journal;
-disclosure increases only as permitted; agreed final resolutions produce
-identical canonical receipts. Successful fulfillment evidence informs a local,
-self-pruning map of what has actually worked; cancellation does not imply success. Communities, agencies, AI, cloud services, mesh
-networks, and richer applications may all participate, but none becomes
-the owner of the person or the authoritative inventory of the
-world.</th>
-</tr>
-</thead>
-<tbody>
-</tbody>
-</table>
-
+### Has-Needs in one paragraph
+The protocol starts with two independently addressable sovereign objects: Has and Need. They are not rows in a central database and are not globally enumerable. They discover one another through scoped semantic matching; people decide whether to bind them into Working; accepted obligations persist in the Need-owned pending journal; disclosure increases only as permitted; agreed final resolutions produce identical canonical receipts. Successful fulfillment evidence informs a local,
+self-pruning map of what has actually worked; cancellation does not imply success. Communities, agencies, AI, cloud services, mesh networks, and richer applications may all participate, but none becomes the owner of the person or the authoritative inventory of the world.
