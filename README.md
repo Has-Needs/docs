@@ -4,7 +4,7 @@
 
 Has-Needs is a post-capitalist architecture for sovereign human cooperation, grounded in rescue, disaster response, mapping, and community organizing. People and communities decide what has value, choose their exchanges, and retain evidence of successful cooperation. Currency is one possible form of value.
 
-**[Read the introduction](./INTRODUCTION.md).** Agents and technical readers begin with the [Paradigm Delta](./PARADIGM_DELTA.md), then the relevant [V1 specification](./Has-Needs-Spec-v1.md) sections.
+**[Begin with the human introduction](./FRIENDLY_INTRO.md).** The [full introduction](./INTRODUCTION.md) explains the human purpose and whole-system context. Agents and technical readers begin with the [Paradigm Delta](./PARADIGM_DELTA.md), then the relevant [V1 specification](./Has-Needs-Spec-v1.md) sections.
 
 ## The document set
 
