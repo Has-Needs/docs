@@ -200,6 +200,18 @@ bounded collective authority, and clustering retains required individual approva
 Subcommunities keep separate journals, permissions, and conversations; parent access
 does not imply subgroup access. Hosting does not itself confer authority to act.
 
+A Community is a smart-contract execution space with a modular rule set. The base
+contract defines members, purpose, scope, duration, permissions, shared activity
+epoch, responsibilities, and completion conditions. A two-member exchange and a
+long-lived DAO-governed knitting group use the same Community contract shape; their
+governance modules differ. Community is an arrangement and contract context, not a
+new relation state.
+
+The Community's activity can advance a shared epoch. Each participant also retains
+their own age since entering WORKING. The shared epoch records the Community's
+history; individual WORKING age records the participant's contract history. Neither
+creates a central membership database or transfers authority over private chains.
+
 An offline contributor's pool can act under prior delegation. Every interaction
 contacts the relevant owner or expressly authorized endpoint. Owner/delegate
 handoff, revocation, expiry, and conflicting allocations remain mechanisms to test.
