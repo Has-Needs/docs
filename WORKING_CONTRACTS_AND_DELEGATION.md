@@ -8,6 +8,14 @@ A **Need is a smart contract, using standard templates and custom options**. **T
 
 Purpose, participant count, duration, governance policies, responsibilities, and outcome conditions are contract terms. A Community can form around a Need for collective space to interact for a chosen purpose under a chosen DAO's governance policies. That Need can support an open-ended, one-to-many match in the WORKING state. It uses the same mechanism as any other accepted Need.
 
+### Community as a contract execution space
+
+A Community is a smart-contract execution space, not merely a membership label. Its base contract can hold the member set, purpose, scope, duration, permissions, shared activity epoch, responsibilities, governance module, and completion conditions. A Community-type contract has at least two members, while the same structure can support an open-ended group.
+
+The governance module is composable. A two-person exchange can use mutual consent and handoff rules. A knitting group can use membership, contribution and shared-decision rules. A DAO can provide proposals, quorum, delegation, treasury and dispute rules. In each case the imported or chosen governance model operates inside the Community contract's stated scope; it does not silently enlarge any member's authority over their own data, assets or unrelated relationships.
+
+Community activity can advance a shared epoch for the participants. Each participant separately tracks their own age since entering WORKING. The shared epoch carries the Community's history; individual WORKING age carries the participant's contract history. Both remain terms or state of the execution space, not additional relation states.
+
 ## Human choice, completion, and cancellation
 
 AI finds candidate Hases for a Need; people inspect the authorized facet and relevant evidence, choose what meets their requirements, and mutually accept. AI awaits human input to improve matching. Participants vet the offering and terms before the WORKING state; negotiation, arbitration, and other services remain with participants and their chosen providers.
