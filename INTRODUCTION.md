@@ -1,5 +1,22 @@
 # Has-Needs
 
+### The significance for our communication
+In an attempt to make the project relatable, I have been describing Has-Needs partly through its applications: disaster resilience, community commerce, agricultural interoperability, data sovereignty and indigenous knowledge protection.
+
+But presenting these as features risks making Has-Needs appear to be an extraordinarily ambitious application attempting to solve dozens of unrelated problems.
+
+They are not unrelated problems though! They are consequences of our paradigmatic architectural deficiency: the absence of a secure, sovereign individual capable of establishing and independently validating their own relationships.
+
+Has Needs addresses that deficiency at its origin. Once Personhod is achieved, all of the interactions surrounding that individual can be mediated and moderated by the ownder of selfhood and all of 'it's' data, outputs, creations, opinions, liknesses, etc. with verifiable provenance and contracts that are valid in any jurisdiction worldwide, although what that means is up to each jurisdiction.
+
+Humans today are a collection of google, amazon, oxfam, and NSA databases. What personal sovereignty tooling is available approaches the need as a collection of apps that might interact in an ecosystem that nobody can agree how to standardize. By reorienting around the 'standard' behaviors and assembling technology to suit, the common starting point will always be the Securely Sovereign Individual.
+
+One important protective capability emerges from giving both parties the same fundamental architectural standing and providing independently verifiable evidence of authorization.
+
+Legal remedies remain external, but the evidentiary capability is intrinsic. This is unique in all of IP law, but makes everything you 'are' also everything you 'own' and can control dissemination at a very granular level. As an illustration of the design process, one can imagine the short leap from immutable records of an event, to mutual attestation of the event, to a contractual agreement within easily described terms, to a forest of chains holding executed contracts that randomly check integrity in the background at all times. Then, once provenance is established, the human interface requires a permanently secure barrier between the core chain and the outside world, and if we can build one abstracted persona, we can make one for every kind of purpose that we typically use emails and online folders for. All that's left is to remove friction for sovereign beings to group together for a purpose. Any purpose short or long term, it doesn't really matter.
+Thus with a Has object, Need object, Sovereign Being, Group of consensus.. interacting around an anonymous matching engine, human in the loop training, locally relevant ontology from executed contracts, and recursive chain validation in a geographically based personal information system. For the whole story, please read on.
+
+
 **What do you have? What do you need? What can we do together?**
 
 Imagine you have survived an earthquake. The building has collapsed around you, but you are OK for now. You are trapped, unable to reach anyone outside.
